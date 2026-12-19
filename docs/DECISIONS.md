@@ -81,6 +81,13 @@ its standard CPU-based execution.
 | D042 | Configure the remote Git repository | DEFERRED |
 | D043 | Configure Git author identity locally before the first commit | CONFIRMED |
 | D044 | Keep instructor approval as a prerequisite for substantive development | CONFIRMED |
+| D045 | Compare one custom trained detector against PySceneDetect and pretrained TransNetV2 | CONFIRMED |
+| D046 | Use validated local ClipShots annotations and recorded provenance as the experimental reference | PROPOSED |
+| D047 | Investigate noncausal dilated temporal convolution and explicit embedding differences | PROPOSED |
+| D048 | Use common one-to-one event matching and report type-aware metrics only for compatible outputs | PROPOSED |
+| D049 | Freeze model configuration, baseline settings and evaluation rules before final test evaluation | PROPOSED |
+| D050 | Separate model-only and end-to-end inference measurements and document CPU and GPU execution conditions | PROPOSED |
+| D051 | Treat supplemental and synthetic supervision as controlled optional experiments using development data only | PROPOSED |
 
 ## 4. Decision Rationale
 

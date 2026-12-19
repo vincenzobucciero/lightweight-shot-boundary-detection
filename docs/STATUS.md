@@ -5,9 +5,9 @@
 | Field | Value |
 |---|---|
 | Last update | 2026-12-19 |
-| Latest completed phase | 01 - Repository Initialization |
-| Next planned phase | 02 - State of the Art |
-| Phase 01 status | COMPLETED |
+| Latest completed phase | 02 - State of the Art |
+| Next planned phase | 03 - Dataset Acquisition |
+| Phase 02 status | COMPLETED |
 | Instructor approval | PENDING |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -23,7 +23,7 @@
 |---|---|---|
 | 00 | Cluster Resource Audit | COMPLETED WITH RESERVATIONS |
 | 01 | Repository Initialization | COMPLETED |
-| 02 | State of the Art | PENDING |
+| 02 | State of the Art | COMPLETED |
 | 03 | Dataset Acquisition | PENDING |
 | 04 | Dataset Analysis | PENDING |
 | 05 | Data Preprocessing | PENDING |
@@ -46,17 +46,11 @@
 
 | Step | Activity | Status |
 |---|---|---|
-| 01.1 | Local repository initialization | COMPLETED |
-| 01.2 | Project directory structure | COMPLETED |
-| 01.3 | Git ignore configuration | COMPLETED |
-| 01.4 | README.md | COMPLETED |
-| 01.5 | PROJECT_CONTEXT.md | COMPLETED |
-| 01.6 | ROADMAP.md | COMPLETED |
-| 01.7 | DECISIONS.md and STATUS.md | COMPLETED |
-| 01.8 | Import Phase 00 report | COMPLETED |
-| 01.9 | Repository validation | COMPLETED |
-| 01.10 | Initial Git checkpoint | COMPLETED |
-| 01.11 | Phase completion report | COMPLETED |
+| 02.1-02.11 | Literature review, comparative analysis and preliminary design | COMPLETED |
+| 02.12 | Phase completion report and integrity verification | COMPLETED |
+| 02.13 | Documentation consolidation and closure checkpoint | COMPLETED |
+
+Phase 03 is the next planned phase and has not started.
 
 ## 4. Latest Verified Results
 
@@ -113,6 +107,25 @@ checks have been completed.
 Initial checkpoint:
 
     726f609ed2c1985d5f4cbb519204ab712aee9861
+
+### Phase 02
+
+- Seven scientific papers reviewed.
+- Relevant Multimedia course material examined.
+- Classical and deep-learning approaches compared.
+- Preliminary lightweight CNN and noncausal TCN architecture motivated.
+- Illustrative kernel weight count: 180144.
+- Illustrative TCN receptive field: 125 feature positions.
+- Local ClipShots annotation discrepancies documented.
+- Dataset leakage and annotation completeness risks identified.
+- Experimental and computational evaluation requirements outlined.
+- Seven additional project decisions registered.
+- Phase 02 report imported and checksum-validated.
+- All historical phase report checksums preserved.
+- No new model implementation or training performed.
+
+The architecture and analytical parameter estimates are
+preliminary and have not yet been experimentally validated.
 
 ## 5. Development Environment
 
@@ -211,9 +224,9 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Record the Phase 01 closure in a documentation commit.
-2. Prepare Phase 02 - State of the Art.
-3. Confirm instructor approval before substantive development.
+1. Confirm instructor approval before substantive development.
+2. Begin Phase 03 - Dataset Acquisition when authorized.
+3. Verify permitted storage usage, archive integrity and physical dataset coverage.
 
 Substantive development remains subject to instructor approval.
 

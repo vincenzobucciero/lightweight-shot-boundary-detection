@@ -224,6 +224,7 @@ directory, including:
 - [Current project status](docs/STATUS.md).
 - [Phase 00 report](docs/phases/00_cluster_resource_audit.md).
 - [Phase 01 report](docs/phases/01_repository_initialization.md).
+- [Phase 02 report](docs/phases/02_state_of_the_art.md).
 - Architecture documentation (planned).
 - Dataset documentation (planned).
 - Experimental protocol (planned).
