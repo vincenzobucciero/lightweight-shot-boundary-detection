@@ -1,0 +1,759 @@
+# Project Roadmap
+
+## 1. Purpose
+
+This document defines the development roadmap for the
+Lightweight Spatiotemporal Deep Learning for Video Shot
+Boundary Detection project.
+
+The primary contribution is the independent design,
+implementation and training of a custom neural network.
+
+Comparative evaluation supports the characterization
+of the proposed architecture.
+
+The roadmap is progressive and may be refined according
+to instructor feedback, experimental evidence and
+computational constraints.
+
+## 2. Status Definitions
+
+| Status | Meaning |
+|---|---|
+| PENDING | Activity not started |
+| IN PROGRESS | Activity currently being performed |
+| COMPLETED | Activity completed and validated |
+| COMPLETED WITH RESERVATIONS | Completed with documented limitations |
+| BLOCKED | Activity cannot proceed |
+| DEFERRED | Activity intentionally postponed |
+
+## 3. Priority Levels
+
+| Priority | Meaning |
+|---|---|
+| P0 | Essential project contribution |
+| P1 | Main experimental objectives |
+| P2 | Additional scientific analysis |
+| P3 | Optional extensions |
+
+P0 activities take precedence over optional optimization
+and additional experimental complexity.
+
+## 4. Phase Overview
+
+| Phase | Activity | Priority | Status |
+|---|---|---|---|
+| 00 | Cluster Resource Audit | P0 | COMPLETED WITH RESERVATIONS |
+| 01 | Repository Initialization | P0 | IN PROGRESS |
+| 02 | State of the Art | P0 | PENDING |
+| 03 | Dataset Acquisition | P0 | PENDING |
+| 04 | Dataset Analysis | P0 | PENDING |
+| 05 | Data Preprocessing | P0 | PENDING |
+| 06 | Architecture Design | P0 | PENDING |
+| 07 | Model Implementation | P0 | PENDING |
+| 08 | Model Testing | P0 | PENDING |
+| 09 | Training Pipeline | P0 | PENDING |
+| 10 | Smoke Training | P0 | PENDING |
+| 11 | Pilot Training | P0 | PENDING |
+| 12 | Full Training | P0 | PENDING |
+| 13 | Ablation Studies | P2 | PENDING |
+| 14 | Full Comparative Benchmark | P1 | PENDING |
+| 15 | Computational Efficiency Analysis | P1 | PENDING |
+| 16 | Error Analysis | P2 | PENDING |
+| 17 | Reproducibility and Final Validation | P0 | PENDING |
+| 18 | Technical Report | P0 | PENDING |
+| 19 | Presentation and Demonstration | P0 | PENDING |
+
+## 5. Detailed Development Phases
+
+### Phase 00 - Cluster Resource Audit
+
+Objective:
+
+Assess the feasibility of the proposed project using
+the available HPC infrastructure.
+
+Activities:
+
+- Inspect the development environment.
+- Identify CPU, RAM and GPU resources.
+- Inspect SLURM configuration.
+- Verify GPU access.
+- Assess storage availability.
+- Inspect existing software environments.
+- Inspect the previous project repository.
+- Assess ClipShots dataset availability.
+- Document technical limitations.
+
+Deliverable:
+
+    docs/phases/00_cluster_resource_audit.md
+
+Completion criteria:
+
+- Available resources documented.
+- Initial GPU access verified.
+- Dataset availability assessed.
+- Remaining limitations explicitly recorded.
+
+Status: COMPLETED WITH RESERVATIONS.
+
+### Phase 01 - Repository Initialization
+
+Objective:
+
+Establish an independent and reproducible development
+repository.
+
+Activities:
+
+- Initialize the Git repository.
+- Create the project directory structure.
+- Configure Git exclusion rules.
+- Create the project README.
+- Document project context.
+- Define the development roadmap.
+- Establish decision and status documents.
+- Import the Phase 00 completion report.
+- Validate the repository structure.
+- Create the initial Git checkpoint.
+- Document phase completion.
+
+Deliverable:
+
+    docs/phases/01_repository_initialization.md
+
+Completion criteria:
+
+- Repository structure validated.
+- Initial documentation available.
+- Previous repository preservation verified.
+- Initial Git checkpoint created.
+
+Status: IN PROGRESS.
+
+### Phase 02 - State of the Art
+
+Objective:
+
+Establish the scientific foundations of the proposed
+architecture.
+
+Activities:
+
+- Review relevant Multimedia course material.
+- Review classical shot boundary detection methods.
+- Study the ClipShots dataset publication.
+- Study TransNetV2.
+- Review lightweight spatial feature extraction.
+- Review temporal convolutional architectures.
+- Investigate existing CNN-based shot detection models.
+- Identify suitable design choices.
+- Establish the scientific positioning of the project.
+
+Deliverables:
+
+- Literature review.
+- Scientific references.
+- Architectural design rationale.
+- Phase completion report.
+
+Completion criteria:
+
+- Relevant methods understood.
+- Proposed approach scientifically motivated.
+- Original implementation scope clearly defined.
+
+### Phase 03 - Dataset Acquisition
+
+Objective:
+
+Prepare and verify the complete ClipShots dataset.
+
+Activities:
+
+- Assess permitted storage usage.
+- Verify existing archive integrity.
+- Inspect complete archive membership.
+- Compare archive contents with official annotations.
+- Implement or adapt safe extraction procedures.
+- Extract available official videos.
+- Preserve original annotations.
+- Generate physical dataset manifests.
+- Validate video availability and decoding.
+
+Deliverables:
+
+- Verified dataset inventory.
+- Dataset preparation scripts.
+- Extraction and validation records.
+- Phase completion report.
+
+Completion criteria:
+
+- Dataset coverage measured.
+- Missing or invalid videos documented.
+- Physical dataset available for subsequent analysis.
+
+### Phase 04 - Dataset Analysis
+
+Objective:
+
+Understand the statistical and temporal properties
+of the dataset.
+
+Activities:
+
+- Analyze transition distributions.
+- Analyze video lengths and frame counts.
+- Investigate class imbalance.
+- Investigate annotation anomalies.
+- Establish frame indexing conventions.
+- Investigate only_gradual annotation semantics.
+- Assess potential duplicate content.
+- Define annotation handling policies.
+- Construct a deterministic video-level validation split.
+- Preserve the official test split.
+
+Deliverables:
+
+- Dataset analysis statistics.
+- Dataset manifests.
+- Annotation processing policy.
+- Training and validation split definitions.
+- Dataset documentation.
+
+Completion criteria:
+
+- Dataset supervision semantics understood sufficiently
+  for the selected training strategy.
+- Training and validation manifests finalized.
+- Test data isolated from model development.
+
+### Phase 05 - Data Preprocessing
+
+Objective:
+
+Develop an efficient and reproducible video preprocessing
+and sampling pipeline.
+
+Activities:
+
+- Evaluate candidate frame resolutions.
+- Investigate video decoding performance.
+- Define frame normalization.
+- Define temporal sequence sampling.
+- Generate frame-level labels.
+- Handle ambiguous or invalid annotations.
+- Investigate class-balanced sampling.
+- Compare decoding and caching strategies.
+- Measure storage and throughput requirements.
+
+Deliverables:
+
+- Preprocessing implementation.
+- Dataset configuration.
+- Sampling and labeling documentation.
+- Preprocessing performance measurements.
+
+Completion criteria:
+
+- Video sequences can be generated reproducibly.
+- Labels are aligned with the selected frame convention.
+- Storage and computational requirements are acceptable.
+
+### Phase 06 - Architecture Design
+
+Objective:
+
+Define the custom lightweight spatiotemporal model.
+
+Activities:
+
+- Select spatial feature extraction architecture.
+- Define temporal modeling architecture.
+- Determine input and output representations.
+- Define temporal receptive field.
+- Select candidate classification formulation.
+- Define training loss.
+- Define transition postprocessing.
+- Estimate model size and computational complexity.
+
+Initial architectural candidate:
+
+    Lightweight CNN + Temporal Convolutional Network
+
+Deliverables:
+
+- Architecture specification.
+- Model diagrams.
+- Model configuration.
+- Design rationale.
+
+Completion criteria:
+
+- Architecture is sufficiently specified for implementation.
+- Design decisions are justified.
+- Computational requirements are compatible with
+  available hardware.
+
+### Phase 07 - Model Implementation
+
+Objective:
+
+Implement the proposed neural architecture independently
+using PyTorch.
+
+Activities:
+
+- Initialize the Python package.
+- Implement spatial feature extraction.
+- Implement temporal feature modeling.
+- Implement the prediction head.
+- Implement model configuration handling.
+- Implement the forward pass.
+- Implement model parameter inspection.
+- Document tensor dimensions and interfaces.
+
+Deliverables:
+
+- Custom model source code.
+- Model configuration files.
+- Implementation documentation.
+
+Completion criteria:
+
+- Complete model implementation available.
+- Forward pass executable.
+- Output dimensions consistent with the specification.
+
+### Phase 08 - Model Testing
+
+Objective:
+
+Validate the correctness of the implemented model
+and its supporting data pipeline.
+
+Activities:
+
+- Verify PyTorch GPU runtime compatibility.
+- Test dataset and label generation.
+- Test input and output tensor dimensions.
+- Test temporal alignment.
+- Test forward and backward passes.
+- Test gradient propagation.
+- Test numerical stability.
+- Test checkpoint serialization.
+- Perform CPU and GPU integration checks.
+
+Deliverables:
+
+- Unit tests.
+- Integration tests.
+- GPU compatibility records.
+- Validation results.
+
+Completion criteria:
+
+- Critical implementation tests pass.
+- Model executes correctly on the reference GPU.
+- No unresolved critical implementation defects.
+
+### Phase 09 - Training Pipeline
+
+Objective:
+
+Implement a reproducible model training pipeline.
+
+Activities:
+
+- Implement training and validation loops.
+- Implement loss computation.
+- Configure optimizer and learning rate scheduling.
+- Implement checkpoint saving and resumption.
+- Implement metric calculation.
+- Implement experiment logging.
+- Configure random seeds.
+- Implement GPU resource monitoring.
+- Create SLURM training scripts.
+- Validate software environment specifications.
+
+Deliverables:
+
+- Training implementation.
+- Training configurations.
+- SLURM scripts.
+- Experiment metadata format.
+
+Completion criteria:
+
+- End-to-end training pipeline executable.
+- Training can be resumed from checkpoints.
+- Experiment configurations and metrics are recorded.
+
+### Phase 10 - Smoke Training
+
+Objective:
+
+Verify the complete training workflow using a small
+development subset.
+
+Activities:
+
+- Execute short GPU training runs.
+- Validate data loading.
+- Validate loss computation.
+- Verify parameter updates.
+- Perform small-subset overfitting checks.
+- Verify checkpoint creation and resumption.
+- Inspect GPU memory consumption.
+- Identify critical runtime errors.
+
+Deliverables:
+
+- Smoke training logs.
+- Validation results.
+- Initial resource measurements.
+
+Completion criteria:
+
+- End-to-end training completes successfully.
+- Learning behavior is consistent with the sanity checks.
+- No unresolved critical runtime errors.
+
+### Phase 11 - Pilot Training
+
+Objective:
+
+Establish a practical training configuration before
+committing resources to full training.
+
+Activities:
+
+- Train on representative development subsets.
+- Measure training throughput.
+- Assess GPU memory requirements.
+- Investigate batch size and sequence length.
+- Investigate learning rate and loss configuration.
+- Assess class imbalance handling.
+- Evaluate validation performance.
+- Estimate full training duration.
+
+Deliverables:
+
+- Pilot experiment configurations.
+- Training and validation metrics.
+- Resource consumption estimates.
+- Selected full training configuration.
+
+Completion criteria:
+
+- Training configuration justified by measured evidence.
+- Full training resource requirements estimated.
+- No official test data used for model selection.
+
+### Phase 12 - Full Training
+
+Objective:
+
+Train the proposed model using the validated official
+development data and the selected sampling strategy.
+
+Activities:
+
+- Execute full training through SLURM.
+- Monitor training and validation metrics.
+- Preserve model checkpoints.
+- Record runtime and hardware metadata.
+- Resume interrupted jobs when necessary.
+- Select the final checkpoint using validation data.
+- Finalize model configuration and inference settings.
+
+Deliverables:
+
+- Trained model checkpoint.
+- Training and validation curves.
+- Final model configuration.
+- Experiment metadata.
+
+Completion criteria:
+
+- A complete training run is available.
+- Final checkpoint selected using validation criteria.
+- Training results are reproducible and documented.
+
+### Phase 13 - Ablation Studies
+
+Objective:
+
+Investigate the contribution of selected architectural
+and training components.
+
+Candidate comparisons:
+
+- Spatial-only model.
+- Spatial and temporal model.
+- Alternative class imbalance handling.
+
+Activities:
+
+- Define controlled ablation experiments.
+- Preserve comparable training conditions.
+- Evaluate variants using validation data.
+- Assess accuracy and computational trade-offs.
+- Consider multiple random seeds when feasible.
+
+Deliverables:
+
+- Ablation configurations.
+- Comparative metrics.
+- Scientific interpretation.
+
+Completion criteria:
+
+- Completed comparisons are documented.
+- Deferred experiments are explicitly identified.
+
+This phase may be reduced or deferred if computational
+constraints threaten the primary project objectives.
+
+### Phase 14 - Full Comparative Benchmark
+
+Objective:
+
+Evaluate the proposed model against established
+shot boundary detection approaches.
+
+Methods:
+
+- B01: PySceneDetect.
+- B02: TransNetV2.
+- M01: Proposed model.
+
+Activities:
+
+- Review and adapt existing baseline integrations.
+- Verify TensorFlow GPU compatibility.
+- Finalize the common evaluation protocol.
+- Freeze model and baseline configurations.
+- Validate transition matching.
+- Execute inference on the official test set.
+- Compute detection metrics.
+- Compare hard cut and gradual transition performance.
+- Document missing or invalid test videos, if any.
+
+Deliverables:
+
+- Per-video evaluation results.
+- Aggregate benchmark metrics.
+- Comparative figures.
+- Evaluation protocol documentation.
+
+Completion criteria:
+
+- All available official test videos evaluated under
+  the predefined protocol.
+- Any deviation from the complete 500-video target
+  explicitly documented.
+- No test-based model selection or threshold tuning.
+
+### Phase 15 - Computational Efficiency Analysis
+
+Objective:
+
+Characterize the computational cost of the proposed
+architecture.
+
+Activities:
+
+- Measure model parameter count.
+- Estimate computational complexity.
+- Measure neural inference throughput.
+- Measure end-to-end execution time.
+- Measure GPU memory consumption.
+- Document CPU and GPU configurations.
+- Compare neural methods on equivalent hardware.
+- Analyze accuracy-efficiency trade-offs.
+
+Deliverables:
+
+- Computational efficiency tables.
+- Runtime measurements.
+- Comparative figures.
+- Resource consumption analysis.
+
+Completion criteria:
+
+- Timing boundaries clearly defined.
+- Hardware differences explicitly documented.
+- Efficiency claims supported by measurements.
+
+### Phase 16 - Error Analysis
+
+Objective:
+
+Understand the limitations of the proposed model.
+
+Activities:
+
+- Analyze false positives.
+- Analyze false negatives.
+- Investigate hard cut detection failures.
+- Investigate gradual transition detection failures.
+- Inspect representative video examples.
+- Investigate motion and illumination-related errors.
+- Identify potential future improvements.
+
+Deliverables:
+
+- Qualitative examples.
+- Error statistics.
+- Limitations analysis.
+
+Completion criteria:
+
+- Major observed failure modes documented.
+- No post-hoc test-based model tuning.
+
+### Phase 17 - Reproducibility and Final Validation
+
+Objective:
+
+Verify the consistency and reproducibility of the
+completed implementation and experiments.
+
+Activities:
+
+- Validate final source code.
+- Execute automated tests.
+- Verify environment specifications.
+- Verify dataset manifests.
+- Verify model configuration and checkpoint metadata.
+- Verify experimental results.
+- Review repository contents.
+- Document installation and execution procedures.
+- Validate the inference demonstration.
+
+Deliverables:
+
+- Final validation report.
+- Reproducibility instructions.
+- Final repository checkpoint.
+
+Completion criteria:
+
+- Main implementation and results are traceable.
+- Critical tests pass.
+- Demonstration procedure is executable.
+- Known limitations are documented.
+
+### Phase 18 - Technical Report
+
+Objective:
+
+Produce the final scientific and technical report.
+
+Planned sections:
+
+- Introduction.
+- Multimedia context.
+- Related work.
+- Dataset.
+- Proposed architecture.
+- Implementation.
+- Experimental methodology.
+- Results.
+- Computational efficiency.
+- Limitations.
+- Conclusions.
+- References.
+
+Completion criteria:
+
+- Original contribution clearly identifiable.
+- Architecture and training methodology documented.
+- Scientific claims supported by experimental evidence.
+- Relevant course concepts explicitly connected.
+
+### Phase 19 - Presentation and Demonstration
+
+Objective:
+
+Prepare the final project presentation and demonstrate
+the implemented model.
+
+Activities:
+
+- Prepare presentation slides.
+- Explain the proposed architecture.
+- Explain the implementation.
+- Present training and validation results.
+- Present comparative benchmark results.
+- Present computational efficiency analysis.
+- Prepare an inference demonstration.
+- Prepare for technical questions.
+- Rehearse the presentation.
+
+Completion criteria:
+
+- Original implementation clearly demonstrated.
+- Technical design choices can be explained.
+- Experimental results are accurately presented.
+- Presentation and demonstration are ready.
+
+## 6. Main Milestones
+
+| Milestone | Target phase | Description |
+|---|---|---|
+| M1 | 01 | Development repository initialized |
+| M2 | 05 | Dataset and preprocessing pipeline ready |
+| M3 | 08 | Custom model implemented and validated |
+| M4 | 10 | End-to-end GPU training verified |
+| M5 | 12 | Final trained model available |
+| M6 | 14 | Comparative benchmark completed |
+| M7 | 17 | Implementation and experiments validated |
+| M8 | 19 | Final presentation and demonstration ready |
+
+## 7. Progression Rules
+
+- Validate significant activities before dependent work.
+- Preserve important milestones through Git commits.
+- Record technical decisions and their rationale.
+- Maintain one Markdown completion report per phase.
+- Update STATUS.md after significant progress.
+- Keep the official test set separate from development.
+- Distinguish measured results from estimates.
+- Avoid unnecessary infrastructure complexity.
+- Prioritize the original model implementation.
+- Document deviations from the planned roadmap.
+
+The roadmap does not require every optional experiment
+to be completed before the project can progress.
+
+## 8. Current Constraints
+
+- Revised project direction awaiting instructor approval.
+- Personal storage allowance not yet established.
+- Complete physical dataset coverage not yet verified.
+- GPU framework compatibility not yet validated.
+- Final architecture not yet selected.
+- H100 availability not required.
+
+Heavy dataset preparation, model development and training
+must remain subject to the applicable approval and
+technical prerequisites.
+
+## 9. Current Position
+
+Current phase:
+
+    Phase 01 - Repository Initialization
+
+Repository preparation and validation are complete.
+The initial Git checkpoint remains pending.
+
+Next planned phase:
+
+    Phase 02 - State of the Art
+
+Detailed operational progress is maintained in STATUS.md.

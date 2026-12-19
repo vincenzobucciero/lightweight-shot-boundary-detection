@@ -1,0 +1,250 @@
+# Technical Decision Log
+
+## 1. Purpose
+
+This document records significant project decisions,
+their rationale and their current status.
+
+Decisions must remain traceable throughout development.
+
+Proposed decisions must not be interpreted as finalized
+technical specifications.
+
+## 2. Decision Status
+
+| Status | Meaning |
+|---|---|
+| CONFIRMED | Accepted project decision |
+| PROPOSED | Candidate decision requiring validation |
+| DEFERRED | Decision intentionally postponed |
+| SUPERSEDED | Replaced by a subsequent decision |
+| REJECTED | Considered but not adopted |
+
+## 3. Decision Register
+
+### Phase 00 - Cluster Resource Audit
+
+| ID | Decision | Status |
+|---|---|---|
+| D001 | Create an independent project repository | CONFIRMED |
+| D002 | Preserve the previous project repository | CONFIRMED |
+| D003 | Target the complete ClipShots dataset | CONFIRMED |
+| D004 | Use GPU acceleration for model training and neural inference | CONFIRMED |
+| D005 | Use Micromamba for environment management | PROPOSED |
+| D006 | Maintain one Markdown report per completed phase | CONFIRMED |
+| D007 | Maintain technical documentation in English | PROPOSED |
+| D008 | Initially use single-GPU training | PROPOSED |
+| D009 | Use the verified V100 as the initial development GPU | PROPOSED |
+| D010 | Store the dataset outside the Git repository | PROPOSED |
+| D011 | Maintain independent experiment execution records | PROPOSED |
+| D012 | Separate PyTorch and TensorFlow environments | PROPOSED |
+| D013 | Selectively reuse verified supporting code | PROPOSED |
+| D014 | Consider Python 3.11 for the new environment | PROPOSED |
+| D015 | Preserve the previous project checkpoint | CONFIRMED |
+| D016 | Initially retain the recorded baseline revisions | PROPOSED |
+| D017 | Record declared and resolved software dependencies | PROPOSED |
+| D018 | Keep previous and new experimental results separate | PROPOSED |
+| D019 | Reuse existing ClipShots archives | PROPOSED |
+| D020 | Construct validation exclusively from development data | PROPOSED |
+| D021 | Perform dataset splitting at video level | PROPOSED |
+| D022 | Investigate only_gradual supervision semantics | PROPOSED |
+| D023 | Include no-transition videos in final evaluation | PROPOSED |
+| D024 | Preserve original dataset annotations | PROPOSED |
+| D025 | Do not redistribute original videos through Git | PROPOSED |
+
+D003 represents a project target, not a verified guarantee
+of complete physical dataset availability.
+
+D004 applies to neural workloads. PySceneDetect retains
+its standard CPU-based execution.
+
+### Phase 01 - Repository Initialization
+
+| ID | Decision | Status |
+|---|---|---|
+| D026 | Name the repository lightweight-shot-boundary-detection | CONFIRMED |
+| D027 | Use main as the initial Git branch | CONFIRMED |
+| D028 | Adopt a modular src-based repository structure | CONFIRMED |
+| D029 | Separate original model code from external baseline integrations | CONFIRMED |
+| D030 | Preserve initial empty directories using .gitkeep | CONFIRMED |
+| D031 | Exclude large generated artifacts from Git | CONFIRMED |
+| D032 | Selectively version scientific results and experiment metadata | CONFIRMED |
+| D033 | Use VS Code Remote SSH as the development interface | CONFIRMED |
+| D034 | Use PyTorch as the primary deep learning framework | CONFIRMED |
+| D035 | Investigate a lightweight CNN and temporal convolution architecture | PROPOSED |
+| D036 | Investigate three-class frame-level prediction | PROPOSED |
+| D037 | Initially train the custom model from random initialization | PROPOSED |
+| D038 | Separate smoke, pilot and full training stages | CONFIRMED |
+| D039 | Prioritize the original implementation over optional experiments | CONFIRMED |
+| D040 | Exclude GUI development from the current project scope | CONFIRMED |
+| D041 | Select the repository license | DEFERRED |
+| D042 | Configure the remote Git repository | DEFERRED |
+| D043 | Configure Git author identity locally before the first commit | CONFIRMED |
+| D044 | Keep instructor approval as a prerequisite for substantive development | CONFIRMED |
+
+## 4. Decision Rationale
+
+### 4.1 Independent Repository
+
+Related decisions: D001, D002, D015, D026.
+
+The previous project represents a completed comparative
+benchmark and must remain independently accessible.
+
+The new repository establishes a separate development
+history focused on an original neural implementation.
+
+Previous repository:
+
+    /home/v.bucciero/projects/shot-boundary-detection
+
+Recorded checkpoint:
+
+    94c8715ce34d022482e9e1f4ffc0dbf2e96dda90
+
+### 4.2 Dataset and Evaluation Integrity
+
+Related decisions: D003, D019-D025.
+
+The complete official ClipShots dataset is the target.
+
+The existing archive parts should be reused where possible
+to avoid unnecessary downloads and storage duplication.
+
+The official test set must remain separate from model
+training and configuration selection.
+
+Annotation anomalies and supervision ambiguities must be
+investigated before generating training labels.
+
+Videos without annotated transitions should be retained
+in evaluation unless a documented validity issue prevents
+their inclusion.
+
+### 4.3 GPU and HPC Strategy
+
+Related decisions: D004, D008, D009, D011.
+
+Initial development should use the verified V100 GPU.
+
+The project must not depend on access to the H100 partition.
+
+Single-GPU execution is the initial strategy because
+distributed training would introduce additional complexity
+without an established requirement.
+
+SLURM accounting is disabled, so experiment metadata
+must be collected independently.
+
+### 4.4 Software Environment Isolation
+
+Related decisions: D005, D012, D014, D017, D034.
+
+Separate software environments are proposed to reduce
+dependency conflicts between PyTorch and TensorFlow.
+
+Existing environments from the previous project must
+remain unchanged.
+
+Exact framework and Python versions will be selected
+according to compatibility and runtime validation.
+
+### 4.5 Original Implementation
+
+Related decisions: D013, D029, D035-D037.
+
+The primary project contribution is a custom neural
+architecture implemented and trained independently.
+
+Existing supporting code may be reused after review,
+but external baseline models must remain clearly
+distinguishable from the original contribution.
+
+CNN-based spatial extraction and temporal convolutions
+represent the initial architectural direction.
+
+The final model design remains open.
+
+### 4.6 Repository Organization
+
+Related decisions: D010, D027-D032.
+
+The repository separates source code, configurations,
+baseline integrations, tests, documentation and results.
+
+Large datasets, checkpoints, logs and generated binary
+artifacts must remain outside Git version control.
+
+Selected scientific results and reproducibility metadata
+may be committed after content and size review.
+
+Git ignore rules do not replace pre-commit inspection.
+
+### 4.7 Training and Experimental Priorities
+
+Related decisions: D038-D040.
+
+Smoke training must establish implementation correctness
+before expensive experiments.
+
+Pilot training must establish practical resource
+requirements and training configurations.
+
+Full training must use configurations selected without
+consulting the official test results.
+
+Optional ablation studies and multiple-seed experiments
+must not prevent completion of the primary contribution.
+
+GUI development is outside the current project scope.
+
+### 4.8 Documentation and Development Workflow
+
+Related decisions: D006, D007, D033.
+
+Development is performed through VS Code Remote SSH.
+
+Each completed phase must have a dedicated Markdown
+report containing activities, evidence, decisions,
+results and remaining limitations.
+
+The current project state is maintained in STATUS.md.
+
+English is the current documentation convention.
+
+### 4.9 Deferred Repository Decisions
+
+Related decisions: D041-D043.
+
+The project license has not yet been selected.
+
+No Git remote has been configured.
+
+Git author identity has been configured locally.
+The effective author and committer identities have been
+verified before the initial commit.
+
+Global Git configuration must not be modified unnecessarily.
+
+### 4.10 Instructor Approval
+
+Related decision: D044.
+
+The revised project direction has been submitted to the
+instructor for approval.
+
+Repository preparation may proceed, but substantive
+model development and expensive computational activities
+remain subject to approval and technical prerequisites.
+
+## 5. Decision Maintenance
+
+New significant decisions should receive sequential IDs.
+
+Changes to existing decisions must be documented rather
+than silently replacing their original rationale.
+
+Experimental decisions should reference supporting
+measurements when available.
+
+The next available decision identifier is D045.

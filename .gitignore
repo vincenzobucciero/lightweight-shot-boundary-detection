@@ -1,0 +1,164 @@
+# ============================================================
+# Python
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ============================================================
+# Testing, coverage and development caches
+# ============================================================
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# ============================================================
+# Virtual environments
+# ============================================================
+
+.venv/
+venv/
+env/
+.conda/
+.micromamba/
+
+# ============================================================
+# Credentials and local configuration
+# ============================================================
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# ============================================================
+# IDE and operating system files
+# ============================================================
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ============================================================
+# Datasets and external repositories
+# ============================================================
+
+/data/
+/datasets/
+/external/
+/cache/
+
+# Video files
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.webm
+*.flv
+*.mpeg
+*.mpg
+
+# Dataset archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.gz
+
+# Preprocessed binary data
+*.npy
+*.npz
+*.hdf5
+*.lmdb
+*.tfrecord
+*.tfrecords
+*.pkl
+*.pickle
+
+# ============================================================
+# Model weights and checkpoints
+# ============================================================
+
+/checkpoints/*
+!/checkpoints/.gitkeep
+
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.keras
+*.onnx
+*.pb
+*.tflite
+
+# ============================================================
+# Runtime logs and experiment artifacts
+# ============================================================
+
+/logs/*
+!/logs/.gitkeep
+
+*.log
+slurm-*.out
+events.out.tfevents.*
+wandb/
+mlruns/
+lightning_logs/
+runs/
+
+# Generated experiment artifacts
+/experiments/**/checkpoints/
+/experiments/**/logs/
+/experiments/**/artifacts/
+/experiments/**/tensorboard/
+/experiments/**/predictions/
+
+/results/**/predictions/
+/results/**/raw/
+/results/**/temporary/
+
+# ============================================================
+# Temporary and incomplete files
+# ============================================================
+
+*.tmp
+*.temp
+*.partial
+*.bak
+
+# ============================================================
+# LaTeX generated files
+# ============================================================
+
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.out
+
+/reports/**/*.pdf
