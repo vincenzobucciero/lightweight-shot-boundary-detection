@@ -80,7 +80,7 @@ its standard CPU-based execution.
 | D041 | Select the repository license | DEFERRED |
 | D042 | Configure the remote Git repository | DEFERRED |
 | D043 | Configure Git author identity locally before the first commit | CONFIRMED |
-| D044 | Keep instructor approval as a prerequisite for substantive development | CONFIRMED |
+| D044 | Keep instructor approval as a prerequisite for substantive development, subject to the scoped Phase 03 exception in D052 | CONFIRMED |
 | D045 | Compare one custom trained detector against PySceneDetect and pretrained TransNetV2 | CONFIRMED |
 | D046 | Use validated local ClipShots annotations and recorded provenance as the experimental reference | PROPOSED |
 | D047 | Investigate noncausal dilated temporal convolution and explicit embedding differences | PROPOSED |
@@ -88,6 +88,9 @@ its standard CPU-based execution.
 | D049 | Freeze model configuration, baseline settings and evaluation rules before final test evaluation | PROPOSED |
 | D050 | Separate model-only and end-to-end inference measurements and document CPU and GPU execution conditions | PROPOSED |
 | D051 | Treat supplemental and synthetic supervision as controlled optional experiments using development data only | PROPOSED |
+| D052 | Authorize Phase 03 dataset acquisition before the instructor response without treating approval as received | CONFIRMED |
+| D053 | Use the consolidated checksum-pinned ClipShots dataset manifest as the physical dataset inventory | CONFIRMED |
+| D054 | Preserve unavailable source-video identities in the manifest and exclude unavailable files from the usable video collection | CONFIRMED |
 
 ## 4. Decision Rationale
 

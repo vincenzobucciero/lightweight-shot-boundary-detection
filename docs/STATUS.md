@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Last update | 2026-12-19 |
-| Latest completed phase | 02 - State of the Art |
-| Next planned phase | 03 - Dataset Acquisition |
-| Phase 02 status | COMPLETED |
+| Last update | 2026-12-20 |
+| Latest completed phase | 03 - Dataset Acquisition |
+| Next planned phase | 04 - Dataset Analysis |
+| Phase 03 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | PENDING |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -24,7 +24,7 @@
 | 00 | Cluster Resource Audit | COMPLETED WITH RESERVATIONS |
 | 01 | Repository Initialization | COMPLETED |
 | 02 | State of the Art | COMPLETED |
-| 03 | Dataset Acquisition | PENDING |
+| 03 | Dataset Acquisition | COMPLETED WITH RESERVATIONS |
 | 04 | Dataset Analysis | PENDING |
 | 05 | Data Preprocessing | PENDING |
 | 06 | Architecture Design | PENDING |
@@ -46,11 +46,16 @@
 
 | Step | Activity | Status |
 |---|---|---|
-| 02.1-02.11 | Literature review, comparative analysis and preliminary design | COMPLETED |
-| 02.12 | Phase completion report and integrity verification | COMPLETED |
-| 02.13 | Documentation consolidation and closure checkpoint | COMPLETED |
+| 03.1-03.2 | Storage and archive metadata verification | COMPLETED WITH RESERVATIONS |
+| 03.3-03.5 | Archive integrity, inventory and annotation correspondence | COMPLETED |
+| 03.6-03.7 | Extraction design, implementation and testing | COMPLETED |
+| 03.8 | Full selective dataset extraction | COMPLETED |
+| 03.9 | Physical, metadata and decoding validation | COMPLETED |
+| 03.10 | Consolidated dataset manifest | COMPLETED |
+| 03.11 | Phase completion report | COMPLETED |
+| 03.12 | Documentation consolidation and closure checkpoint | COMPLETED |
 
-Phase 03 is the next planned phase and has not started.
+Phase 04 is the next planned phase and has not started.
 
 ## 4. Latest Verified Results
 
@@ -127,6 +132,40 @@ Initial checkpoint:
 The architecture and analytical parameter estimates are
 preliminary and have not yet been experimentally validated.
 
+### Phase 03
+
+- Existing three-part ClipShots archive reused.
+- Combined archive size: 48303763769 bytes.
+- Gzip integrity and complete archive inventory verified.
+- Annotation inventory: 5917 records.
+- Exact archive filename coverage: 5917/5917.
+- One zero-byte source video documented: train/5186782609.mp4.
+- Original selective extraction software implemented.
+- Extraction unit tests: 21/21 passed on the cluster.
+- Physical extraction: 5916 nonempty videos.
+- Independent video SHA-256 verification: 5916/5916.
+- Original annotation digests preserved: 3/3.
+- Metadata validation: 5916/5916.
+- Full strict video decoding: 5916/5916.
+- Verified test videos: 500/500.
+- Total decoded frames: 32672418.
+- Extracted video payload: 49235441480 bytes.
+- Consolidated manifest: 5917 records, including the unavailable video.
+- No training, model implementation or SBD benchmark performed.
+- Instructor approval remains pending; dataset acquisition was
+  explicitly authorized by the project author.
+
+Canonical dataset manifest SHA-256:
+
+    f29ca229376f2e6166fec60267ce044235451d910cbca74fee2430de02c2dd00
+
+The physical dataset is available at:
+
+    $HOME/datasets/clipshots
+
+Availability and decodability do not establish annotation validity
+or training eligibility. Per-video annotation analysis remains pending.
+
 ## 5. Development Environment
 
 Development interface:
@@ -191,11 +230,9 @@ Ignored files were not independently integrity-checked.
 | L002 | Generic GPU resource labels | Verify actual allocated hardware |
 | L003 | GPU model verified only on gn03 | Verify additional nodes when needed |
 | L004 | H100 hardware not verified | Optional verification |
-| L005 | Complete physical dataset coverage unverified | Phase 03 |
 | L006 | PyTorch GPU compatibility unverified | Before GPU-dependent development |
-| L007 | Personal storage allowance unknown | Before full dataset extraction |
-| L008 | Instructor approval pending | Before substantive development |
-| L009 | Current archive integrity unverified | Phase 03 |
+| L007 | Personal storage allowance unknown | Before additional large preprocessing caches or storage allocations |
+| L008 | Instructor approval pending | Before substantive model development; Phase 03 was explicitly authorized by the project author (D052) |
 | L010 | Only gradual supervision semantics unresolved | Phase 04 |
 | L011 | Annotation anomaly policy unresolved | Phase 04 |
 | L012 | TensorFlow GPU compatibility unverified | Before neural baseline evaluation |
@@ -204,12 +241,14 @@ Ignored files were not independently integrity-checked.
 | L015 | Repository license not selected | Before public release |
 | L017 | Git remote not configured | Deferred |
 | L018 | External baseline license review pending | Before code redistribution |
+| L019 | One zero-byte ClipShots source video | Retain documented unavailability or verify a separately recovered replacement |
 
 ## 8. Experimental Status
 
 | Component | Status |
 |---|---|
 | Custom model | NOT IMPLEMENTED |
+| Physical dataset | ACQUIRED AND VERIFIED WITH ONE SOURCE EXCEPTION |
 | Training dataset | NOT PREPARED |
 | Validation split | NOT CREATED |
 | Test protocol | NOT FINALIZED |
@@ -224,11 +263,10 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Confirm instructor approval before substantive development.
-2. Begin Phase 03 - Dataset Acquisition when authorized.
-3. Verify permitted storage usage, archive integrity and physical dataset coverage.
-
-Substantive development remains subject to instructor approval.
+1. Begin Phase 04 - Dataset Analysis with read-only checks.
+2. Verify per-video frame counts, annotation conventions and transition validity.
+3. Resolve supplemental supervision semantics and plan development-only splitting.
+4. Confirm instructor approval before substantive model development.
 
 ## 10. Resume Instructions
 

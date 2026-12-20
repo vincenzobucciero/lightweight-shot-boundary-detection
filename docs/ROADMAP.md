@@ -203,6 +203,14 @@ Completion criteria:
 - Missing or invalid videos documented.
 - Physical dataset available for subsequent analysis.
 
+**Status:** COMPLETED WITH RESERVATIONS.
+
+Completion date: 2026-12-20.
+
+Completion report: [03_dataset_acquisition.md](phases/03_dataset_acquisition.md).
+
+The consolidated dataset contains 5917 annotation records and 5916 physically verified and fully decodable videos, including all 500 test videos. One zero-byte source video is explicitly recorded as unavailable.
+
 ### Phase 04 - Dataset Analysis
 
 Objective:
