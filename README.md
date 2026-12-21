@@ -78,17 +78,22 @@ differences and a noncausal Temporal Convolutional Network.
 | Temporal feature dimension | 64 |
 | TCN dilations | 1, 2, 4, 8, 16 |
 | Raw-frame receptive field | 126 frames |
-| Trainable parameters | 183,474 (analytical) |
+| Trainable parameters | 183,474 (verified implementation) |
 | MAC per input window | 893,943,808 (analytical) |
 
 The two output channels represent independent hard-cut
 and gradual-transition logits. Training will use masked
 binary cross-entropy with logits.
 
-The initial architecture has been specified and validated
-through analytical calculations and synthetic reference checks.
-The PyTorch implementation and experimental validation
-remain pending.
+The initial architecture has been implemented in PyTorch.
+The actual trainable parameter count matches the analytical design.
+
+Synthetic CPU and CUDA tests verified forward and backward
+execution, masked loss, virtual-frame isolation and numerical
+equivalence between full-sequence and stitched-window logits.
+
+Real-video model integration, training and experimental
+validation remain pending.
 
 See [Model architecture](docs/MODEL_ARCHITECTURE.md).
 
@@ -106,8 +111,8 @@ established shot boundary detection approaches.
 PySceneDetect and TransNetV2 are external methods used
 exclusively as comparative baselines.
 
-The proposed model will be implemented and trained independently
-using PyTorch.
+The proposed model has been implemented independently using
+PyTorch and will be trained on the established development split.
 
 ## Dataset
 
@@ -167,6 +172,12 @@ using SLURM for resource allocation.
 The initial hardware audit verified access to an NVIDIA Tesla
 V100-SXM2 GPU with 32 GiB of VRAM.
 
+A dedicated sbd-torch environment uses Python 3.10.22
+and PyTorch 2.14.1+cu126.
+
+Native CUDA execution and complete synthetic model forward
+and backward passes have been verified on the V100.
+
 GPU acceleration is planned for model training and neural
 network inference.
 
@@ -209,20 +220,21 @@ excluded from Git version control.
 
 ## Project Status
 
-The project has completed Phases 00-06, with the
+The project has completed Phases 00-07, with the
 documented reservations recorded in STATUS.md.
 
-The initial dataset and preprocessing pipeline are
-implemented and validated at the data level.
+The dataset and preprocessing pipeline are implemented
+and validated at the data level.
 
-The custom architecture candidate has been specified,
-including spatial feature extraction, temporal embedding
-differences, noncausal temporal convolution, independent
-classification logits, masked loss and event postprocessing.
+The initial custom model has been implemented in PyTorch.
+The verified architecture contains 183,474 trainable
+parameters and a 126-frame raw receptive field.
 
-The temporal boundary reference passed all eight sequence
-length checks. The postprocessing reference passed nine
-synthetic checks.
+The complete model passed synthetic CPU and CUDA
+forward and backward validation.
+
+Eight full-sequence versus stitched-window GPU checks
+passed, with a maximum reported absolute error of 1.907e-06.
 
 The full repository unit-test regression passed 148/148 tests.
 
@@ -232,18 +244,20 @@ The full repository unit-test regression passed 148/148 tests.
 - Dataset acquisition and analysis: completed with reservations.
 - Data preprocessing: completed with reservations.
 - Architecture design: completed with reservations.
-- Model implementation: pending.
+- Model implementation: completed with reservations.
+- Model testing: pending.
 - Model training and comparative evaluation: pending.
 
-The next planned phase is Phase 07 - Model Implementation.
+The next planned phase is Phase 08 - Model Testing.
 
-No custom neural model has been implemented or trained.
-No detector performance or final comparative evaluation
-results are available.
+The custom model has not yet been trained or integrated
+with real ClipShots batches. No detector accuracy results
+or final comparative evaluation results are available.
 
-Instructor approval remains pending. Earlier scoped author
-authorizations and conceptual architecture design do not
-establish instructor approval for model development or training.
+Instructor approval remains pending. The project author
+explicitly authorized Phase 07 implementation and smoke
+testing without authorizing full training or treating
+instructor approval as received.
 
 ## Documentation
 
@@ -261,6 +275,8 @@ directory, including:
 - [Phase 04 report](docs/phases/04_dataset_analysis.md).
 - [Phase 05 report](docs/phases/05_data_preprocessing.md).
 - [Phase 06 report](docs/phases/06_architecture_design.md).
+- [Phase 07 report](docs/phases/07_model_implementation.md).
+- [Complete model GPU validation evidence](docs/evidence/phase07/model_gpu_validation_36586.json).
 - [Model architecture](docs/MODEL_ARCHITECTURE.md).
 - Dataset documentation (planned).
 - Experimental protocol (planned).

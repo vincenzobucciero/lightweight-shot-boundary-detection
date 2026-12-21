@@ -39,7 +39,7 @@ technical specifications.
 | D011 | Maintain independent experiment execution records | PROPOSED |
 | D012 | Separate PyTorch and TensorFlow environments | PROPOSED |
 | D013 | Selectively reuse verified supporting code | PROPOSED |
-| D014 | Consider Python 3.11 for the new environment | PROPOSED |
+| D014 | Consider Python 3.11 for the new environment | SUPERSEDED |
 | D015 | Preserve the previous project checkpoint | CONFIRMED |
 | D016 | Initially retain the recorded baseline revisions | PROPOSED |
 | D017 | Record declared and resolved software dependencies | PROPOSED |
@@ -80,7 +80,7 @@ its standard CPU-based execution.
 | D041 | Select the repository license | DEFERRED |
 | D042 | Configure the remote Git repository | DEFERRED |
 | D043 | Configure Git author identity locally before the first commit | CONFIRMED |
-| D044 | Keep instructor approval as a prerequisite for substantive development, subject to the scoped author-authorized exceptions in D052 and D061 | CONFIRMED |
+| D044 | Keep instructor approval as a prerequisite for substantive development, subject to the scoped author-authorized exceptions in D052, D061 and D076 | CONFIRMED |
 | D045 | Compare one custom trained detector against PySceneDetect and pretrained TransNetV2 | CONFIRMED |
 | D046 | Use validated local ClipShots annotations and recorded provenance as the experimental reference | CONFIRMED |
 | D047 | Investigate noncausal dilated temporal convolution and explicit embedding differences | PROPOSED |
@@ -112,6 +112,18 @@ its standard CPU-based execution.
 | D073 | Require intermediate temporal masking and full-model versus stitched-window numerical equivalence as model correctness gates | CONFIRMED |
 | D074 | Decode video-level probabilities into deterministic hard-cut and gradual intervals after stitching, with development-only threshold calibration | CONFIRMED |
 | D075 | Consolidate the initial architecture, component checksums and analytical complexity estimates while deferring actual runtime configuration, GPU measurements and final experimental selection | CONFIRMED |
+
+### Phase 07 - Model Implementation
+
+| ID | Decision | Status |
+|---|---|---|
+| D076 | Authorize Phase 07 model implementation and smoke testing before the instructor response, without establishing instructor approval or authorizing full training | CONFIRMED |
+| D077 | Adopt the dedicated sbd-torch environment with Python 3.10.22 and PyTorch 2.14.1+cu126, validated on the V100, while preserving the previous environments | CONFIRMED |
+| D078 | Implement the initial v1 architecture as reusable PyTorch package modules, with 183474 actual trainable parameters and two independent raw classification logits | CONFIRMED |
+| D079 | Use the implemented weighted masked BCE-with-logits with pre-loss mask exclusion and active-channel reduction; require optimizer-update exclusion for all-masked batches in the future training loop | CONFIRMED |
+| D080 | Construct the supported v1 model and primary loss from the immutable checksum-verified architecture configuration; reject unsupported or modified configuration artifacts | CONFIRMED |
+| D081 | Retain intermediate temporal masking and the 63/131/62 window partition following synthetic full-model CUDA equivalence validation; require real-data integration checks before final inference | CONFIRMED |
+| D082 | Preserve resolved environment inventories, persistent GPU validation entrypoints and compact execution evidence; distinguish synthetic memory observations from actual training and inference benchmarks | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -177,8 +189,14 @@ dependency conflicts between PyTorch and TensorFlow.
 Existing environments from the previous project must
 remain unchanged.
 
-Exact framework and Python versions will be selected
-according to compatibility and runtime validation.
+Phase 07 selected Python 3.10.22 and PyTorch 2.14.1+cu126
+for the separate sbd-torch environment, superseding the
+earlier Python 3.11 candidate in D014.
+
+The selected framework was validated on the V100 under D077.
+The existing preprocessing environment remains separate.
+Full multimedia integration and TensorFlow GPU validation
+remain pending.
 
 ### 4.5 Original Implementation
 
@@ -269,10 +287,13 @@ model development and expensive computational activities
 remain subject to approval and technical prerequisites.
 
 The project author explicitly authorized the scoped Phase 03
-dataset acquisition (D052) and Phase 05 preprocessing (D061)
-before receiving the instructor response. These authorizations
-do not establish instructor approval or automatically extend
-to later model development and training.
+dataset acquisition (D052), Phase 05 preprocessing (D061)
+and Phase 07 implementation and smoke testing (D076)
+before receiving the instructor response.
+
+These authorizations do not establish instructor approval
+or automatically extend to later substantive development
+and complete model training.
 
 ### 4.11 Validated Preprocessing Candidate
 
@@ -293,9 +314,10 @@ Exhaustive membership remains the primary training candidate.
 Optional stratified membership and positive-only supplemental
 supervision remain separate experimental choices.
 
-The final model boundary behavior, masked loss, framework integration,
+Phase 07 implemented the masked model objective and verified
+synthetic model boundary behavior. Real-video framework integration,
 batch scheduling and GPU training performance require subsequent
-implementation and validation.
+validation.
 
 See [Phase 05 report](phases/05_data_preprocessing.md).
 
@@ -312,16 +334,19 @@ The raw-frame receptive field is 126 frames.
 Independent hard-cut and gradual-transition logits preserve
 compatibility with the Phase 05 supervision policy.
 
-The masked loss and temporal boundary policy have passed
-numerical reference checks. Actual PyTorch gradient behavior,
-full-model equivalence and GPU execution remain unverified.
+The masked loss and temporal boundary policy passed the
+Phase 06 numerical reference checks. Phase 07 subsequently
+validated actual PyTorch gradients, full-model synthetic
+equivalence and V100 CUDA execution.
 
 The postprocessing reference defines deterministic initial
 event reconstruction rules. Final thresholds and evaluation
 matching rules remain subject to development validation.
 
-The consolidated architecture descriptor is a design reference,
-not an automatically instantiated model configuration.
+The consolidated architecture descriptor remains an immutable
+Phase 06 design snapshot. Phase 07 implements a strict runtime
+loader for the supported v1 configuration without modifying
+the historical specification.
 
 Phase 06 conceptual design does not establish instructor
 approval or extend previous author authorizations to
@@ -330,6 +355,41 @@ substantive model implementation and training.
 See [Model architecture](MODEL_ARCHITECTURE.md).
 
 See [Phase 06 report](phases/06_architecture_design.md).
+
+### 4.13 Verified Initial Model Implementation
+
+Related decisions: D076-D082.
+
+The original v1 architecture has been implemented independently
+in PyTorch using reusable spatial and temporal modules.
+
+The actual trainable parameter count is 183474, matching the
+analytical architecture estimate.
+
+The dedicated sbd-torch environment and synthetic complete
+model execution were verified on the V100.
+
+The runtime model loader checks the pinned design and referenced
+artifacts before constructing the supported model and loss.
+
+Actual masked gradients and temporal window reconstruction
+passed synthetic CPU and CUDA checks.
+
+Complete model GPU validation passed for eight sequence
+lengths, with a maximum reported absolute error of 1.907e-06.
+
+The measured peak allocated memory of approximately 407.38 MiB
+and reserved memory of 518 MiB describe a synthetic single-window
+backward test without an optimizer update.
+
+The initial implementation is not a trained or final
+experimentally selected model. Real-video integration,
+checkpoint behavior, optimizer updates, experimental
+configuration selection and final evaluation remain pending.
+
+See [Phase 07 report](phases/07_model_implementation.md).
+
+See [GPU validation evidence](evidence/phase07/model_gpu_validation_36586.json).
 
 ## 5. Decision Maintenance
 
@@ -341,4 +401,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D076.
+The next available decision identifier is D083.

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lightweight-shot-boundary-detection"
+version = "0.1.0"
+description = "Lightweight spatiotemporal neural architecture for video shot boundary detection"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.2,<2.3",
+    "torch>=2.14.1,<2.15"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["shot_detection*"]
+namespaces = false

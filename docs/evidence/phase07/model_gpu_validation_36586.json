@@ -1,0 +1,121 @@
+{
+  "absolute_tolerance": 1e-05,
+  "architecture_sha256": "2a2b242daf74464cd65dda9d802049819a3fb0db713fb1a9ee7de672ce7790d0",
+  "backward_validation": {
+    "component_gradients": {
+      "classification_head": {
+        "finite_gradients": true,
+        "nonzero_gradients": true
+      },
+      "spatial_encoder": {
+        "finite_gradients": true,
+        "nonzero_gradients": true
+      },
+      "temporal_fusion": {
+        "finite_gradients": true,
+        "nonzero_gradients": true
+      },
+      "temporal_network": {
+        "finite_gradients": true,
+        "nonzero_gradients": true
+      }
+    },
+    "input_shape": [
+      1,
+      256,
+      3,
+      36,
+      64
+    ],
+    "loss": 1.299582839012146,
+    "maximum_allocated_memory_mib": 407.37548828125,
+    "maximum_reserved_memory_mib": 518.0,
+    "optimizer_update_performed": false,
+    "output_shape": [
+      1,
+      256,
+      2
+    ],
+    "status": "PASS",
+    "supervised_positions": 260,
+    "virtual_input_gradients_zero": true
+  },
+  "dataset_accessed": false,
+  "environment": {
+    "compiled_cuda": "12.6",
+    "compute_capability": [
+      7,
+      0
+    ],
+    "cudnn": 91002,
+    "gpu": "Tesla V100-SXM2-32GB",
+    "hostname": "gn01.e4.cluster",
+    "pytorch": "2.14.1+cu126",
+    "slurm_job_id": "36586",
+    "total_memory_mib": 32494.125
+  },
+  "full_chunked_equivalence": [
+    {
+      "complete_unique_core_coverage": true,
+      "frames": 1,
+      "max_absolute_error": 2.682209014892578e-07,
+      "status": "PASS",
+      "windows": 1
+    },
+    {
+      "complete_unique_core_coverage": true,
+      "frames": 70,
+      "max_absolute_error": 1.9073486328125e-06,
+      "status": "PASS",
+      "windows": 1
+    },
+    {
+      "complete_unique_core_coverage": true,
+      "frames": 131,
+      "max_absolute_error": 0.0,
+      "status": "PASS",
+      "windows": 1
+    },
+    {
+      "complete_unique_core_coverage": true,
+      "frames": 132,
+      "max_absolute_error": 0.0,
+      "status": "PASS",
+      "windows": 2
+    },
+    {
+      "complete_unique_core_coverage": true,
+      "frames": 256,
+      "max_absolute_error": 0.0,
+      "status": "PASS",
+      "windows": 2
+    },
+    {
+      "complete_unique_core_coverage": true,
+      "frames": 263,
+      "max_absolute_error": 0.0,
+      "status": "PASS",
+      "windows": 3
+    },
+    {
+      "complete_unique_core_coverage": true,
+      "frames": 400,
+      "max_absolute_error": 1.5497207641601562e-06,
+      "status": "PASS",
+      "windows": 4
+    },
+    {
+      "complete_unique_core_coverage": true,
+      "frames": 1024,
+      "max_absolute_error": 1.430511474609375e-06,
+      "status": "PASS",
+      "windows": 8
+    }
+  ],
+  "relative_tolerance": 0.0001,
+  "status": "PASS",
+  "synthetic_data_only": true,
+  "trainable_parameters": 183474,
+  "training_started": false,
+  "virtual_input_isolation": true
+}

@@ -1,0 +1,57 @@
+{
+  "artifact_sha256": {
+    "environments/create_sbd_torch.sh": "35cb60a5efbbafbc2b39f4c02ccfa37ab4a72ababf4484e9a70d6ee07573bc80",
+    "environments/requirements-torch-cu126.txt": "264a5286d4513c8aa2b7665e0eafd3ad4f099263fe3c25086e002059213b5e69",
+    "environments/sbd-torch-conda-explicit.txt": "06ccaac25a0821bab49aac466f6cd302bd554abe797b1f5c52cc5cad715d7dfd",
+    "environments/sbd-torch-pip-inventory.txt": "52efa6100f7ada1a7214c58308e43e8007a7c3b361cbf90d86ed5788e1c13b3e",
+    "environments/sbd-torch.yml": "81c61f902b4eadb798c6855f69bcc8042121c4664408b6eddeb931f1d50ba09b",
+    "scripts/training/validate_torch_gpu.py": "27ddbde41b728ebc868e4ed958bdeeada59f5ebdaaae3c1c2669a0c349490214",
+    "slurm/training/validate_torch_gpu.sbatch": "20b84f19b00247ed1d727ec44ce40ef6908050b48b8c55e44e5e357ba1b99b20"
+  },
+  "custom_model_validated": false,
+  "environment": "sbd-torch",
+  "execution": {
+    "compute_capability": [
+      7,
+      0
+    ],
+    "driver": "570.86.10",
+    "gpu": "Tesla V100-SXM2-32GB",
+    "hostname": "gn01.e4.cluster",
+    "native_sm70_support": true,
+    "slurm_job_id": 36560,
+    "visible_gpu_count": 1
+  },
+  "log": {
+    "path": "logs/torch_gpu_validation_36560.log",
+    "sha256": "da7a471a8d11acc182ad4e375e25a30d53be3248c4664d54e5da39ca5bc13607"
+  },
+  "schema_version": 1,
+  "software": {
+    "cuda": "12.6",
+    "cudnn_version_code": 91002,
+    "numpy": "2.2.6",
+    "python": "3.10.22",
+    "pytorch": "2.14.1+cu126"
+  },
+  "status": "GPU_SMOKE_TEST_PASSED",
+  "synthetic_observations": {
+    "allocated_memory_mib": 18.08642578125,
+    "gradient_parameter_tensors": 12,
+    "loss": 0.5386815667152405,
+    "peak_allocated_memory_mib": 33.83984375
+  },
+  "training_started": false,
+  "validation": {
+    "backward_pass": "PASS",
+    "depthwise_convolution": "PASS",
+    "dilated_temporal_convolution": "PASS",
+    "finite_gradients": "PASS",
+    "group_normalization": "PASS",
+    "layer_normalization": "PASS",
+    "matrix_multiplication": "PASS",
+    "numpy_interoperability": "PASS",
+    "spatial_convolution": "PASS"
+  },
+  "validation_date": "2026-12-21"
+}
