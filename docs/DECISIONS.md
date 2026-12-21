@@ -82,7 +82,7 @@ its standard CPU-based execution.
 | D043 | Configure Git author identity locally before the first commit | CONFIRMED |
 | D044 | Keep instructor approval as a prerequisite for substantive development, subject to the scoped Phase 03 exception in D052 | CONFIRMED |
 | D045 | Compare one custom trained detector against PySceneDetect and pretrained TransNetV2 | CONFIRMED |
-| D046 | Use validated local ClipShots annotations and recorded provenance as the experimental reference | PROPOSED |
+| D046 | Use validated local ClipShots annotations and recorded provenance as the experimental reference | CONFIRMED |
 | D047 | Investigate noncausal dilated temporal convolution and explicit embedding differences | PROPOSED |
 | D048 | Use common one-to-one event matching and report type-aware metrics only for compatible outputs | PROPOSED |
 | D049 | Freeze model configuration, baseline settings and evaluation rules before final test evaluation | PROPOSED |
@@ -91,6 +91,12 @@ its standard CPU-based execution.
 | D052 | Authorize Phase 03 dataset acquisition before the instructor response without treating approval as received | CONFIRMED |
 | D053 | Use the consolidated checksum-pinned ClipShots dataset manifest as the physical dataset inventory | CONFIRMED |
 | D054 | Preserve unavailable source-video identities in the manifest and exclude unavailable files from the usable video collection | CONFIRMED |
+| D055 | Adopt zero-based closed event intervals and arrival-frame supervision, mapping gradual targets to begin+1 through end | CONFIRMED |
+| D056 | Exclude invalid event geometry and mask ambiguous supervised targets without fabricating annotation repairs | CONFIRMED |
+| D057 | Keep one deterministic representative for identical annotation duplicates and exclude all conflicting duplicate copies from active supervised development | CONFIRMED |
+| D058 | Use reference-based primary supervision while distinguishing unmarked reference labels from manually verified negatives | CONFIRMED |
+| D059 | Keep only_gradual separate under positive-only partial supervision, without assuming that unmarked frames are negatives | CONFIRMED |
+| D060 | Freeze the checksum-pinned version-one 90/10 stratified development split with seed 42, unique active content hashes and all 500 official test videos preserved | CONFIRMED |
 
 ## 4. Decision Rationale
 

@@ -226,6 +226,7 @@ directory, including:
 - [Phase 01 report](docs/phases/01_repository_initialization.md).
 - [Phase 02 report](docs/phases/02_state_of_the_art.md).
 - [Phase 03 report](docs/phases/03_dataset_acquisition.md).
+- [Phase 04 report](docs/phases/04_dataset_analysis.md).
 - Architecture documentation (planned).
 - Dataset documentation (planned).
 - Experimental protocol (planned).

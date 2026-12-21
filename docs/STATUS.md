@@ -4,10 +4,10 @@
 
 | Field | Value |
 |---|---|
-| Last update | 2026-12-20 |
-| Latest completed phase | 03 - Dataset Acquisition |
-| Next planned phase | 04 - Dataset Analysis |
-| Phase 03 status | COMPLETED WITH RESERVATIONS |
+| Last update | 2026-12-21 |
+| Latest completed phase | 04 - Dataset Analysis |
+| Next planned phase | 05 - Data Preprocessing |
+| Phase 04 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | PENDING |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -25,7 +25,7 @@
 | 01 | Repository Initialization | COMPLETED |
 | 02 | State of the Art | COMPLETED |
 | 03 | Dataset Acquisition | COMPLETED WITH RESERVATIONS |
-| 04 | Dataset Analysis | PENDING |
+| 04 | Dataset Analysis | COMPLETED WITH RESERVATIONS |
 | 05 | Data Preprocessing | PENDING |
 | 06 | Architecture Design | PENDING |
 | 07 | Model Implementation | PENDING |
@@ -46,16 +46,24 @@
 
 | Step | Activity | Status |
 |---|---|---|
-| 03.1-03.2 | Storage and archive metadata verification | COMPLETED WITH RESERVATIONS |
-| 03.3-03.5 | Archive integrity, inventory and annotation correspondence | COMPLETED |
-| 03.6-03.7 | Extraction design, implementation and testing | COMPLETED |
-| 03.8 | Full selective dataset extraction | COMPLETED |
-| 03.9 | Physical, metadata and decoding validation | COMPLETED |
-| 03.10 | Consolidated dataset manifest | COMPLETED |
-| 03.11 | Phase completion report | COMPLETED |
-| 03.12 | Documentation consolidation and closure checkpoint | COMPLETED |
+| 04.1 | Annotation schema inspection | COMPLETED |
+| 04.2 | Annotated and decoded frame-count consistency | COMPLETED |
+| 04.3 | Temporal indexing and official evaluator inspection | COMPLETED WITH RESERVATIONS |
+| 04.4 | Annotation interval anomaly analysis | COMPLETED |
+| 04.5 | Transition distribution analysis | COMPLETED |
+| 04.6 | Gradual transition duration analysis | COMPLETED |
+| 04.7 | Nominal class imbalance analysis | COMPLETED |
+| 04.8 | Supplemental dataset semantics | COMPLETED WITH RESERVATIONS |
+| 04.9 | Exact duplication and content leakage analysis | COMPLETED WITH RESERVATIONS |
+| 04.10 | Supervision policy and candidate selection | COMPLETED WITH RESERVATIONS |
+| 04.11 | Deterministic stratified train/validation split | COMPLETED |
+| 04.12 | Statistical visualization generation | COMPLETED |
+| 04.13 | Phase completion report and checksum verification | COMPLETED |
+| 04.14 | Reproducibility, preservation and documentation consolidation | COMPLETED WITH RESERVATIONS |
 
-Phase 04 is the next planned phase and has not started.
+Phase 05 is the next planned phase and has not started.
+Instructor approval remains pending. Model development and training
+have not started.
 
 ## 4. Latest Verified Results
 
@@ -72,7 +80,7 @@ Phase 04 is the next planned phase and has not started.
 - JSON and TXT filename sets match for all three splits.
 - No duplicate filenames within the official lists.
 - No filename overlap between official splits.
-- Complete physical video coverage remains unverified.
+- Complete physical video coverage was still unverified in Phase 00; Phase 03 subsequently verified all available videos with one source exception.
 
 ### Phase 01
 
@@ -164,7 +172,52 @@ The physical dataset is available at:
     $HOME/datasets/clipshots
 
 Availability and decodability do not establish annotation validity
-or training eligibility. Per-video annotation analysis remains pending.
+or training eligibility. Per-video annotation analysis was subsequently
+performed in Phase 04.
+
+### Phase 04
+
+- Source annotation records: 5917.
+- Exact annotated/decoded frame-count matches: 5916/5916.
+- Raw interval entries: 166522.
+- Valid interval entries: 166408.
+- Invalid interval entries: 114.
+- Valid hard cuts: 126895.
+- Valid gradual transitions: 39513.
+- Unique available video content hashes: 5897.
+- Exact duplicate-content groups: 19.
+- Duplicate groups with identical annotations: 11.
+- Duplicate groups with conflicting valid intervals: 8.
+- Cross-official-split exact duplicate groups: 0.
+- Excluded conflicting records: 16.
+- Excluded redundant records: 11.
+- Excluded unavailable records: 1.
+- Training videos: 3273.
+- Validation videos: 364.
+- Supplemental candidate videos: 1752.
+- Official test videos: 500.
+- Active candidate frames: 32563036.
+- Deterministic validation fraction: 10 percent.
+- Split seed: 42, using seeded SHA-256 ranking.
+- Split generation repeated with identical output bytes.
+- Five statistical figures generated in PNG and PDF formats.
+- All five phase report checksums verified.
+- Five Phase 04 Python scripts passed syntax checks.
+- Previous repository checkpoint and Git working tree preserved.
+- No model implementation, training or evaluation performed.
+
+Development split manifest SHA-256:
+
+    1edf983cb60c1f8228895ea8ac2990d4706cff6289b0e4431ecfc076cf3e3fff
+
+Development split summary SHA-256:
+
+    2c54ddfbf16847c3271df264eb08eeec8bcf7652e9c71e71b13774765d2e6c36
+
+The split is frozen at version one. Reference annotations are not
+guaranteed complete, and exact file hashes do not detect recoded
+or visually similar duplicates. Target and mask implementation
+will be addressed during preprocessing.
 
 ## 5. Development Environment
 
@@ -217,8 +270,8 @@ No intentional modifications to the previous repository
 have been made during the new project initialization.
 
 The Step 01.9 preservation check passed.
-The recorded branch and HEAD remain unchanged, and the
-Git working tree was clean.
+The Phase 04 closure check reconfirmed the recorded branch,
+HEAD and clean Git working tree.
 
 Ignored files were not independently integrity-checked.
 
@@ -233,8 +286,8 @@ Ignored files were not independently integrity-checked.
 | L006 | PyTorch GPU compatibility unverified | Before GPU-dependent development |
 | L007 | Personal storage allowance unknown | Before additional large preprocessing caches or storage allocations |
 | L008 | Instructor approval pending | Before substantive model development; Phase 03 was explicitly authorized by the project author (D052) |
-| L010 | Only gradual supervision semantics unresolved | Phase 04 |
-| L011 | Annotation anomaly policy unresolved | Phase 04 |
+| L010 | Supplemental partial-supervision implementation pending | Implement and test positive-only label masking before supplemental training |
+| L011 | Annotation anomaly masking not implemented | Implement and test target construction and invalid-region masking in Phase 05 |
 | L012 | TensorFlow GPU compatibility unverified | Before neural baseline evaluation |
 | L013 | Final architecture not selected | Phase 06 |
 | L014 | Final experimental protocol not defined | Before final evaluation |
@@ -242,6 +295,8 @@ Ignored files were not independently integrity-checked.
 | L017 | Git remote not configured | Deferred |
 | L018 | External baseline license review pending | Before code redistribution |
 | L019 | One zero-byte ClipShots source video | Retain documented unavailability or verify a separately recovered replacement |
+| L020 | Visual near-duplicate leakage not excluded | Document exact-hash audit scope; investigate perceptual duplicates if required |
+| L021 | Reference annotation completeness not guaranteed | Retain weak-label qualification and assess development-only sensitivity |
 
 ## 8. Experimental Status
 
@@ -249,8 +304,8 @@ Ignored files were not independently integrity-checked.
 |---|---|
 | Custom model | NOT IMPLEMENTED |
 | Physical dataset | ACQUIRED AND VERIFIED WITH ONE SOURCE EXCEPTION |
-| Training dataset | NOT PREPARED |
-| Validation split | NOT CREATED |
+| Training dataset | SPLIT DEFINED; PREPROCESSING PENDING |
+| Validation split | CREATED AND REPRODUCED |
 | Test protocol | NOT FINALIZED |
 | PyTorch environment | NOT CREATED |
 | TensorFlow environment | NOT CREATED |
@@ -263,10 +318,12 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Begin Phase 04 - Dataset Analysis with read-only checks.
-2. Verify per-video frame counts, annotation conventions and transition validity.
-3. Resolve supplemental supervision semantics and plan development-only splitting.
-4. Confirm instructor approval before substantive model development.
+1. Confirm instructor approval before substantive model development.
+2. Plan Phase 05 - Data Preprocessing using the frozen development split.
+3. Define resource-efficient frame processing and storage requirements.
+4. Implement and test temporal targets, invalid-region masks and partial supervision.
+5. Verify the training environment before GPU-dependent development.
+6. Keep the official test set isolated from model selection.
 
 ## 10. Resume Instructions
 

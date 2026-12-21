@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "ClipShots",
+  "split": {
+    "validation_percentage": 10,
+    "seed": 42,
+    "stratification": "video_transition_category",
+    "ranking": "seeded_sha256",
+    "allocation": "largest_remainder",
+    "preserve_official_test": true
+  },
+  "supervision": {
+    "train": "reference_based",
+    "validation": "reference_based",
+    "only_gradual": "positive_only",
+    "test": "evaluation_only",
+    "hard_cut_target": "end",
+    "gradual_target": "begin_plus_one_through_end",
+    "mask_first_frame": true,
+    "invalid_intervals": "mask_clipped_ambiguous_region",
+    "mask_overrides_positive_targets": true,
+    "identical_duplicates": "lexicographic_representative",
+    "conflicting_duplicates": "exclude_all_copies",
+    "unavailable_videos": "exclude"
+  },
+  "source_sha256": {
+    "manifests/dataset_manifest.jsonl": "f29ca229376f2e6166fec60267ce044235451d910cbca74fee2430de02c2dd00",
+    "audit/duplicate_annotation_analysis.jsonl": "9c46112d083d2660d22533b59d05100e632813610ed34fb5f0b43c87eeb63e5b",
+    "audit/video_transition_profile.jsonl": "d78c99a32838997df0439b4e43ba0b28ea015d40da175078d72ab9f8ecd8c86f"
+  }
+}
