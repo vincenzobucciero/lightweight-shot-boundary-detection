@@ -198,7 +198,23 @@ excluded from Git version control.
 
 ## Project Status
 
-The project has completed repository initialization and initial checkpoint validation.
+The project has completed Phases 00-05, including the cluster audit,
+repository initialization, state-of-the-art study, dataset acquisition,
+dataset analysis and preprocessing.
+
+The current data pipeline includes display-aware RGB preprocessing,
+frame-level targets and supervision masks, deterministic temporal
+window selection, bounded sequential decoding, a multi-video iterable
+dataset and contiguous batch collation.
+
+The initial preprocessing candidate uses 64 x 36 RGB input frames,
+256-position temporal windows and 131-frame nonoverlapping cores.
+
+The full repository unit-test regression passed 148/148 tests,
+including 127 tests introduced during Phase 05.
+
+The next planned phase is Phase 06 - Architecture Design.
+The custom neural model has not yet been implemented or trained.
 
 - HPC resource audit: completed with documented reservations.
 - Repository initialization: completed.
@@ -212,6 +228,9 @@ No custom model training or final comparative evaluation has
 been performed in this repository.
 
 The proposed project direction is awaiting instructor approval.
+The project author authorized the scoped dataset preparation and
+preprocessing activities. This does not constitute instructor approval
+of the revised project.
 
 ## Documentation
 
@@ -227,6 +246,7 @@ directory, including:
 - [Phase 02 report](docs/phases/02_state_of_the_art.md).
 - [Phase 03 report](docs/phases/03_dataset_acquisition.md).
 - [Phase 04 report](docs/phases/04_dataset_analysis.md).
+- [Phase 05 report](docs/phases/05_data_preprocessing.md).
 - Architecture documentation (planned).
 - Dataset documentation (planned).
 - Experimental protocol (planned).

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "configuration_status": "initial_experimental_candidate",
+  "window_size": 256,
+  "left_context": 63,
+  "right_context": 62,
+  "core_size": 131,
+  "interval_convention": "half_open",
+  "partition": "nonoverlapping_cores",
+  "virtual_frame_index": -1,
+  "supervise_context": false,
+  "supervise_padding": false,
+  "boundary_padding_implementation": "pending_model_integration"
+}

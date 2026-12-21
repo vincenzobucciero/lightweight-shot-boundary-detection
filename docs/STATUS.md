@@ -5,9 +5,9 @@
 | Field | Value |
 |---|---|
 | Last update | 2026-12-21 |
-| Latest completed phase | 04 - Dataset Analysis |
-| Next planned phase | 05 - Data Preprocessing |
-| Phase 04 status | COMPLETED WITH RESERVATIONS |
+| Latest completed phase | 05 - Data Preprocessing |
+| Next planned phase | 06 - Architecture Design |
+| Phase 05 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | PENDING |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -26,7 +26,7 @@
 | 02 | State of the Art | COMPLETED |
 | 03 | Dataset Acquisition | COMPLETED WITH RESERVATIONS |
 | 04 | Dataset Analysis | COMPLETED WITH RESERVATIONS |
-| 05 | Data Preprocessing | PENDING |
+| 05 | Data Preprocessing | COMPLETED WITH RESERVATIONS |
 | 06 | Architecture Design | PENDING |
 | 07 | Model Implementation | PENDING |
 | 08 | Model Testing | PENDING |
@@ -46,24 +46,25 @@
 
 | Step | Activity | Status |
 |---|---|---|
-| 04.1 | Annotation schema inspection | COMPLETED |
-| 04.2 | Annotated and decoded frame-count consistency | COMPLETED |
-| 04.3 | Temporal indexing and official evaluator inspection | COMPLETED WITH RESERVATIONS |
-| 04.4 | Annotation interval anomaly analysis | COMPLETED |
-| 04.5 | Transition distribution analysis | COMPLETED |
-| 04.6 | Gradual transition duration analysis | COMPLETED |
-| 04.7 | Nominal class imbalance analysis | COMPLETED |
-| 04.8 | Supplemental dataset semantics | COMPLETED WITH RESERVATIONS |
-| 04.9 | Exact duplication and content leakage analysis | COMPLETED WITH RESERVATIONS |
-| 04.10 | Supervision policy and candidate selection | COMPLETED WITH RESERVATIONS |
-| 04.11 | Deterministic stratified train/validation split | COMPLETED |
-| 04.12 | Statistical visualization generation | COMPLETED |
-| 04.13 | Phase completion report and checksum verification | COMPLETED |
-| 04.14 | Reproducibility, preservation and documentation consolidation | COMPLETED WITH RESERVATIONS |
+| 05.1 | Environment and frozen source inspection | COMPLETED |
+| 05.2 | Spatial candidate analysis and display-aware preprocessing | COMPLETED WITH RESERVATIONS |
+| 05.3 | Temporal target convention | COMPLETED |
+| 05.4 | Frame-level target generation | COMPLETED |
+| 05.5 | Ambiguous and partial supervision masking | COMPLETED |
+| 05.6 | Effective supervision audit | COMPLETED |
+| 05.7 | Temporal window generation and audit | COMPLETED |
+| 05.8 | Exhaustive and stratified sampling | COMPLETED |
+| 05.9 | Decoder, bounded buffer and preprocessing pipeline | COMPLETED WITH RESERVATIONS |
+| 05.10 | Storage and preliminary throughput benchmark | COMPLETED WITH RESERVATIONS |
+| 05.11 | Dataset interface and batch collation | COMPLETED WITH RESERVATIONS |
+| 05.12 | Configuration consolidation and full regression | COMPLETED |
+| 05.13 | Phase report and checksum verification | COMPLETED |
+| 05.14 | Coordination, preservation checks and Git closure | COMPLETED WITH RESERVATIONS |
 
-Phase 05 is the next planned phase and has not started.
-Instructor approval remains pending. Model development and training
-have not started.
+Phase 06 is the next planned phase and has not started.
+Instructor approval remains pending. The project author authorized
+the scoped Phase 05 activities without treating approval as received.
+Model implementation and training remain unstarted.
 
 ## 4. Latest Verified Results
 
@@ -217,7 +218,69 @@ Development split summary SHA-256:
 The split is frozen at version one. Reference annotations are not
 guaranteed complete, and exact file hashes do not detect recoded
 or visually similar duplicates. Target and mask implementation
-will be addressed during preprocessing.
+was subsequently completed during Phase 05 at the data level.
+
+### Phase 05
+
+- Existing sbd-ml preprocessing environment reused.
+- Python 3.10.22, FFmpeg 9.0.2, NumPy 2.2.6 and OpenCV 4.12.0.
+- Display geometry inspected for all 5889 active videos.
+- Initial candidate: 64 x 36 RGB uint8 letterbox.
+- Training display-aware frame-weighted canvas utilization: approximately 85.07 percent.
+- All 5389 development videos processed in the target audit.
+- Hard-cut and gradual-transition targets and masks implemented.
+- Training effective hard positives: 104250.
+- Training effective gradual positives: 366415.
+- Supplemental effective hard positives: 4519.
+- Supplemental effective gradual positives: 108675.
+- Supplemental supervised negatives: zero in both channels.
+- Initial window configuration: 256 input positions and 131 core positions.
+- Development temporal index: 226462 windows.
+- Eligible training windows: 162717.
+- Eligible validation windows: 18049.
+- Eligible supplemental windows: 7358.
+- Deterministic 30000-window sampling simulation achieved full eligible training coverage in eight epochs.
+- Sequential FFmpeg decoder and bounded frame buffer implemented.
+- Synthetic variable-frame-rate decoder validation passed.
+- Real decoder and full pipeline validation: five videos and 17994 frames.
+- Full pipeline windows verified: 140.
+- Two sparse replay windows matched exhaustive outputs byte for byte.
+- CPU preprocessing benchmark: nine videos, 30966 frames and 241 windows per run.
+- Two repetitions per decoding/cache strategy; all output signatures identical.
+- Streaming median throughput: 979.724 core frames per second.
+- Per-video RAM cache median throughput: 983.477 core frames per second.
+- Maximum retained frame payload: 1769472 bytes streaming versus 57411072 bytes RAM cache.
+- Bounded streaming selected as the primary preprocessing candidate.
+- Iterable multi-video dataset and uint8 BTCHW batch collation implemented.
+- Dataset interface real integration: six videos, 55 windows, 15 batches.
+- Full validation membership preserved; supplemental supervision remains positive-only.
+- Phase 05 unit tests: 127/127 passed.
+- Full repository unit-test regression: 148/148 passed.
+- Unified preprocessing configuration and all pinned evidence verified.
+- Phase 05 Slurm validation wrapper created and syntax-checked; wrapper execution not yet verified.
+- All six phase report checksums verified.
+- Previous repository checkpoint and Git working tree preserved.
+- No model implementation, training or final evaluation performed.
+
+Development window index SHA-256:
+
+    e6736ea0b04e91909b9e32952b80790424b820fe15b8c0c70cea5531d7134316
+
+Unified preprocessing configuration SHA-256:
+
+    9c9f41f4b7c5e1ad8806d644a72270bf94c11e92a5dae3a5688a2ae1cbf66f92
+
+Phase 05 preprocessing benchmark evidence SHA-256:
+
+    5d230dbbf815a20772580600a350325a738cbaed1eba0ebee36d45614a0bcc68
+
+The implementation has been validated at the data level. The input
+resolution, temporal context, sampling and storage strategy are initial
+experimental candidates. Actual model receptive-field equivalence,
+masked loss, GPU throughput, batch scheduling and final test inference
+remain to be established.
+
+See [Phase 05 report](phases/05_data_preprocessing.md).
 
 ## 5. Development Environment
 
@@ -250,7 +313,9 @@ Verified development GPU:
     NVIDIA Tesla V100-SXM2-32GB
 
 No new software environment has been created for this
-project.
+project. Phase 05 reused the existing sbd-ml environment
+for CPU preprocessing and data-level tests. Dedicated GPU
+framework environments and compatibility tests remain pending.
 
 ## 6. Previous Project Preservation
 
@@ -270,8 +335,8 @@ No intentional modifications to the previous repository
 have been made during the new project initialization.
 
 The Step 01.9 preservation check passed.
-The Phase 04 closure check reconfirmed the recorded branch,
-HEAD and clean Git working tree.
+The Phase 04 and Phase 05 closure preservation checks
+reconfirmed the recorded branch, HEAD and clean Git working tree.
 
 Ignored files were not independently integrity-checked.
 
@@ -285,9 +350,9 @@ Ignored files were not independently integrity-checked.
 | L004 | H100 hardware not verified | Optional verification |
 | L006 | PyTorch GPU compatibility unverified | Before GPU-dependent development |
 | L007 | Personal storage allowance unknown | Before additional large preprocessing caches or storage allocations |
-| L008 | Instructor approval pending | Before substantive model development; Phase 03 was explicitly authorized by the project author (D052) |
-| L010 | Supplemental partial-supervision implementation pending | Implement and test positive-only label masking before supplemental training |
-| L011 | Annotation anomaly masking not implemented | Implement and test target construction and invalid-region masking in Phase 05 |
+| L008 | Instructor approval pending | Before substantive model development; scoped Phase 03 and Phase 05 author authorizations are recorded in D052 and D061 |
+| L010 | Supplemental loss integration unverified | Positive-only data masks implemented and tested; validate masked loss, weighting and gradient behavior before supplemental training |
+| L011 | Model-side application of ambiguity masks unverified | Invalid-region data masking implemented and tested; validate exclusion from the training loss |
 | L012 | TensorFlow GPU compatibility unverified | Before neural baseline evaluation |
 | L013 | Final architecture not selected | Phase 06 |
 | L014 | Final experimental protocol not defined | Before final evaluation |
@@ -297,6 +362,10 @@ Ignored files were not independently integrity-checked.
 | L019 | One zero-byte ClipShots source video | Retain documented unavailability or verify a separately recovered replacement |
 | L020 | Visual near-duplicate leakage not excluded | Document exact-hash audit scope; investigate perceptual duplicates if required |
 | L021 | Reference annotation completeness not guaranteed | Retain weak-label qualification and assess development-only sensitivity |
+| L022 | Candidate spatial and temporal design not validated by a trained model | Validate architecture receptive field, boundary padding and resolution trade-offs using development data |
+| L023 | CPU preprocessing throughput pilot limited to nine videos | Measure parallel loading, actual GPU utilization and training throughput |
+| L024 | Framework batching, normalization and worker scheduling not integrated | Verify PyTorch tensor conversion, GPU transfer, deterministic shuffling and nonduplicating worker partitioning |
+| L025 | Persistent Phase 05 Slurm wrapper syntax-checked only | Verify actual execution when the procedures are next required |
 
 ## 8. Experimental Status
 
@@ -304,26 +373,27 @@ Ignored files were not independently integrity-checked.
 |---|---|
 | Custom model | NOT IMPLEMENTED |
 | Physical dataset | ACQUIRED AND VERIFIED WITH ONE SOURCE EXCEPTION |
-| Training dataset | SPLIT DEFINED; PREPROCESSING PENDING |
+| Training dataset | SPLIT DEFINED; PREPROCESSING IMPLEMENTED AND VALIDATED |
 | Validation split | CREATED AND REPRODUCED |
 | Test protocol | NOT FINALIZED |
 | PyTorch environment | NOT CREATED |
 | TensorFlow environment | NOT CREATED |
 | Training experiments | NONE |
 | Ablation experiments | NONE |
-| New benchmark results | NONE |
+| New benchmark results | PREPROCESSING CPU PILOT ONLY; NO DETECTOR BENCHMARK |
 
 Previous benchmark results remain separate from this
 project's experimental results.
 
 ## 9. Next Actions
 
-1. Confirm instructor approval before substantive model development.
-2. Plan Phase 05 - Data Preprocessing using the frozen development split.
-3. Define resource-efficient frame processing and storage requirements.
-4. Implement and test temporal targets, invalid-region masks and partial supervision.
-5. Verify the training environment before GPU-dependent development.
-6. Keep the official test set isolated from model selection.
+1. Reconcile the unresolved instructor approval prerequisite before substantive model development.
+2. Begin Phase 06 - Architecture Design in accordance with the project roadmap and applicable authorization.
+3. Specify the original lightweight CNN and temporal modeling candidate, including receptive field and parameter estimates.
+4. Define model output semantics, masked classification losses and transition postprocessing.
+5. Validate consistency with the Phase 05 preprocessing configuration and plan boundary-equivalence tests.
+6. Verify the dedicated PyTorch GPU environment before GPU-dependent implementation.
+7. Keep the official test set isolated from architecture, training and threshold selection.
 
 ## 10. Resume Instructions
 

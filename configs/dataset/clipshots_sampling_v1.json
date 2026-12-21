@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "configuration_status": "initial_experimental_candidate",
+  "seed": 42,
+  "primary_mode": "exhaustive",
+  "experimental_mode": "stratified_subset",
+  "candidate_category_weights": {
+    "reference_negative_only": 40,
+    "hard_only": 30,
+    "gradual_only": 20,
+    "both": 10
+  },
+  "sampling_with_replacement": false,
+  "rotate_category_membership_across_epochs": true,
+  "exclude_unsupervised_training_windows": true,
+  "preserve_all_validation_windows": true,
+  "supplemental_sampling": "separate_positive_supervision",
+  "execution_order": "grouped_by_video",
+  "epoch_budget": null
+}

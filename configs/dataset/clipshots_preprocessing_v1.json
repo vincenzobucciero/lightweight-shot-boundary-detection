@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "configuration_status": "initial_experimental_candidate",
+  "spatial": {
+    "width": 64,
+    "height": 36,
+    "channels": 3,
+    "channel_order": "RGB",
+    "storage_dtype": "uint8",
+    "resize_policy": "display_aspect_ratio_letterbox",
+    "aspect_ratio_priority": [
+      "sample_aspect_ratio",
+      "display_aspect_ratio",
+      "encoded_dimensions"
+    ],
+    "sar_dar_relative_disagreement_threshold": 0.01,
+    "padding_value": 0,
+    "downsampling_interpolation": "INTER_AREA",
+    "upsampling_interpolation": "INTER_LINEAR",
+    "normalization": {
+      "dtype": "float32",
+      "range": [0.0, 1.0]
+    }
+  },
+  "spatial_alternatives": [
+    {"width": 48, "height": 27},
+    {"width": 48, "height": 48},
+    {"width": 96, "height": 54}
+  ],
+  "selection_evidence": {
+    "scope": "training_only",
+    "display_analysis_sha256": "aa04cfe4c196c9e5f929db635d8c9f562d1a61ee8655e48b0cfb99aed19b0e77"
+  }
+}

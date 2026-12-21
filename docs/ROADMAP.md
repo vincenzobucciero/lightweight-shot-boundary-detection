@@ -292,6 +292,31 @@ Completion criteria:
 - Labels are aligned with the selected frame convention.
 - Storage and computational requirements are acceptable.
 
+Implementation outcome:
+
+- Status: COMPLETED WITH RESERVATIONS.
+- Initial spatial candidate: display-aware 64 x 36 RGB letterboxing.
+- All 5889 active video metadata records inspected for rotation compatibility.
+- Effective supervision audited for all 5389 development videos.
+- Separate hard-cut and gradual-transition targets and masks implemented.
+- 256-position input windows with 63/131/62 left/core/right partitioning.
+- Complete temporal index: 226462 windows.
+- Eligible membership: 162717 training, 18049 validation and 7358 supplemental windows.
+- Exhaustive and deterministic stratified subset sampling implemented.
+- FFmpeg sequential decoding and bounded frame reuse implemented.
+- Real pipeline validation: five videos, 17994 frames and 140 windows.
+- CPU preprocessing pilot: nine training videos and 30966 frames per run.
+- Streaming selected for its memory advantage and equivalent output content.
+- Multi-video dataset and uint8 BTCHW batch collation implemented.
+- Real dataset integration: six videos, 55 windows and 15 batches.
+- Full regression: 148/148 unit tests passed.
+- Configuration and evidence checksums consolidated.
+- Persistent Slurm validation wrapper created and syntax-checked.
+- Model receptive-field equivalence, masked loss, GPU integration,
+  batch scheduling and final architecture remain pending.
+- No detector training, test predictions or model comparison performed.
+- See [Phase 05 report](phases/05_data_preprocessing.md).
+
 ### Phase 06 - Architecture Design
 
 Objective:
@@ -764,7 +789,7 @@ to be completed before the project can progress.
 
 - Revised project direction awaiting instructor approval.
 - Personal storage allowance not yet established.
-- Complete physical dataset coverage not yet verified.
+- Physical dataset coverage verified for all 5916 nonempty source videos; one zero-byte source exception remains.
 - GPU framework compatibility not yet validated.
 - Final architecture not yet selected.
 - H100 availability not required.
@@ -777,9 +802,15 @@ technical prerequisites.
 
 Latest completed phase:
 
-    Phase 01 - Repository Initialization
+    Phase 05 - Data Preprocessing
 
-Repository initialization and checkpoint validation are complete.
+Status:
+
+    COMPLETED WITH RESERVATIONS
+
+Dataset acquisition, analysis, target generation,
+temporal sampling, decoding, buffering and batch collation
+have been implemented and validated at the preprocessing level.
 
 Initial Git checkpoint:
 
@@ -787,8 +818,10 @@ Initial Git checkpoint:
 
 Next planned phase:
 
-    Phase 02 - State of the Art
+    Phase 06 - Architecture Design
 
-Phase 02 has not yet started.
+The initial preprocessing configuration is a validated experimental
+candidate, not a finalized model architecture or training setup.
+Instructor approval remains pending.
 
 Detailed operational progress is maintained in STATUS.md.

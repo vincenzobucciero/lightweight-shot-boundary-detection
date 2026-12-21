@@ -80,7 +80,7 @@ its standard CPU-based execution.
 | D041 | Select the repository license | DEFERRED |
 | D042 | Configure the remote Git repository | DEFERRED |
 | D043 | Configure Git author identity locally before the first commit | CONFIRMED |
-| D044 | Keep instructor approval as a prerequisite for substantive development, subject to the scoped Phase 03 exception in D052 | CONFIRMED |
+| D044 | Keep instructor approval as a prerequisite for substantive development, subject to the scoped author-authorized exceptions in D052 and D061 | CONFIRMED |
 | D045 | Compare one custom trained detector against PySceneDetect and pretrained TransNetV2 | CONFIRMED |
 | D046 | Use validated local ClipShots annotations and recorded provenance as the experimental reference | CONFIRMED |
 | D047 | Investigate noncausal dilated temporal convolution and explicit embedding differences | PROPOSED |
@@ -97,6 +97,14 @@ its standard CPU-based execution.
 | D058 | Use reference-based primary supervision while distinguishing unmarked reference labels from manually verified negatives | CONFIRMED |
 | D059 | Keep only_gradual separate under positive-only partial supervision, without assuming that unmarked frames are negatives | CONFIRMED |
 | D060 | Freeze the checksum-pinned version-one 90/10 stratified development split with seed 42, unique active content hashes and all 500 official test videos preserved | CONFIRMED |
+| D061 | Authorize Phase 05 preprocessing before the instructor response without treating instructor approval as received | CONFIRMED |
+| D062 | Adopt display-aware RGB letterboxing at 64 x 36 as the initial preprocessing candidate, retaining alternative resolutions for development-only ablation | CONFIRMED |
+| D063 | Implement independent hard-cut and gradual-transition arrival targets and boolean supervision masks, preserving first-frame exclusion, invalid-region ambiguity and positive-only supplemental supervision | CONFIRMED |
+| D064 | Adopt an initial 256-position temporal window with 63 left-context, 131 disjoint core and 62 right-context positions, subject to model boundary and receptive-field validation | CONFIRMED |
+| D065 | Keep exhaustive training membership as the primary candidate, preserve complete validation membership and retain rotating deterministic stratified subsets as an optional experiment | CONFIRMED |
+| D066 | Use sequential FFmpeg RGB decoding and bounded streaming as the primary preprocessing approach, based on output equivalence and lower observed memory requirements | CONFIRMED |
+| D067 | Use an iterable role-isolated dataset and contiguous uint8 BTCHW batch collation with explicit identifiers and preserved final partial batches | CONFIRMED |
+| D068 | Pin preprocessing configuration and evidence checksums, retaining the consolidated JSON descriptor as a provenance reference until runtime configuration is integrated | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -253,6 +261,37 @@ Repository preparation may proceed, but substantive
 model development and expensive computational activities
 remain subject to approval and technical prerequisites.
 
+The project author explicitly authorized the scoped Phase 03
+dataset acquisition (D052) and Phase 05 preprocessing (D061)
+before receiving the instructor response. These authorizations
+do not establish instructor approval or automatically extend
+to later model development and training.
+
+### 4.11 Validated Preprocessing Candidate
+
+Related decisions: D062-D068.
+
+Phase 05 implemented the data-level supervision and preprocessing
+policy established during dataset analysis.
+
+The initial 64 x 36 spatial candidate and 256-position temporal
+window have been validated as data representations, not as final
+accuracy-optimized model hyperparameters.
+
+The bounded streaming strategy is preferred because it preserves
+sample content while reducing retained frame payload and measured
+Python process memory in the preliminary CPU benchmark.
+
+Exhaustive membership remains the primary training candidate.
+Optional stratified membership and positive-only supplemental
+supervision remain separate experimental choices.
+
+The final model boundary behavior, masked loss, framework integration,
+batch scheduling and GPU training performance require subsequent
+implementation and validation.
+
+See [Phase 05 report](phases/05_data_preprocessing.md).
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -263,4 +302,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D045.
+The next available decision identifier is D069.

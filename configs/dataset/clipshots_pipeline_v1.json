@@ -1,0 +1,93 @@
+{
+    "automatic_runtime_configuration": false,
+    "component_configuration_sha256": {
+        "configs/dataset/clipshots_preprocessing_v1.json": "1a37ca78d5e44547022db8ecba4b2f1617edb88b8f604e4d6629cedcfb358e30",
+        "configs/dataset/clipshots_sampling_v1.json": "34b01da304c43b92ebe84ee9e972fcea042b1eb0c421195d5cb54b7e72a92ad9",
+        "configs/dataset/clipshots_split_v1.json": "903b1ab70da2de9827eeaf15aa5c1620eff070a835d6760799c199f1f2910b92",
+        "configs/dataset/clipshots_targets_v1.json": "a22fc2741b8ac0c8c85827515da538294aeecb5a26897fc09ab7c277b9b112a2",
+        "configs/dataset/clipshots_windows_v1.json": "8d9394d9a469bc9a5e5a20c3a6946ca46d1a1ce3cfd75d56f86290b75d2d3f1f"
+    },
+    "configuration_status": "validated_preprocessing_candidate",
+    "configuration_usage": "provenance_and_reference",
+    "dataset": "ClipShots",
+    "deferred_to_model_integration": [
+        "final_architecture_configuration",
+        "model_boundary_padding_equivalence",
+        "gpu_normalization_and_transfer",
+        "masked_training_loss",
+        "training_batch_size",
+        "batch_shuffling_and_worker_scheduling",
+        "supplemental_loss_integration",
+        "test_inference_pipeline"
+    ],
+    "execution": {
+        "batch_layout": "BTCHW",
+        "batch_size": null,
+        "core_frames": 131,
+        "dataset_interface": "iterable_grouped_by_video",
+        "decoder": "ffmpeg_sequential_ppm_rgb24",
+        "default_full_stream_validation": true,
+        "frame_cache": "bounded_streaming",
+        "frame_dtype": "uint8",
+        "frame_order": "decoded_presentation_order",
+        "left_context": 63,
+        "maximum_buffer_frames": 256,
+        "persistent_rgb_cache": false,
+        "preserve_final_partial_batch": true,
+        "right_context": 62,
+        "spatial_height": 36,
+        "spatial_width": 64,
+        "target_layout": "BTC",
+        "window_frames": 256
+    },
+    "inventory": {
+        "supplemental": {
+            "eligible_windows": 7358,
+            "selected_videos": 996,
+            "video_records": 1752
+        },
+        "test": {
+            "preprocessing_supervision": false,
+            "video_records": 500
+        },
+        "training": {
+            "eligible_windows": 162717,
+            "selected_videos": 3273,
+            "video_records": 3273
+        },
+        "validation": {
+            "eligible_windows": 18049,
+            "selected_videos": 364,
+            "video_records": 364
+        }
+    },
+    "schema_version": 1,
+    "source_sha256": {
+        "annotations/only_gradual.json": "e53ca4911a8d773b9b760415f0a12455f0792e249126a7dd04bde56b36beaa53",
+        "annotations/train.json": "5a0b4f80760efaac287043240c3829fd3e3369b22b9b062df0270f6fa6660bc0",
+        "manifests/dataset_manifest.jsonl": "f29ca229376f2e6166fec60267ce044235451d910cbca74fee2430de02c2dd00",
+        "manifests/development_split_v1.jsonl": "1edf983cb60c1f8228895ea8ac2990d4706cff6289b0e4431ecfc076cf3e3fff",
+        "manifests/development_window_index_v1.jsonl": "e6736ea0b04e91909b9e32952b80790424b820fe15b8c0c70cea5531d7134316"
+    },
+    "validation": {
+        "full_regression_tests_passed": 148,
+        "implementation_validation": "PASS",
+        "phase05_unit_tests": 127,
+        "previous_unit_tests": 21
+    },
+    "validation_evidence_sha256": {
+        "audit/dataset_interface_validation_36537.json": "66664be943491cd704068bdd9a4d36e21cc22f045285eb5c0f802ef603b6aa72",
+        "audit/decoder_validation_36514.json": "0c5bcf41fae6c836bc2cff57780a4c54bc068af899535d68859fe656f9d39c60",
+        "audit/display_geometry_supplemental_test_validation.jsonl": "c3d9ecbacb796e6117cc7e5c22f8985b0975d4b8f40826ea90cab9e30b917491",
+        "audit/display_spatial_candidate_analysis.json": "aa04cfe4c196c9e5f929db635d8c9f562d1a61ee8655e48b0cfb99aed19b0e77",
+        "audit/pipeline_validation_36515.json": "de37e7f20c7c3cb91818e18942d1a49eb9000565db27b198972ac6d5e7162920",
+        "audit/preprocessing_benchmark_36520.json": "5d230dbbf815a20772580600a350325a738cbaed1eba0ebee36d45614a0bcc68",
+        "audit/sampling_simulation_v1.json": "f41edb74b63f85b1fef5caa3da86cbed38df04b102f7bfae0e105ac800943aee",
+        "audit/spatial_candidate_analysis.json": "95e0833e688c5f9b742f2392ef6399128f972251acd3e4506b3e5983789fc62d",
+        "audit/spatial_smoke_v1.json": "94ee93c6012428a571e4cb384058858e05f57c3badc9a8b6b168963fd98f44c2",
+        "audit/target_coverage_v1.jsonl": "739e0bd694fb105b78ac15aca86dc5d19c93ed8fa5eca78c587558b89b6f75e3",
+        "audit/target_coverage_v1_summary.json": "b5c79628797f3fdbbc9beb00a3c78977be24506500b3388678cfe544a0b2c87f",
+        "audit/training_display_geometry.jsonl": "216685e51a7623c64a85cec06fdcd89af7003420b0e7f5afcdca6276affd9df1",
+        "manifests/development_window_index_v1_summary.json": "03fa4672385decb714f4c773e6845c9b004341508a6ffb230d9e7f8214c2faf3"
+    }
+}

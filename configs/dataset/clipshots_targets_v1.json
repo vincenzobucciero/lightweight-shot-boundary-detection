@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "temporal": {
+    "frame_index_origin": 0,
+    "frame_order": "decoded_presentation_order",
+    "preserve_original_frame_rate": true,
+    "temporal_subsampling": false,
+    "candidate_window_frames": 256
+  },
+  "targets": {
+    "layout": "TC",
+    "channels": ["hard_cut", "gradual_transition"],
+    "dtype": "uint8",
+    "mask_dtype": "bool",
+    "hard_cut": "end",
+    "gradual_transition": "begin_plus_one_through_end",
+    "mask_first_frame": true,
+    "invalid_mask_region": "clipped_min_endpoint_through_max_endpoint_plus_one",
+    "mask_overrides_positive_targets": true,
+    "primary_supervision": "reference_based",
+    "supplemental_supervision": "positive_only",
+    "test_supervision": "evaluation_only"
+  }
+}
