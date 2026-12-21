@@ -1,0 +1,128 @@
+{
+  "assumptions": [
+    "Dense processing of all temporal input positions",
+    "MAC counts include convolution and linear layers",
+    "Two FLOPs per MAC convention",
+    "Normalization, pooling, activation, masking and postprocessing operations excluded from MAC estimates",
+    "Parameter memory excludes activations and framework overhead",
+    "Adam estimate assumes FP32 parameters, gradients and two moment tensors",
+    "Individual activation sizes are not peak GPU memory",
+    "No measured inference or training throughput"
+  ],
+  "components": {
+    "classification_head": {
+      "bias_parameters": 2,
+      "kernel_weights": 128,
+      "mac_per_position": 128,
+      "mac_per_window": 32768,
+      "mac_share_percent": 0.0036655547817162127,
+      "normalization_parameters": 0,
+      "parameter_share_percent": 0.07085472601022488,
+      "trainable_parameters": 130
+    },
+    "spatial_encoder": {
+      "bias_parameters": 0,
+      "kernel_weights": 40688,
+      "mac_per_position": 3352576,
+      "mac_per_window": 858259456,
+      "mac_share_percent": 96.00821084271105,
+      "normalization_parameters": 1984,
+      "parameter_share_percent": 23.257791294679354,
+      "trainable_parameters": 42672
+    },
+    "temporal_fusion": {
+      "bias_parameters": 0,
+      "kernel_weights": 16384,
+      "mac_per_position": 16384,
+      "mac_per_window": 4194304,
+      "mac_share_percent": 0.4691910120596752,
+      "normalization_parameters": 128,
+      "parameter_share_percent": 8.99964027600641,
+      "trainable_parameters": 16512
+    },
+    "temporal_tcn": {
+      "bias_parameters": 0,
+      "kernel_weights": 122880,
+      "mac_per_position": 122880,
+      "mac_per_window": 31457280,
+      "mac_share_percent": 3.518932590447564,
+      "normalization_parameters": 1280,
+      "parameter_share_percent": 67.67171370330401,
+      "trainable_parameters": 124160
+    }
+  },
+  "individual_batch_tensor_estimates": [
+    {
+      "batch_size": 1,
+      "fp32_first_expansion_activation_mib": 18.0,
+      "fp32_input_mib": 6.75,
+      "fp32_stem_activation_mib": 9.0,
+      "uint8_input_mib": 1.6875
+    },
+    {
+      "batch_size": 2,
+      "fp32_first_expansion_activation_mib": 36.0,
+      "fp32_input_mib": 13.5,
+      "fp32_stem_activation_mib": 18.0,
+      "uint8_input_mib": 3.375
+    },
+    {
+      "batch_size": 4,
+      "fp32_first_expansion_activation_mib": 72.0,
+      "fp32_input_mib": 27.0,
+      "fp32_stem_activation_mib": 36.0,
+      "uint8_input_mib": 6.75
+    },
+    {
+      "batch_size": 8,
+      "fp32_first_expansion_activation_mib": 144.0,
+      "fp32_input_mib": 54.0,
+      "fp32_stem_activation_mib": 72.0,
+      "uint8_input_mib": 13.5
+    },
+    {
+      "batch_size": 16,
+      "fp32_first_expansion_activation_mib": 288.0,
+      "fp32_input_mib": 108.0,
+      "fp32_stem_activation_mib": 144.0,
+      "uint8_input_mib": 27.0
+    }
+  ],
+  "input": {
+    "channels": 3,
+    "core_size": 131,
+    "height": 36,
+    "left_context": 63,
+    "right_context": 62,
+    "width": 64,
+    "window_size": 256
+  },
+  "parameter_memory": {
+    "fp16_parameter_bytes": 366948,
+    "fp16_parameter_mib": 0.3499488830566406,
+    "fp32_parameter_bytes": 733896,
+    "fp32_parameter_mib": 0.6998977661132812,
+    "fp32_parameters_gradients_adam_states_bytes": 2935584
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "configs/dataset/clipshots_pipeline_v1.json": "9c9f41f4b7c5e1ad8806d644a72270bf94c11e92a5dae3a5688a2ae1cbf66f92",
+    "configs/model/classification_loss_v1.json": "57d9986f5312940a40817e92057cb1ddcaaebe865f38952ded65b51c4f79f891",
+    "configs/model/spatial_encoder_v1.json": "94da5090a9687664f5a33d76109dab8bc239a861b38b8eaf577524fb3b328a41",
+    "configs/model/temporal_fusion_v1.json": "4f2cdf9b37cc6d90f5ea70ad59ebc73e34ffad0355d69c970aa5a804db267399",
+    "configs/model/temporal_tcn_v1.json": "5f8f4a28e6f782d5f5e1e1b804574403a3a90de173088a9e8e7a6d4b25c0ecc3"
+  },
+  "status": "analytical_candidate_estimate",
+  "summary": {
+    "bias_parameters": 2,
+    "convolution_linear_flops_per_position": 6983936,
+    "convolution_linear_flops_per_window": 1787887616,
+    "kernel_weights": 180080,
+    "mac_per_emitted_core_frame_full_window": 6823998.534351145,
+    "mac_per_position": 3491968,
+    "mac_per_window": 893943808,
+    "normalization_parameters": 3392,
+    "trainable_parameters": 183474,
+    "window_to_core_ratio": 1.9541984732824427
+  }
+}

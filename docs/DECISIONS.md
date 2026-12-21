@@ -105,6 +105,13 @@ its standard CPU-based execution.
 | D066 | Use sequential FFmpeg RGB decoding and bounded streaming as the primary preprocessing approach, based on output equivalence and lower observed memory requirements | CONFIRMED |
 | D067 | Use an iterable role-isolated dataset and contiguous uint8 BTCHW batch collation with explicit identifiers and preserved final partial batches | CONFIRMED |
 | D068 | Pin preprocessing configuration and evidence checksums, retaining the consolidated JSON descriptor as a provenance reference until runtime configuration is integrated | CONFIRMED |
+| D069 | Adopt a shared lightweight spatial CNN with inverted residual blocks, frame-local normalization and 128-dimensional embeddings as the initial custom architecture candidate | CONFIRMED |
+| D070 | Fuse learned frame embeddings with explicit absolute adjacent-frame embedding differences through a 64-dimensional projection; retain an embedding-only ablation candidate | CONFIRMED |
+| D071 | Adopt five noncausal residual temporal convolutional blocks with dilations 1/2/4/8/16 and a 126-frame raw receptive field compatible with the 63/131/62 window partition | CONFIRMED |
+| D072 | Use two independent classification logits and masked BCE-with-logits with active-channel reduction, initial square-root negative-to-positive class weighting and no optimizer update for all-masked batches | CONFIRMED |
+| D073 | Require intermediate temporal masking and full-model versus stitched-window numerical equivalence as model correctness gates | CONFIRMED |
+| D074 | Decode video-level probabilities into deterministic hard-cut and gradual intervals after stitching, with development-only threshold calibration | CONFIRMED |
+| D075 | Consolidate the initial architecture, component checksums and analytical complexity estimates while deferring actual runtime configuration, GPU measurements and final experimental selection | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -292,6 +299,38 @@ implementation and validation.
 
 See [Phase 05 report](phases/05_data_preprocessing.md).
 
+### 4.12 Initial Model Architecture Candidate
+
+Related decisions: D047, D069-D075.
+
+The initial model uses a shared lightweight spatial encoder,
+explicit embedding differences and a noncausal residual TCN.
+
+The analytical trainable parameter estimate is 183474.
+The raw-frame receptive field is 126 frames.
+
+Independent hard-cut and gradual-transition logits preserve
+compatibility with the Phase 05 supervision policy.
+
+The masked loss and temporal boundary policy have passed
+numerical reference checks. Actual PyTorch gradient behavior,
+full-model equivalence and GPU execution remain unverified.
+
+The postprocessing reference defines deterministic initial
+event reconstruction rules. Final thresholds and evaluation
+matching rules remain subject to development validation.
+
+The consolidated architecture descriptor is a design reference,
+not an automatically instantiated model configuration.
+
+Phase 06 conceptual design does not establish instructor
+approval or extend previous author authorizations to
+substantive model implementation and training.
+
+See [Model architecture](MODEL_ARCHITECTURE.md).
+
+See [Phase 06 report](phases/06_architecture_design.md).
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -302,4 +341,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D069.
+The next available decision identifier is D076.

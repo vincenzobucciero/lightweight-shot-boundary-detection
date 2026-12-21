@@ -5,9 +5,9 @@
 | Field | Value |
 |---|---|
 | Last update | 2026-12-21 |
-| Latest completed phase | 05 - Data Preprocessing |
-| Next planned phase | 06 - Architecture Design |
-| Phase 05 status | COMPLETED WITH RESERVATIONS |
+| Latest completed phase | 06 - Architecture Design |
+| Next planned phase | 07 - Model Implementation |
+| Phase 06 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | PENDING |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -27,7 +27,7 @@
 | 03 | Dataset Acquisition | COMPLETED WITH RESERVATIONS |
 | 04 | Dataset Analysis | COMPLETED WITH RESERVATIONS |
 | 05 | Data Preprocessing | COMPLETED WITH RESERVATIONS |
-| 06 | Architecture Design | PENDING |
+| 06 | Architecture Design | COMPLETED WITH RESERVATIONS |
 | 07 | Model Implementation | PENDING |
 | 08 | Model Testing | PENDING |
 | 09 | Training Pipeline | PENDING |
@@ -46,25 +46,23 @@
 
 | Step | Activity | Status |
 |---|---|---|
-| 05.1 | Environment and frozen source inspection | COMPLETED |
-| 05.2 | Spatial candidate analysis and display-aware preprocessing | COMPLETED WITH RESERVATIONS |
-| 05.3 | Temporal target convention | COMPLETED |
-| 05.4 | Frame-level target generation | COMPLETED |
-| 05.5 | Ambiguous and partial supervision masking | COMPLETED |
-| 05.6 | Effective supervision audit | COMPLETED |
-| 05.7 | Temporal window generation and audit | COMPLETED |
-| 05.8 | Exhaustive and stratified sampling | COMPLETED |
-| 05.9 | Decoder, bounded buffer and preprocessing pipeline | COMPLETED WITH RESERVATIONS |
-| 05.10 | Storage and preliminary throughput benchmark | COMPLETED WITH RESERVATIONS |
-| 05.11 | Dataset interface and batch collation | COMPLETED WITH RESERVATIONS |
-| 05.12 | Configuration consolidation and full regression | COMPLETED |
-| 05.13 | Phase report and checksum verification | COMPLETED |
-| 05.14 | Coordination, preservation checks and Git closure | COMPLETED WITH RESERVATIONS |
+| 06.1 | Architecture requirements and design rationale | COMPLETED |
+| 06.2 | Spatial encoder design | COMPLETED |
+| 06.3 | Temporal feature fusion | COMPLETED |
+| 06.4 | Temporal convolutional network and receptive field | COMPLETED |
+| 06.5 | Classification head and masked loss reference | COMPLETED WITH RESERVATIONS |
+| 06.6 | Temporal boundary reference validation | COMPLETED WITH RESERVATIONS |
+| 06.7 | Transition postprocessing reference | COMPLETED WITH RESERVATIONS |
+| 06.8 | Analytical model complexity | COMPLETED |
+| 06.9 | Consolidated architecture specification | COMPLETED |
+| 06.10 | Documentation and phase closure | COMPLETED WITH RESERVATIONS |
 
-Phase 06 is the next planned phase and has not started.
-Instructor approval remains pending. The project author authorized
-the scoped Phase 05 activities without treating approval as received.
-Model implementation and training remain unstarted.
+Phase 07 is the next planned phase and has not started.
+
+The initial model design is specified, but no trainable
+PyTorch model has been implemented or executed.
+
+Instructor approval remains pending.
 
 ## 4. Latest Verified Results
 
@@ -282,6 +280,50 @@ remain to be established.
 
 See [Phase 05 report](phases/05_data_preprocessing.md).
 
+### Phase 06
+
+- Shared lightweight spatial CNN specified.
+- Spatial encoder trainable parameters: 42672 (analytical).
+- Explicit temporal embedding differences specified.
+- Temporal fusion trainable parameters: 16512 (analytical).
+- Five noncausal residual TCN blocks specified.
+- Temporal network trainable parameters: 124160 (analytical).
+- Feature receptive field: 125 positions.
+- Raw-frame receptive field: 126 frames.
+- Two independent hard-cut and gradual-transition logits selected.
+- Classification head trainable parameters: 130 (analytical).
+- Initial weighted masked BCE reference validated numerically.
+- All-masked update exclusion specified.
+- Supplemental supervision disabled in the primary candidate.
+- Synthetic full/chunked boundary equivalence: eight lengths passed.
+- Maximum masked-reference absolute error: 4.441e-16.
+- Unmasked negative control demonstrated boundary contamination.
+- Event postprocessing reference: nine checks passed.
+- Total analytical trainable parameters: 183474.
+- Analytical kernel weights: 180080.
+- Analytical normalization parameters: 3392.
+- Analytical bias parameters: 2.
+- Analytical MAC per input position: 3491968.
+- Analytical MAC per 256-position window: 893943808.
+- Theoretical FP32 parameter memory: approximately 0.700 MiB.
+- Architecture specification and versioned configuration created.
+- Complexity descriptor reproduced without modification.
+- Full repository unit-test regression: 148/148 passed.
+- All seven phase report checksums verified.
+- Previous repository checkpoint and Git status preserved.
+- No trained model, new detector benchmark or test prediction produced.
+
+Consolidated architecture configuration SHA-256:
+
+    2a2b242daf74464cd65dda9d802049819a3fb0db713fb1a9ee7de672ce7790d0
+
+The analytical and synthetic reference checks do not replace
+actual PyTorch model validation.
+
+See [Model architecture](MODEL_ARCHITECTURE.md).
+
+See [Phase 06 report](phases/06_architecture_design.md).
+
 ## 5. Development Environment
 
 Development interface:
@@ -335,7 +377,7 @@ No intentional modifications to the previous repository
 have been made during the new project initialization.
 
 The Step 01.9 preservation check passed.
-The Phase 04 and Phase 05 closure preservation checks
+The Phase 04, Phase 05 and Phase 06 closure preservation checks
 reconfirmed the recorded branch, HEAD and clean Git working tree.
 
 Ignored files were not independently integrity-checked.
@@ -351,10 +393,10 @@ Ignored files were not independently integrity-checked.
 | L006 | PyTorch GPU compatibility unverified | Before GPU-dependent development |
 | L007 | Personal storage allowance unknown | Before additional large preprocessing caches or storage allocations |
 | L008 | Instructor approval pending | Before substantive model development; scoped Phase 03 and Phase 05 author authorizations are recorded in D052 and D061 |
-| L010 | Supplemental loss integration unverified | Positive-only data masks implemented and tested; validate masked loss, weighting and gradient behavior before supplemental training |
-| L011 | Model-side application of ambiguity masks unverified | Invalid-region data masking implemented and tested; validate exclusion from the training loss |
+| L010 | Supplemental loss integration unverified | Positive-only data masks and numerical loss reference validated; actual PyTorch weighting and gradient behavior remain pending |
+| L011 | Model-side application of ambiguity masks unverified | Data masks and numerical loss reference validated; verify actual masked PyTorch loss and gradients |
 | L012 | TensorFlow GPU compatibility unverified | Before neural baseline evaluation |
-| L013 | Final architecture not selected | Phase 06 |
+| L013 | Final experimentally validated architecture not selected | Initial candidate specified in Phase 06; implement, test and validate using development data |
 | L014 | Final experimental protocol not defined | Before final evaluation |
 | L015 | Repository license not selected | Before public release |
 | L017 | Git remote not configured | Deferred |
@@ -362,16 +404,19 @@ Ignored files were not independently integrity-checked.
 | L019 | One zero-byte ClipShots source video | Retain documented unavailability or verify a separately recovered replacement |
 | L020 | Visual near-duplicate leakage not excluded | Document exact-hash audit scope; investigate perceptual duplicates if required |
 | L021 | Reference annotation completeness not guaranteed | Retain weak-label qualification and assess development-only sensitivity |
-| L022 | Candidate spatial and temporal design not validated by a trained model | Validate architecture receptive field, boundary padding and resolution trade-offs using development data |
+| L022 | Actual model boundary behavior and spatial design not validated | Synthetic temporal reference passed; verify full-model equivalence and spatial resolution trade-offs |
 | L023 | CPU preprocessing throughput pilot limited to nine videos | Measure parallel loading, actual GPU utilization and training throughput |
 | L024 | Framework batching, normalization and worker scheduling not integrated | Verify PyTorch tensor conversion, GPU transfer, deterministic shuffling and nonduplicating worker partitioning |
 | L025 | Persistent Phase 05 Slurm wrapper syntax-checked only | Verify actual execution when the procedures are next required |
+| L026 | Automatic runtime architecture configuration not implemented | Verify actual model construction and configuration contracts |
+| L027 | Event postprocessing not calibrated on real model outputs | Validate consecutive hard cuts, gradual reconstruction, conflicts and thresholds using development data |
+| L028 | Actual model complexity and GPU resource consumption unverified | Measure parameters, memory, throughput and execution cost after implementation |
 
 ## 8. Experimental Status
 
 | Component | Status |
 |---|---|
-| Custom model | NOT IMPLEMENTED |
+| Custom model | INITIAL ARCHITECTURE SPECIFIED; NOT IMPLEMENTED |
 | Physical dataset | ACQUIRED AND VERIFIED WITH ONE SOURCE EXCEPTION |
 | Training dataset | SPLIT DEFINED; PREPROCESSING IMPLEMENTED AND VALIDATED |
 | Validation split | CREATED AND REPRODUCED |
@@ -387,13 +432,20 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Reconcile the unresolved instructor approval prerequisite before substantive model development.
-2. Begin Phase 06 - Architecture Design in accordance with the project roadmap and applicable authorization.
-3. Specify the original lightweight CNN and temporal modeling candidate, including receptive field and parameter estimates.
-4. Define model output semantics, masked classification losses and transition postprocessing.
-5. Validate consistency with the Phase 05 preprocessing configuration and plan boundary-equivalence tests.
-6. Verify the dedicated PyTorch GPU environment before GPU-dependent implementation.
-7. Keep the official test set isolated from architecture, training and threshold selection.
+1. Reconcile the unresolved instructor approval prerequisite
+   before substantive model development.
+2. Begin Phase 07 - Model Implementation under the applicable
+   authorization.
+3. Establish and verify the dedicated PyTorch environment.
+4. Implement the initial shared spatial CNN.
+5. Implement temporal feature fusion, residual TCN and
+   independent classification logits.
+6. Implement configuration handling and the model tensor contract.
+7. Verify actual model parameters and forward output dimensions.
+8. Validate masked loss, gradients, temporal boundaries and
+   integration with the existing data pipeline.
+9. Measure GPU resource requirements before expensive workloads.
+10. Keep the official test set isolated from development selection.
 
 ## 10. Resume Instructions
 

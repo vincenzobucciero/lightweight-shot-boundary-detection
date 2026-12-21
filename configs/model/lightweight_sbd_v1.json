@@ -1,0 +1,109 @@
+{
+  "architecture_document": {
+    "path": "docs/MODEL_ARCHITECTURE.md",
+    "sha256": "052fd70927f73ee308c61e1798b61d84a6be04b11ea363849c541d41cf383046"
+  },
+  "architecture_version": "v1",
+  "automatic_runtime_configuration": false,
+  "complexity": {
+    "bias_parameters": 2,
+    "convolution_linear_flops_per_position": 6983936,
+    "convolution_linear_flops_per_window": 1787887616,
+    "kernel_weights": 180080,
+    "mac_per_emitted_core_frame_full_window": 6823998.534351145,
+    "mac_per_position": 3491968,
+    "mac_per_window": 893943808,
+    "normalization_parameters": 3392,
+    "trainable_parameters": 183474,
+    "window_to_core_ratio": 1.9541984732824427
+  },
+  "components": {
+    "boundary_validation": {
+      "path": "configs/model/boundary_validation_v1.json",
+      "sha256": "79b59c3cb2f8299c430004d295f522dfef9775f9fe8c5b35cc565f4aeb6e1c9b"
+    },
+    "classification_and_loss": {
+      "path": "configs/model/classification_loss_v1.json",
+      "sha256": "57d9986f5312940a40817e92057cb1ddcaaebe865f38952ded65b51c4f79f891"
+    },
+    "complexity": {
+      "path": "configs/model/model_complexity_v1.json",
+      "sha256": "07e331e9fd5d52dec556aa23cb552a1f7e81051d18784f02974a5cbcac7aef2d"
+    },
+    "spatial_encoder": {
+      "path": "configs/model/spatial_encoder_v1.json",
+      "sha256": "94da5090a9687664f5a33d76109dab8bc239a861b38b8eaf577524fb3b328a41"
+    },
+    "temporal_fusion": {
+      "path": "configs/model/temporal_fusion_v1.json",
+      "sha256": "4f2cdf9b37cc6d90f5ea70ad59ebc73e34ffad0355d69c970aa5a804db267399"
+    },
+    "temporal_tcn": {
+      "path": "configs/model/temporal_tcn_v1.json",
+      "sha256": "5f8f4a28e6f782d5f5e1e1b804574403a3a90de173088a9e8e7a6d4b25c0ecc3"
+    },
+    "transition_postprocessing": {
+      "path": "configs/model/transition_postprocessing_v1.json",
+      "sha256": "eedbd7ffb61d023ef5ee9fbdeb7d3a7eec6b7cd3cb12125a5debaeb49db03800"
+    }
+  },
+  "configuration_status": "validated_design_candidate",
+  "configuration_usage": "architecture_specification_and_provenance",
+  "experimental_settings": {
+    "batch_size": null,
+    "final_thresholds_selected": false,
+    "final_training_configuration_selected": false,
+    "supplemental_enabled_in_primary_training": false,
+    "test_set_used_for_model_selection": false
+  },
+  "implementation_status": "not_started",
+  "inference_mode": "offline_noncausal",
+  "model_name": "Lightweight SBD",
+  "preprocessing": {
+    "path": "configs/dataset/clipshots_pipeline_v1.json",
+    "sha256": "9c9f41f4b7c5e1ad8806d644a72270bf94c11e92a5dae3a5688a2ae1cbf66f92"
+  },
+  "schema_version": 1,
+  "temporal_contract": {
+    "core_size": 131,
+    "feature_receptive_field": 125,
+    "left_context": 63,
+    "preserve_temporal_input_mask": true,
+    "raw_frame_receptive_field": 126,
+    "right_context": 62,
+    "stitch_before_event_decoding": true,
+    "window_size": 256
+  },
+  "tensor_contract": {
+    "frame_embedding_dimension": 128,
+    "frame_embedding_layout": "BTC",
+    "fusion_input_dimension": 256,
+    "input_layout": "BTCHW",
+    "input_shape": [
+      null,
+      256,
+      3,
+      36,
+      64
+    ],
+    "input_storage_dtype": "uint8",
+    "normalized_input_dtype": "float32",
+    "normalized_input_range": [
+      0.0,
+      1.0
+    ],
+    "output_channels": [
+      "hard_cut",
+      "gradual_transition"
+    ],
+    "output_layout": "BTC",
+    "output_shape": [
+      null,
+      256,
+      2
+    ],
+    "output_type": "independent_logits",
+    "temporal_feature_dimension": 64
+  },
+  "training_initialization": "from_scratch"
+}

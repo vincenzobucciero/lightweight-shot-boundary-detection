@@ -47,42 +47,50 @@ accuracy and computational efficiency?
 
 ## Proposed Approach
 
-The initial architectural direction combines spatial feature
-extraction with temporal sequence modeling.
+The initial architecture candidate combines a shared
+lightweight spatial CNN, explicit temporal embedding
+differences and a noncausal Temporal Convolutional Network.
 
-    Video
-      |
-      v
-    Frame Preprocessing
-      |
-      v
-    Spatial Feature Extraction (CNN)
-      |
-      v
-    Temporal Feature Modeling (TCN)
-      |
-      v
-    Frame-level Transition Predictions
-      |
-      v
-    Temporal Postprocessing
-      |
-      v
-    Shot Boundaries
+    RGB video frames
+          |
+    Shared spatial CNN
+          |
+    Frame embeddings and absolute embedding differences
+          |
+    Temporal feature fusion
+          |
+    Noncausal residual TCN
+          |
+    Independent hard-cut and gradual-transition logits
+          |
+    Core extraction and video-level stitching
+          |
+    Temporal event postprocessing
+          |
+    Shot boundaries
 
-The architecture is currently a design proposal.
+| Architecture property | Initial candidate |
+|---|---|
+| Input resolution | 64 x 36 RGB |
+| Temporal window | 256 frames |
+| Temporal core | 131 frames |
+| Frame embedding dimension | 128 |
+| Temporal feature dimension | 64 |
+| TCN dilations | 1, 2, 4, 8, 16 |
+| Raw-frame receptive field | 126 frames |
+| Trainable parameters | 183,474 (analytical) |
+| MAC per input window | 893,943,808 (analytical) |
 
-Its final configuration will be determined through literature
-review, dataset analysis, implementation and validation
-experiments.
+The two output channels represent independent hard-cut
+and gradual-transition logits. Training will use masked
+binary cross-entropy with logits.
 
-The initial prediction formulation considers three classes:
+The initial architecture has been specified and validated
+through analytical calculations and synthetic reference checks.
+The PyTorch implementation and experimental validation
+remain pending.
 
-| Class | Description |
-|-------|-------------|
-| 0 | No transition |
-| 1 | Hard cut |
-| 2 | Gradual transition |
+See [Model architecture](docs/MODEL_ARCHITECTURE.md).
 
 ## Comparative Evaluation
 
@@ -119,13 +127,16 @@ statistics:
 | Test | 500 | 3,241,806 |
 | Total | 5,917 | 32,672,418 |
 
-These values describe the official annotation files.
+These values describe the locally audited annotation files.
 
-Physical video availability, decoding integrity and annotation
-consistency will be validated before training.
+Physical integrity and full decoding have been verified for
+all 5916 nonempty source videos. One zero-byte training
+video is documented as unavailable.
 
-A validation set will be constructed exclusively from the
-official development data.
+A deterministic development split contains 3273 training
+videos, 364 validation videos and 1752 supplemental candidates.
+
+All 500 official test videos have been preserved.
 
 The official test set will remain separate from model training,
 hyperparameter selection and threshold calibration.
@@ -198,39 +209,41 @@ excluded from Git version control.
 
 ## Project Status
 
-The project has completed Phases 00-05, including the cluster audit,
-repository initialization, state-of-the-art study, dataset acquisition,
-dataset analysis and preprocessing.
+The project has completed Phases 00-06, with the
+documented reservations recorded in STATUS.md.
 
-The current data pipeline includes display-aware RGB preprocessing,
-frame-level targets and supervision masks, deterministic temporal
-window selection, bounded sequential decoding, a multi-video iterable
-dataset and contiguous batch collation.
+The initial dataset and preprocessing pipeline are
+implemented and validated at the data level.
 
-The initial preprocessing candidate uses 64 x 36 RGB input frames,
-256-position temporal windows and 131-frame nonoverlapping cores.
+The custom architecture candidate has been specified,
+including spatial feature extraction, temporal embedding
+differences, noncausal temporal convolution, independent
+classification logits, masked loss and event postprocessing.
 
-The full repository unit-test regression passed 148/148 tests,
-including 127 tests introduced during Phase 05.
+The temporal boundary reference passed all eight sequence
+length checks. The postprocessing reference passed nine
+synthetic checks.
 
-The next planned phase is Phase 06 - Architecture Design.
-The custom neural model has not yet been implemented or trained.
+The full repository unit-test regression passed 148/148 tests.
 
-- HPC resource audit: completed with documented reservations.
+- HPC resource audit: completed with reservations.
 - Repository initialization: completed.
-- Literature review: planned.
-- Dataset preparation: planned.
-- Architecture design: planned.
-- Model implementation: planned.
-- Training and evaluation: planned.
+- Literature review: completed.
+- Dataset acquisition and analysis: completed with reservations.
+- Data preprocessing: completed with reservations.
+- Architecture design: completed with reservations.
+- Model implementation: pending.
+- Model training and comparative evaluation: pending.
 
-No custom model training or final comparative evaluation has
-been performed in this repository.
+The next planned phase is Phase 07 - Model Implementation.
 
-The proposed project direction is awaiting instructor approval.
-The project author authorized the scoped dataset preparation and
-preprocessing activities. This does not constitute instructor approval
-of the revised project.
+No custom neural model has been implemented or trained.
+No detector performance or final comparative evaluation
+results are available.
+
+Instructor approval remains pending. Earlier scoped author
+authorizations and conceptual architecture design do not
+establish instructor approval for model development or training.
 
 ## Documentation
 
@@ -247,7 +260,8 @@ directory, including:
 - [Phase 03 report](docs/phases/03_dataset_acquisition.md).
 - [Phase 04 report](docs/phases/04_dataset_analysis.md).
 - [Phase 05 report](docs/phases/05_data_preprocessing.md).
-- Architecture documentation (planned).
+- [Phase 06 report](docs/phases/06_architecture_design.md).
+- [Model architecture](docs/MODEL_ARCHITECTURE.md).
 - Dataset documentation (planned).
 - Experimental protocol (planned).
 
@@ -267,5 +281,5 @@ Multimedia Course Project
 - PySceneDetect: https://github.com/Breakthrough/PySceneDetect
 - TransNetV2: https://github.com/soCzech/TransNetV2
 
-Additional scientific references will be included following
-the literature review.
+Additional scientific references and design motivation
+are documented in the Phase 02 state-of-the-art report.

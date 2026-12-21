@@ -352,6 +352,31 @@ Completion criteria:
 - Computational requirements are compatible with
   available hardware.
 
+Design outcome:
+
+- Status: COMPLETED WITH RESERVATIONS.
+- Shared lightweight spatial CNN with five inverted residual blocks.
+- Independent 128-dimensional frame embeddings.
+- Explicit absolute temporal differences and 64-dimensional fusion.
+- Five noncausal residual TCN blocks with dilations 1, 2, 4, 8 and 16.
+- Feature receptive field: 125 positions.
+- Raw-frame receptive field: 126 frames.
+- Preprocessing window compatibility: 63/131/62 left/core/right.
+- Two independent classification logits and masked BCE-with-logits.
+- Initial class weights derived from training supervision statistics.
+- Eight synthetic temporal boundary equivalence checks passed.
+- Intermediate masking requirement demonstrated by negative control.
+- Nine synthetic postprocessing reference checks passed.
+- Analytical trainable parameters: 183474.
+- Analytical MAC per input window: 893943808.
+- Consolidated versioned architecture configuration created.
+- Architecture specification and diagram documented.
+- Full regression: 148/148 existing unit tests passed.
+- Actual PyTorch implementation, gradients, full-model equivalence,
+  GPU measurements and experimental configuration selection remain pending.
+- See [Phase 06 report](phases/06_architecture_design.md).
+- See [Model architecture](MODEL_ARCHITECTURE.md).
+
 ### Phase 07 - Model Implementation
 
 Objective:
@@ -802,15 +827,18 @@ technical prerequisites.
 
 Latest completed phase:
 
-    Phase 05 - Data Preprocessing
+    Phase 06 - Architecture Design
 
 Status:
 
     COMPLETED WITH RESERVATIONS
 
-Dataset acquisition, analysis, target generation,
-temporal sampling, decoding, buffering and batch collation
-have been implemented and validated at the preprocessing level.
+The initial architecture candidate has been specified,
+analytically validated and checked through numerical
+reference experiments.
+
+The data preprocessing pipeline remains compatible with
+the proposed input, output and temporal context contracts.
 
 Initial Git checkpoint:
 
@@ -818,10 +846,16 @@ Initial Git checkpoint:
 
 Next planned phase:
 
-    Phase 06 - Architecture Design
+    Phase 07 - Model Implementation
 
-The initial preprocessing configuration is a validated experimental
-candidate, not a finalized model architecture or training setup.
-Instructor approval remains pending.
+The architecture specification is an initial design candidate,
+not a trained or final experimentally selected model.
+
+Actual framework execution, parameter verification, gradient
+behavior, full-model boundary equivalence and GPU resource
+requirements remain to be established.
+
+Instructor approval remains pending. Substantive model
+development remains subject to applicable authorization.
 
 Detailed operational progress is maintained in STATUS.md.

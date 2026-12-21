@@ -1,0 +1,53 @@
+{
+    "schema_version": 1,
+    "configuration_status": "candidate_architecture_design",
+    "architecture": "residual_noncausal_temporal_convolutional_network",
+    "channels": 64,
+    "number_of_blocks": 5,
+    "dilations": [1, 2, 4, 8, 16],
+    "convolutions_per_block": 2,
+    "convolution": {
+        "dimension": 1,
+        "kernel_size": 3,
+        "stride": 1,
+        "bias": false,
+        "padding_policy": "symmetric_same_length",
+        "padding_mode": "zeros"
+    },
+    "normalization": {
+        "type": "layer_norm",
+        "scope": "per_timestep_channels",
+        "epsilon": 0.00001,
+        "affine": true
+    },
+    "residual_block": {
+        "activation": "relu6",
+        "second_convolution_activation_before_residual": null,
+        "residual_projection": false,
+        "dropout_probability": 0.0
+    },
+    "masking": {
+        "input_mask_required": true,
+        "zero_virtual_input_features": true,
+        "zero_virtual_features_after_each_convolution_stage": true,
+        "zero_virtual_features_after_residual_addition": true
+    },
+    "temporal_geometry": {
+        "feature_receptive_field": 125,
+        "feature_left_context": 62,
+        "feature_right_context": 62,
+        "raw_frame_receptive_field": 126,
+        "raw_frame_left_context": 63,
+        "raw_frame_right_context": 62,
+        "input_window_size": 256,
+        "core_size": 131
+    },
+    "analytical_estimates": {
+        "convolution_kernel_weights": 122880,
+        "normalization_parameters": 1280,
+        "trainable_parameters_per_block": 24832,
+        "trainable_parameters": 124160,
+        "encoder_fusion_tcn_trainable_parameters": 183344,
+        "convolution_mac_per_frame": 122880
+    }
+}

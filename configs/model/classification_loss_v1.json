@@ -1,0 +1,61 @@
+{
+    "alternative_loss_candidates": [
+        "unweighted_masked_bce",
+        "full_inverse_frequency_positive_weight"
+    ],
+    "analytical_estimates": {
+        "classification_head_mac_per_frame": 128,
+        "classification_head_parameters": 130,
+        "total_model_trainable_parameters": 183474
+    },
+    "class_weight_source": {
+        "relative_path": "audit/target_coverage_v1_summary.json",
+        "scope": "training_only",
+        "source_sha256": "b5c79628797f3fdbbc9beb00a3c78977be24506500b3388678cfe544a0b2c87f",
+        "supervised_negatives": [
+            20998749,
+            20736584
+        ],
+        "supervised_positives": [
+            104250,
+            366415
+        ]
+    },
+    "classification_head": {
+        "bias": true,
+        "channels": [
+            "hard_cut",
+            "gradual_transition"
+        ],
+        "inference_activation": "independent_sigmoid",
+        "input_features": 64,
+        "output_features": 2,
+        "training_output": "raw_logits",
+        "type": "linear_per_timestep"
+    },
+    "configuration_status": "candidate_architecture_design",
+    "primary_loss": {
+        "all_masked_batch": "skip_optimizer_update",
+        "channel_reduction": "mean_over_active_channels",
+        "masked_positions": "exclude_before_loss_computation",
+        "negative_weights": [
+            1.0,
+            1.0
+        ],
+        "normalization": "mean_over_supervised_positions_per_channel",
+        "positive_weight_strategy": "square_root_negative_positive_ratio",
+        "positive_weights": [
+            14.192492695818565,
+            7.5228427797931525
+        ],
+        "type": "masked_binary_cross_entropy_with_logits"
+    },
+    "schema_version": 1,
+    "supplemental_experiment": {
+        "enabled_in_primary_candidate": false,
+        "loss": "unweighted_masked_binary_cross_entropy_with_logits",
+        "loss_coefficient": null,
+        "standalone_positive_only_training": false,
+        "supervision": "positive_only"
+    }
+}

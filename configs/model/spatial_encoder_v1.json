@@ -1,0 +1,90 @@
+{
+    "schema_version": 1,
+    "configuration_status": "candidate_architecture_design",
+    "architecture": "shared_lightweight_2d_encoder",
+    "pretrained": false,
+    "input": {
+        "channels": 3,
+        "height": 36,
+        "width": 64,
+        "frame_dtype": "float32",
+        "normalization_range": [0.0, 1.0]
+    },
+    "stem": {
+        "input_channels": 3,
+        "output_channels": 16,
+        "kernel_size": 3,
+        "stride": 2,
+        "padding": 1,
+        "bias": false
+    },
+    "inverted_residual": {
+        "depthwise_kernel_size": 3,
+        "depthwise_padding": 1,
+        "convolution_bias": false,
+        "activation": "relu6",
+        "projection_activation": null,
+        "residual_policy": "stride_one_and_matching_channels"
+    },
+    "blocks": [
+        {
+            "input_channels": 16,
+            "output_channels": 16,
+            "expansion": 2,
+            "stride": 1
+        },
+        {
+            "input_channels": 16,
+            "output_channels": 32,
+            "expansion": 2,
+            "stride": 2
+        },
+        {
+            "input_channels": 32,
+            "output_channels": 32,
+            "expansion": 2,
+            "stride": 1
+        },
+        {
+            "input_channels": 32,
+            "output_channels": 64,
+            "expansion": 2,
+            "stride": 2
+        },
+        {
+            "input_channels": 64,
+            "output_channels": 64,
+            "expansion": 2,
+            "stride": 1
+        }
+    ],
+    "spatial_normalization": {
+        "type": "group_norm",
+        "groups": 8,
+        "epsilon": 0.00001,
+        "affine": true,
+        "scope": "independent_per_frame"
+    },
+    "stem_activation": "relu6",
+    "pooling": "global_adaptive_average",
+    "embedding": {
+        "input_features": 64,
+        "output_features": 128,
+        "bias": false,
+        "normalization": "layer_norm",
+        "normalization_epsilon": 0.00001,
+        "normalization_affine": true,
+        "activation": null
+    },
+    "virtual_frame_policy": {
+        "use_input_mask": true,
+        "force_virtual_embeddings_to_zero": true
+    },
+    "analytical_estimates": {
+        "kernel_weights": 40688,
+        "group_norm_parameters": 1728,
+        "layer_norm_parameters": 256,
+        "trainable_parameters": 42672,
+        "convolution_and_linear_mac_per_frame": 3352576
+    }
+}

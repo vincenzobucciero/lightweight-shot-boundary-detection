@@ -1,0 +1,56 @@
+{
+    "schema_version": 1,
+    "configuration_status": "candidate_postprocessing_design",
+    "input": {
+        "representation": "stitched_per_video_probabilities",
+        "channel_order": [
+            "hard_cut",
+            "gradual_transition"
+        ],
+        "activation": "independent_sigmoid",
+        "frame_index_origin": 0,
+        "exclude_first_frame": true
+    },
+    "hard_cut": {
+        "threshold": 0.5,
+        "threshold_operator": "greater_or_equal",
+        "grouping": "consecutive_positive_frames",
+        "peak_selection": "maximum_probability",
+        "tie_breaking": "earliest_frame",
+        "event_mapping": "frame_minus_one_to_frame"
+    },
+    "gradual_transition": {
+        "threshold": 0.5,
+        "threshold_operator": "greater_or_equal",
+        "grouping": "consecutive_positive_frames",
+        "minimum_arrival_frames": 2,
+        "maximum_merge_gap": 0,
+        "event_mapping": "first_arrival_minus_one_to_last_arrival",
+        "confidence": "mean_probability_over_event_arrival_frames"
+    },
+    "conflict_resolution": {
+        "strategy": "hard_cut_priority",
+        "remove_hard_arrivals_from_gradual_groups": true,
+        "split_gradual_groups_on_conflict": true,
+        "reapply_minimum_gradual_length": true
+    },
+    "output": {
+        "interval_convention": "zero_based_closed",
+        "sort_by": "begin_then_end",
+        "allow_shared_endpoints": true,
+        "allow_interior_overlap": false,
+        "include_transition_type": true,
+        "include_confidence": true
+    },
+    "calibration": {
+        "scope": "validation_only",
+        "status": "pending",
+        "candidate_thresholds": [
+            0.1, 0.2, 0.3, 0.4, 0.5,
+            0.6, 0.7, 0.8, 0.9
+        ],
+        "candidate_gradual_merge_gaps": [0, 1, 2],
+        "selection_metric": "pending_common_event_evaluation_protocol",
+        "freeze_before_test": true
+    }
+}

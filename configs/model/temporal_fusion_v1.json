@@ -1,0 +1,41 @@
+{
+    "schema_version": 1,
+    "configuration_status": "candidate_architecture_design",
+    "embedding_dimension": 128,
+    "change_features": {
+        "enabled": true,
+        "type": "absolute_embedding_difference",
+        "temporal_offset": 1,
+        "requires_consecutive_real_frames": true,
+        "first_position_policy": "zero_difference",
+        "first_real_video_frame_policy": "zero_difference",
+        "virtual_frame_policy": "zero_difference",
+        "cross_video_differences": false
+    },
+    "fusion": {
+        "type": "concatenation",
+        "input_features": 256,
+        "output_features": 64,
+        "projection_bias": false,
+        "normalization": {
+            "type": "layer_norm",
+            "scope": "per_timestep_channels",
+            "epsilon": 0.00001,
+            "affine": true
+        },
+        "activation": "relu6",
+        "force_virtual_outputs_to_zero": true
+    },
+    "ablation_candidate": {
+        "change_features_enabled": false,
+        "projection_input_features": 128,
+        "projection_output_features": 64
+    },
+    "analytical_estimates": {
+        "projection_kernel_weights": 16384,
+        "normalization_parameters": 128,
+        "trainable_parameters": 16512,
+        "encoder_and_fusion_trainable_parameters": 59184,
+        "projection_mac_per_frame": 16384
+    }
+}

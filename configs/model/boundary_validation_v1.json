@@ -1,0 +1,28 @@
+{
+    "schema_version": 1,
+    "configuration_status": "candidate_boundary_validation_protocol",
+    "reference_validation": {
+        "backend": "numpy",
+        "dtype": "float64",
+        "seed": 42,
+        "embedding_dimension": 4,
+        "temporal_channels": 8,
+        "video_lengths": [1, 70, 131, 132, 256, 263, 400, 1024],
+        "absolute_tolerance": 1e-10,
+        "relative_tolerance": 1e-10,
+        "negative_control": "disable_intermediate_temporal_masking"
+    },
+    "stitching": {
+        "preserve_all_real_core_positions": true,
+        "retain_context_predictions": false,
+        "retain_virtual_predictions": false,
+        "require_unique_global_frame_indices": true
+    },
+    "future_pytorch_validation": {
+        "mode": "eval",
+        "compare": "raw_real_frame_logits",
+        "candidate_float32_absolute_tolerance": 1e-5,
+        "candidate_float32_relative_tolerance": 1e-4,
+        "requires_actual_implementation": true
+    }
+}
