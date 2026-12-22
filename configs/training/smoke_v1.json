@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "experiment_type": "smoke",
+    "seed": 42,
+    "deterministic": true,
+    "epochs": 10,
+    "batch_size": 4,
+    "precision": "float32",
+    "optimizer": {
+        "name": "AdamW",
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001
+    },
+    "scheduler": {
+        "name": "constant"
+    },
+    "gradient_clip_norm": 1.0,
+    "dataset": {
+        "training_mode": "exhaustive",
+        "training_window_budget": null,
+        "training_video_keys": [
+            ["train", "zxBj~BjhXbvPrrzabcev2Q__.mp4"],
+            ["train", "-V1JEYuavBKrjmDu7626mw__.mp4"],
+            ["train", "El28CeRkEuh9QMkhF298yg__.mp4"]
+        ],
+        "validation_video_keys": [
+            ["train", "z6sDFFmSosetVMI1Jn4NVQ__.mp4"],
+            ["train", "vIp-Rbl8oTD6JrDp8I0Qnw__.mp4"]
+        ],
+        "shuffle_training_videos": true,
+        "supplemental_enabled": false
+    },
+    "checkpoint": {
+        "every_batches": 1,
+        "save_every_epoch": true
+    },
+    "logging": {
+        "every_batches": 1
+    }
+}

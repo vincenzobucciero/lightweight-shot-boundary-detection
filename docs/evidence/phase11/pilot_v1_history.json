@@ -1,0 +1,260 @@
+[
+  {
+    "epoch": 1,
+    "global_updates": 194,
+    "learning_rate": 0.0003,
+    "membership_sha256": "bc169801ab95a25e17e7d0a4ff1f4d42f5011c67d22eee19dcdb9f25fc911963",
+    "training": {
+      "batches": 194,
+      "channel_losses": [
+        0.2169083618655402,
+        0.3194902299292248
+      ],
+      "core_frames": 400418,
+      "core_frames_per_second": 2402.9905087174284,
+      "fn": [
+        1755,
+        4129
+      ],
+      "fp": [
+        28,
+        0
+      ],
+      "frame_f1_at_0_5": [
+        0.002238388360380526,
+        0.0
+      ],
+      "loss_sum": [
+        86789.15684127808,
+        127834.11130905151
+      ],
+      "optimizer_updates": 194,
+      "peak_allocated_mib": 6286.58984375,
+      "peak_reserved_mib": 6872.0,
+      "seconds": 166.63320081681013,
+      "skipped_batches": 0,
+      "supervised": [
+        400119,
+        400119
+      ],
+      "tp": [
+        2,
+        0
+      ],
+      "weighted_loss": 0.2681992958973825,
+      "windows": 3101
+    },
+    "validation": {
+      "batches": 85,
+      "channel_losses": [
+        0.17820450265551127,
+        0.33292654224989027
+      ],
+      "core_frames": 175162,
+      "core_frames_per_second": 2400.4009820235774,
+      "fn": [
+        981,
+        2203
+      ],
+      "fp": [
+        10,
+        0
+      ],
+      "frame_f1_at_0_5": [
+        0.035053554040895815,
+        0.0
+      ],
+      "loss_sum": [
+        31210.380186080933,
+        58308.08875656128
+      ],
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 1319.4541015625,
+      "peak_reserved_mib": 6872.0,
+      "seconds": 72.97197481244802,
+      "skipped_batches": 0,
+      "supervised": [
+        175138,
+        175138
+      ],
+      "tp": [
+        18,
+        0
+      ],
+      "weighted_loss": 0.25556552245270076,
+      "windows": 1348
+    }
+  },
+  {
+    "epoch": 2,
+    "global_updates": 388,
+    "learning_rate": 0.0003,
+    "membership_sha256": "2fc62231ecbbbf9cab33d21c776b8ef1c797fa59e7be45322d57f65a3531c6e0",
+    "training": {
+      "batches": 194,
+      "channel_losses": [
+        0.09960036128458098,
+        0.29601172667673803
+      ],
+      "core_frames": 400418,
+      "core_frames_per_second": 2469.3904699989453,
+      "fn": [
+        746,
+        4128
+      ],
+      "fp": [
+        1875,
+        194
+      ],
+      "frame_f1_at_0_5": [
+        0.43549429248330823,
+        0.00046253469010175765
+      ],
+      "loss_sum": [
+        39851.996956825256,
+        118439.91606616974
+      ],
+      "optimizer_updates": 194,
+      "peak_allocated_mib": 6286.58984375,
+      "peak_reserved_mib": 6872.0,
+      "seconds": 162.15256552770734,
+      "skipped_batches": 0,
+      "supervised": [
+        400119,
+        400119
+      ],
+      "tp": [
+        1011,
+        1
+      ],
+      "weighted_loss": 0.1978060439806595,
+      "windows": 3101
+    },
+    "validation": {
+      "batches": 85,
+      "channel_losses": [
+        0.056075214739319236,
+        0.3909255771497346
+      ],
+      "core_frames": 175162,
+      "core_frames_per_second": 2443.6575164384367,
+      "fn": [
+        238,
+        2203
+      ],
+      "fp": [
+        300,
+        0
+      ],
+      "frame_f1_at_0_5": [
+        0.7388349514563107,
+        0.0
+      ],
+      "loss_sum": [
+        9820.900959014893,
+        68465.92373085022
+      ],
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 1319.4541015625,
+      "peak_reserved_mib": 6872.0,
+      "seconds": 71.6802574917674,
+      "skipped_batches": 0,
+      "supervised": [
+        175138,
+        175138
+      ],
+      "tp": [
+        761,
+        0
+      ],
+      "weighted_loss": 0.22350039594452692,
+      "windows": 1348
+    }
+  },
+  {
+    "epoch": 3,
+    "global_updates": 582,
+    "learning_rate": 0.0003,
+    "membership_sha256": "33aae731f55c1e9761737dbe81c4d7904402a7905a4ec2bed2d26c174ea6e498",
+    "training": {
+      "batches": 194,
+      "channel_losses": [
+        0.04664012858541699,
+        0.2939050075275335
+      ],
+      "core_frames": 400418,
+      "core_frames_per_second": 2481.745279026629,
+      "fn": [
+        279,
+        4128
+      ],
+      "fp": [
+        2265,
+        13
+      ],
+      "frame_f1_at_0_5": [
+        0.5374545454545454,
+        0.0004827419744146754
+      ],
+      "loss_sum": [
+        18661.60160946846,
+        117596.97770690918
+      ],
+      "optimizer_updates": 194,
+      "peak_allocated_mib": 6286.58984375,
+      "peak_reserved_mib": 6872.0,
+      "seconds": 161.34532555937767,
+      "skipped_batches": 0,
+      "supervised": [
+        400119,
+        400119
+      ],
+      "tp": [
+        1478,
+        1
+      ],
+      "weighted_loss": 0.17027256805647525,
+      "windows": 3101
+    },
+    "validation": {
+      "batches": 85,
+      "channel_losses": [
+        0.021287330367473156,
+        0.3316414950283806
+      ],
+      "core_frames": 175162,
+      "core_frames_per_second": 2447.8753410814293,
+      "fn": [
+        15,
+        2200
+      ],
+      "fp": [
+        910,
+        4
+      ],
+      "frame_f1_at_0_5": [
+        0.6802627030763913,
+        0.0027149321266968325
+      ],
+      "loss_sum": [
+        3728.220465898514,
+        58083.02815628052
+      ],
+      "optimizer_updates": 0,
+      "peak_allocated_mib": 1319.4541015625,
+      "peak_reserved_mib": 6872.0,
+      "seconds": 71.55674844235182,
+      "skipped_batches": 0,
+      "supervised": [
+        175138,
+        175138
+      ],
+      "tp": [
+        984,
+        3
+      ],
+      "weighted_loss": 0.17646441269792687,
+      "windows": 1348
+    }
+  }
+]

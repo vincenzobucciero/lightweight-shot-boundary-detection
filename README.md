@@ -82,7 +82,7 @@ differences and a noncausal Temporal Convolutional Network.
 | MAC per input window | 893,943,808 (analytical) |
 
 The two output channels represent independent hard-cut
-and gradual-transition logits. Training will use masked
+and gradual-transition logits. Training uses masked
 binary cross-entropy with logits.
 
 The initial architecture has been implemented in PyTorch.
@@ -92,8 +92,9 @@ Synthetic CPU and CUDA tests verified forward and backward
 execution, masked loss, virtual-frame isolation and numerical
 equivalence between full-sequence and stitched-window logits.
 
-Real-video development integration and checkpoint restoration
-have passed. Training and experimental evaluation remain pending.
+Real-video development integration, optimizer updates, checkpoint
+resumption, smoke training and two bounded pilots have passed.
+Full training is in progress; final comparative evaluation is pending.
 
 See [Model architecture](docs/MODEL_ARCHITECTURE.md).
 
@@ -112,7 +113,7 @@ PySceneDetect and TransNetV2 are external methods used
 exclusively as comparative baselines.
 
 The proposed model has been implemented independently using
-PyTorch and will be trained on the established development split.
+PyTorch. Full training is in progress on the established development split.
 
 ## Dataset
 
@@ -178,8 +179,8 @@ and PyTorch 2.14.1+cu126.
 Native CUDA execution and complete synthetic model forward
 and backward passes have been verified on the V100.
 
-GPU acceleration is planned for model training and neural
-network inference.
+GPU acceleration is used for model training and is planned for
+neural network inference.
 
 PySceneDetect will retain its standard CPU-based execution.
 
@@ -220,46 +221,30 @@ excluded from Git version control.
 
 ## Project Status
 
-The project has completed Phases 00-08, with the
-documented reservations recorded in STATUS.md.
+Phases 00-11 are completed, with documented reservations.
+Phase 12 (Full Training) is in progress. Final comparative
+evaluation and ablation studies remain pending.
 
-The dataset and preprocessing pipeline are implemented
-and validated at the data level.
+The custom PyTorch model contains 183,474 trainable parameters
+and a 126-frame raw receptive field. The initial implementation
+passed synthetic and sampled real-video integration checks.
 
-The initial custom model has been implemented in PyTorch.
-The verified architecture contains 183,474 trainable
-parameters and a 126-frame raw receptive field.
+- Training pipeline: implemented; controlled optimizer-checkpoint resume passed.
+- Smoke training: 10 epochs, 20 optimizer updates; fixed-batch memorization verified.
+- Pilot training: two controlled three-epoch runs, 582 updates each.
+- Selected positive weights: 14.19 for hard cuts and 7.52 for gradual transitions.
+- Latest full regression: 160/160 tests passed.
+- Full training: eight epochs, batch size 16, AdamW, initial learning rate 0.0003,
+  complete primary training and validation inventories, one V100 allocation.
+- Gradual-transition detection remains an open limitation.
+- The official 500-video test set has not been used for training or model selection.
 
-The complete model passed synthetic CPU and CUDA
-forward and backward validation.
+The first pilot obtained frame-level AP of 88.28% (hard cut) and
+2.56% (gradual). These are small development-subset diagnostics,
+not event-level or official-test performance.
 
-Eight full-sequence versus stitched-window GPU checks
-passed, with a maximum reported absolute error of 1.907e-06.
-
-The full repository unit-test regression passed 148/148 tests.
-
-- HPC resource audit: completed with reservations.
-- Repository initialization: completed.
-- Literature review: completed.
-- Dataset acquisition and analysis: completed with reservations.
-- Data preprocessing: completed with reservations.
-- Architecture design: completed with reservations.
-- Model implementation: completed with reservations.
-- Model testing: completed with reservations.
-- Model training and comparative evaluation: pending.
-
-The next planned phase is Phase 09 - Training Pipeline.
-
-Real ClipShots development batches passed GPU integration,
-temporal reconstruction and model checkpoint restoration.
-
-The custom model has not yet been trained.
-No detector accuracy or final comparative evaluation results
-are available.
-
-Instructor approval remains pending. The project author
-explicitly authorized Phase 07 implementation and smoke
-testing without authorizing full training or treating
+Instructor approval remains pending. The project author explicitly
+authorized this bounded full-training run (D091) without treating
 instructor approval as received.
 
 ## Documentation
@@ -280,6 +265,9 @@ directory, including:
 - [Phase 06 report](docs/phases/06_architecture_design.md).
 - [Phase 07 report](docs/phases/07_model_implementation.md).
 - [Phase 08 report](docs/phases/08_model_testing.md).
+- [Phase 09 report](docs/phases/09_training_pipeline.md).
+- [Phase 10 report](docs/phases/10_smoke_training.md).
+- [Phase 11 report](docs/phases/11_pilot_training.md).
 - [Complete model GPU validation evidence](docs/evidence/phase07/model_gpu_validation_36586.json).
 - [Model architecture](docs/MODEL_ARCHITECTURE.md).
 - Dataset documentation (planned).

@@ -4,17 +4,17 @@
 
 | Field | Value |
 |---|---|
-| Last update | 2026-12-21 |
-| Latest completed phase | 08 - Model Testing |
-| Next planned phase | 09 - Training Pipeline |
-| Phase 08 status | COMPLETED WITH RESERVATIONS |
+| Last update | 2026-12-22 |
+| Latest completed phase | 11 - Pilot Training |
+| Current phase | 12 - Full Training |
+| Phase 12 status | IN PROGRESS |
 | Instructor approval | PENDING |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
 | Initial commit | 726f609ed2c1985d5f4cbb519204ab712aee9861 |
 | Git remote | NOT CONFIGURED |
 | Model implementation | IMPLEMENTED; REAL DEVELOPMENT INTEGRATION PASSED |
-| Model training | NOT STARTED |
+| Model training | FULL TRAINING IN PROGRESS |
 | Final evaluation | NOT STARTED |
 
 ## 2. Phase Progress
@@ -30,10 +30,10 @@
 | 06 | Architecture Design | COMPLETED WITH RESERVATIONS |
 | 07 | Model Implementation | COMPLETED WITH RESERVATIONS |
 | 08 | Model Testing | COMPLETED WITH RESERVATIONS |
-| 09 | Training Pipeline | PENDING |
-| 10 | Smoke Training | PENDING |
-| 11 | Pilot Training | PENDING |
-| 12 | Full Training | PENDING |
+| 09 | Training Pipeline | COMPLETED WITH RESERVATIONS |
+| 10 | Smoke Training | COMPLETED WITH RESERVATIONS |
+| 11 | Pilot Training | COMPLETED WITH RESERVATIONS |
+| 12 | Full Training | IN PROGRESS |
 | 13 | Ablation Studies | PENDING |
 | 14 | Full Comparative Benchmark | PENDING |
 | 15 | Computational Efficiency Analysis | PENDING |
@@ -46,11 +46,16 @@
 
 | Step | Activity | Status |
 |---|---|---|
-| 08.1 | Integrated runtime environment | COMPLETED |
-| 08.2 | Real-video model integration | COMPLETED |
-| 08.3 | Temporal reconstruction and checkpoint restoration | COMPLETED WITH RESERVATIONS |
+| 09.1 | Reproducible training configuration and loop | COMPLETED |
+| 09.2 | Optimizer/checkpoint resume and logging | COMPLETED WITH RESERVATIONS |
+| 10.1 | Bounded smoke and fixed-batch sanity control | COMPLETED WITH RESERVATIONS |
+| 11.1 | Controlled pilot comparison and threshold diagnostics | COMPLETED WITH RESERVATIONS |
+| 12.1 | Full configuration and author authorization | COMPLETED |
+| 12.2 | Full run, validation and checkpoints | IN PROGRESS |
+| 12.3 | Development-only checkpoint selection and calibration | PENDING |
 
-Phase 09 - Training Pipeline is next.
+Full-training Slurm job: 36684. Eight epochs are requested;
+completion is not yet asserted.
 
 ## 4. Latest Verified Results
 
@@ -385,6 +390,52 @@ See [GPU validation evidence](evidence/phase07/model_gpu_validation_36586.json).
 
 See [Phase 08 report](phases/08_model_testing.md).
 
+### Phase 09
+
+- AdamW, constant/cosine scheduler support, masked BCE and gradient clipping.
+- Deterministic video-grouped epoch plans, atomic checkpoints and resume state.
+- 160/160 regression tests passed after adding optional loss weights.
+- Smoke jobs 36673 and 36674 confirmed controlled resume after one update.
+- Bitwise equivalence to an uninterrupted optimizer run was not measured.
+
+See [Phase 09 report](phases/09_training_pipeline.md).
+
+### Phase 10
+
+- Ten smoke epochs and 20 updates on three training and two validation videos.
+- Training loss: 0.285619 (epoch 1) to 0.178509 (epoch 10).
+- Fixed-batch control: F1 1.0 for both frame channels after 20 updates;
+  final loss 0.000145 after 200 updates.
+- Memorization is not evidence of generalization.
+
+See [Phase 10 report](phases/10_smoke_training.md).
+
+### Phase 11
+
+- Pilot v1 and v2: 96 training and 24 validation videos; 582 updates each.
+- Pilot v1 final-epoch training throughput: 2481.745 core frames/s.
+- Pilot v2 final-epoch training throughput: 2527.250 core frames/s.
+- Peak allocated GPU memory: 6286.590 MiB at batch size 16.
+- Pilot v1 frame AP: hard cut 0.882827, gradual 0.025579.
+- Pilot v2 frame AP: hard cut 0.079058, gradual 0.014252.
+- Original positive weights retained; gradual detection remains unresolved.
+- No official test inference; subset threshold diagnostics only.
+
+See [Phase 11 report](phases/11_pilot_training.md).
+
+### Phase 12 (in progress)
+
+- Slurm job 36684: bounded full run launched from scratch.
+- 3273 primary training videos; 364 validation videos; supplemental disabled.
+- Eight epochs, batch size 16, FP32, AdamW 0.0003, constant schedule.
+- 162717 training windows and 18049 validation windows per epoch.
+- 81360 planned updates if all batches have supervision; 24-hour walltime limit.
+- Checkpoint every 250 batches and at each epoch; resume remains available.
+- Approximate runtime extrapolated from pilot: 21 hours, not guaranteed.
+- No final result is claimed.
+
+See [full-run launch evidence](evidence/phase12/full_launch.json).
+
 ## 5. Development Environment
 
 Development interface:
@@ -472,9 +523,9 @@ Ignored files were not independently integrity-checked.
 | L004 | H100 hardware not verified | Optional verification |
 | L006 | PyTorch CUDA compatibility verified on the tested V100 only | Verify other GPU configurations, precision modes and actual training workloads when required |
 | L007 | Personal storage allowance unknown | Before additional large preprocessing caches or storage allocations |
-| L008 | Instructor approval pending | Scoped author decisions D052, D061, D076 and D083 apply; full training authorization remains separate |
+| L008 | Instructor approval pending | Scoped author decisions D052, D061, D076, D083 and D091 apply; instructor approval remains pending |
 | L010 | Supplemental training integration unverified | Positive-only supervision and isolated unweighted loss reference passed; verify combined objective and scheduling |
-| L011 | Complete real-data ambiguity-mask and optimizer behavior unverified | Sampled real batch supervision matched the window index; validate optimizer update rules |
+| L011 | Complete real-data ambiguity-mask and optimizer behavior unverified | Sampled real-batch and masked-loss controls passed; all-masked optimizer skip implemented but not exercised in completed pilots |
 | L012 | TensorFlow GPU compatibility unverified | Before neural baseline evaluation |
 | L013 | Final experimentally validated architecture not selected | Initial candidate implemented; test and validate architecture choices using development data |
 | L014 | Final experimental protocol not defined | Before final evaluation |
@@ -486,40 +537,40 @@ Ignored files were not independently integrity-checked.
 | L021 | Reference annotation completeness not guaranteed | Retain weak-label qualification and assess development-only sensitivity |
 | L022 | Final spatial and temporal design not experimentally selected | Synthetic and sampled real-video equivalence passed; assess development performance |
 | L023 | CPU preprocessing throughput pilot limited to nine videos | Measure parallel loading, actual GPU utilization and training throughput |
-| L024 | Training worker scheduling and sustained throughput unverified | Sampled real batch transfer passed; implement and measure the training pipeline |
+| L024 | Training worker scheduling and sustained throughput unverified | Batch-16 pilot measured approximately 2482-2527 core frames/s in the final epochs; full-run throughput remains to be verified |
 | L025 | Persistent Phase 05 Slurm wrapper syntax-checked only | Verify actual execution when the procedures are next required |
 | L026 | General runtime architecture configuration not implemented | Fixed-v1 checksum-verified model construction passed; version and validate new variants and training settings |
 | L027 | Event postprocessing not calibrated on real model outputs | Validate consecutive hard cuts, gradual reconstruction, conflicts and thresholds using development data |
-| L028 | Final runtime efficiency and GPU resource requirements unverified | Real batch-size-four backward memory observed; measure optimizer-based training and throughput |
+| L028 | Final runtime efficiency and GPU resource requirements unverified | Pilot batch-16 peak allocated memory 6286.59 MiB; full-run and inference benchmarks pending |
+| L029 | Gradual transition learning weak in bounded pilots | Assess full-development learning and calibrate event postprocessing without accessing the official test set |
 
 ## 8. Experimental Status
 
 | Component | Status |
 |---|---|
-| Custom model | IMPLEMENTED; REAL DEVELOPMENT INTEGRATION PASSED; NOT TRAINED |
+| Custom model | IMPLEMENTED; SMOKE AND PILOT TRAINED; FULL TRAINING IN PROGRESS |
 | Physical dataset | ACQUIRED AND VERIFIED WITH ONE SOURCE EXCEPTION |
 | Training dataset | SPLIT DEFINED; PREPROCESSING IMPLEMENTED AND VALIDATED |
 | Validation split | CREATED AND REPRODUCED |
 | Test protocol | NOT FINALIZED |
 | PyTorch environment | CREATED AND V100 CUDA VERIFIED |
 | TensorFlow environment | NOT CREATED |
-| Training experiments | NONE |
+| Training experiments | SMOKE, FIXED-BATCH CONTROL, PILOT V1/V2 COMPLETED; FULL RUN IN PROGRESS |
 | Ablation experiments | NONE |
-| New benchmark results | PREPROCESSING CPU PILOT ONLY; NO DETECTOR BENCHMARK |
+| New benchmark results | PREPROCESSING AND DEVELOPMENT TRAINING DIAGNOSTICS; NO OFFICIAL TEST BENCHMARK |
 
 Previous benchmark results remain separate from this
 project's experimental results.
 
 ## 9. Next Actions
 
-1. Implement the training configuration and optimizer.
-2. Implement the training and validation loops.
-3. Preserve deterministic sampling and supervision masks.
-4. Implement complete checkpoint and resume state.
-5. Execute bounded smoke training.
-6. Measure pilot throughput and select practical batch size.
-7. Keep the official test set excluded from development.
-8. Obtain applicable authorization before full training.
+1. Monitor the full training job and retain periodic checkpoints.
+2. Resume the same configuration if needed; do not modify signed source files.
+3. Inspect complete validation history, including gradual-channel diagnostics.
+4. Select checkpoint and calibrate event reconstruction on development data only.
+5. Define common event matching and comparative evaluation protocol.
+6. Keep the official test set excluded until final evaluation settings are frozen.
+7. Retain the pending instructor-approval qualification.
 
 ## 10. Resume Instructions
 

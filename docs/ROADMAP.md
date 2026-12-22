@@ -481,6 +481,8 @@ Testing outcome:
 
 ### Phase 09 - Training Pipeline
 
+Executed: see [Phase 09 report](phases/09_training_pipeline.md).
+
 Objective:
 
 Implement a reproducible model training pipeline.
@@ -513,6 +515,8 @@ Completion criteria:
 
 ### Phase 10 - Smoke Training
 
+Executed: see [Phase 10 report](phases/10_smoke_training.md).
+
 Objective:
 
 Verify the complete training workflow using a small
@@ -542,6 +546,8 @@ Completion criteria:
 - No unresolved critical runtime errors.
 
 ### Phase 11 - Pilot Training
+
+Executed: see [Phase 11 report](phases/11_pilot_training.md).
 
 Objective:
 
@@ -573,6 +579,8 @@ Completion criteria:
 - No official test data used for model selection.
 
 ### Phase 12 - Full Training
+
+In progress: eight epochs, one V100, 24-hour walltime; see [STATUS.md](STATUS.md).
 
 Objective:
 

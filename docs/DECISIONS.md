@@ -132,6 +132,12 @@ its standard CPU-based execution.
 | D083 | Prioritize essential Phase 08 integration tests and proceed toward the training pipeline and bounded smoke and pilot experiments without treating instructor approval or full training authorization as received | CONFIRMED |
 | D084 | Extend sbd-torch with pinned OpenCV and reuse the validated sbd-ml FFmpeg executables without changing the existing PyTorch and NumPy versions | CONFIRMED |
 | D085 | Accept the sampled real-development integration and model-weight checkpoint restoration as the initial implementation correctness gate while deferring full optimizer resume and training performance validation | CONFIRMED |
+| D086 | Adopt deterministic video-grouped epoch plans, masked training metrics, AdamW and atomic complete-state checkpoints with periodic resume | CONFIRMED |
+| D087 | Accept controlled real-data smoke optimization and checkpoint resume plus fixed-batch memorization as implementation sanity checks, not detector accuracy | CONFIRMED |
+| D088 | Compare two seeded bounded pilot experiments with identical membership and hyperparameters except gradual positive weighting; use development frame AP for diagnostic selection | CONFIRMED |
+| D089 | Retain original positive weights 14.19 and 7.52 after inverse-frequency gradual weighting degraded frame AP in both channels | CONFIRMED |
+| D090 | Select FP32 batch size 16, AdamW learning rate 0.0003, constant scheduler and eight full primary-development epochs with a 24-hour walltime budget | CONFIRMED |
+| D091 | Authorize the specific eight-epoch full-training run before the instructor response, without treating instructor approval as received or authorizing official test evaluation | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -399,6 +405,29 @@ See [Phase 07 report](phases/07_model_implementation.md).
 
 See [GPU validation evidence](evidence/phase07/model_gpu_validation_36586.json).
 
+### 4.14 Training Pipeline and Controlled Experiments
+
+Related decisions: D086-D091.
+
+The training loop implements deterministic video-grouped plans,
+optimizer/scheduler and RNG restoration, atomic checkpoints and
+active-channel masked BCE. Controlled resume completed on real
+development data. Fixed-batch F1 reached 1.0 for both channels;
+this is a memorization check, not a generalization result.
+
+Two identical-membership pilots differed only in the gradual
+positive weight (7.52 versus 56.59). Pilot v1 had higher frame AP
+for both channels, so the original loss is retained. The gradual
+channel remains weak and final event calibration is deferred.
+
+The author approved the eight-epoch full run with a 24-hour
+walltime budget. The official test remains excluded and instructor
+approval is not established.
+
+See [Phase 09](phases/09_training_pipeline.md),
+[Phase 10](phases/10_smoke_training.md), and
+[Phase 11](phases/11_pilot_training.md).
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -409,4 +438,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D086.
+The next available decision identifier is D092.

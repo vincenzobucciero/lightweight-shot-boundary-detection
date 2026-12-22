@@ -1,0 +1,6 @@
+
+gzip: stdin: invalid compressed data--crc error
+----------------------------------------------------------------------
+Ran 160 tests in 0.203s
+
+OK
