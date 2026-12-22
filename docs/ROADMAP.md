@@ -51,7 +51,7 @@ and additional experimental complexity.
 | 05 | Data Preprocessing | P0 | COMPLETED WITH RESERVATIONS |
 | 06 | Architecture Design | P0 | COMPLETED WITH RESERVATIONS |
 | 07 | Model Implementation | P0 | COMPLETED WITH RESERVATIONS |
-| 08 | Model Testing | P0 | PENDING |
+| 08 | Model Testing | P0 | COMPLETED WITH RESERVATIONS |
 | 09 | Training Pipeline | P0 | PENDING |
 | 10 | Smoke Training | P0 | PENDING |
 | 11 | Pilot Training | P0 | PENDING |
@@ -467,6 +467,18 @@ Completion criteria:
 - Model executes correctly on the reference GPU.
 - No unresolved critical implementation defects.
 
+Testing outcome:
+
+- Status: COMPLETED WITH RESERVATIONS.
+- OpenCV and PyTorch runtime integrated.
+- Existing FFmpeg and FFprobe executables reused.
+- Five real development videos and 17 windows verified.
+- GPU forward and backward execution passed.
+- Real-video full/chunked logit error: 0.0.
+- Model checkpoint restoration error: 0.0.
+- No optimizer updates or test-set evaluation performed.
+- See [Phase 08 report](phases/08_model_testing.md).
+
 ### Phase 09 - Training Pipeline
 
 Objective:
@@ -843,9 +855,9 @@ to be completed before the project can progress.
 - Revised project direction awaiting instructor approval.
 - Personal storage allowance not yet established.
 - Physical dataset coverage verified for all 5916 nonempty source videos; one zero-byte source exception remains.
-- PyTorch CUDA execution verified on the V100; multimedia
-  integration, other execution configurations and TensorFlow
-  GPU compatibility remain to be verified.
+- PyTorch CUDA and real-video multimedia integration verified
+  on the V100; training performance, other execution configurations
+  and TensorFlow GPU compatibility remain to be verified.
 - Initial architecture implemented; final experimentally
   selected architecture and training settings remain pending.
 - H100 availability not required.
@@ -858,38 +870,24 @@ technical prerequisites.
 
 Latest completed phase:
 
-    Phase 07 - Model Implementation
+    Phase 08 - Model Testing
 
 Status:
 
     COMPLETED WITH RESERVATIONS
 
-The initial lightweight architecture is implemented in PyTorch.
-
-The actual model contains 183474 trainable parameters.
-Synthetic CPU and V100 CUDA forward/backward validation passed.
-Eight complete-model temporal boundary equivalence checks passed.
-
-Configuration-backed construction, masked loss and virtual
-input isolation have been validated under the tested conditions.
-
-Initial Git checkpoint:
-
-    726f609ed2c1985d5f4cbb519204ab712aee9861
+The initial PyTorch model passed real-video development
+integration, CUDA backward checks, temporal reconstruction
+and model checkpoint restoration.
 
 Next planned phase:
 
-    Phase 08 - Model Testing
+    Phase 09 - Training Pipeline
 
-The model is not trained or experimentally selected.
+The model remains untrained. Optimizer updates, reproducible
+training resume and practical resource requirements remain
+to be established.
 
-Real-video data integration, checkpoint testing, complete
-training pipeline validation and practical GPU resource
-requirements remain to be established.
-
-Instructor approval remains pending. Phase 07 implementation
-and smoke testing were explicitly authorized by the project
-author, without establishing instructor approval or authorizing
-complete training.
+Instructor approval remains pending.
 
 Detailed operational progress is maintained in STATUS.md.

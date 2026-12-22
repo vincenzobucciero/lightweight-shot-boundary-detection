@@ -92,8 +92,8 @@ Synthetic CPU and CUDA tests verified forward and backward
 execution, masked loss, virtual-frame isolation and numerical
 equivalence between full-sequence and stitched-window logits.
 
-Real-video model integration, training and experimental
-validation remain pending.
+Real-video development integration and checkpoint restoration
+have passed. Training and experimental evaluation remain pending.
 
 See [Model architecture](docs/MODEL_ARCHITECTURE.md).
 
@@ -220,7 +220,7 @@ excluded from Git version control.
 
 ## Project Status
 
-The project has completed Phases 00-07, with the
+The project has completed Phases 00-08, with the
 documented reservations recorded in STATUS.md.
 
 The dataset and preprocessing pipeline are implemented
@@ -245,14 +245,17 @@ The full repository unit-test regression passed 148/148 tests.
 - Data preprocessing: completed with reservations.
 - Architecture design: completed with reservations.
 - Model implementation: completed with reservations.
-- Model testing: pending.
+- Model testing: completed with reservations.
 - Model training and comparative evaluation: pending.
 
-The next planned phase is Phase 08 - Model Testing.
+The next planned phase is Phase 09 - Training Pipeline.
 
-The custom model has not yet been trained or integrated
-with real ClipShots batches. No detector accuracy results
-or final comparative evaluation results are available.
+Real ClipShots development batches passed GPU integration,
+temporal reconstruction and model checkpoint restoration.
+
+The custom model has not yet been trained.
+No detector accuracy or final comparative evaluation results
+are available.
 
 Instructor approval remains pending. The project author
 explicitly authorized Phase 07 implementation and smoke
@@ -276,6 +279,7 @@ directory, including:
 - [Phase 05 report](docs/phases/05_data_preprocessing.md).
 - [Phase 06 report](docs/phases/06_architecture_design.md).
 - [Phase 07 report](docs/phases/07_model_implementation.md).
+- [Phase 08 report](docs/phases/08_model_testing.md).
 - [Complete model GPU validation evidence](docs/evidence/phase07/model_gpu_validation_36586.json).
 - [Model architecture](docs/MODEL_ARCHITECTURE.md).
 - Dataset documentation (planned).

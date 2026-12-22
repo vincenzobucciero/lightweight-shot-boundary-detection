@@ -5,15 +5,15 @@
 | Field | Value |
 |---|---|
 | Last update | 2026-12-21 |
-| Latest completed phase | 07 - Model Implementation |
-| Next planned phase | 08 - Model Testing |
-| Phase 07 status | COMPLETED WITH RESERVATIONS |
+| Latest completed phase | 08 - Model Testing |
+| Next planned phase | 09 - Training Pipeline |
+| Phase 08 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | PENDING |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
 | Initial commit | 726f609ed2c1985d5f4cbb519204ab712aee9861 |
 | Git remote | NOT CONFIGURED |
-| Model implementation | IMPLEMENTED; SYNTHETIC CPU AND CUDA VALIDATION PASSED |
+| Model implementation | IMPLEMENTED; REAL DEVELOPMENT INTEGRATION PASSED |
 | Model training | NOT STARTED |
 | Final evaluation | NOT STARTED |
 
@@ -29,7 +29,7 @@
 | 05 | Data Preprocessing | COMPLETED WITH RESERVATIONS |
 | 06 | Architecture Design | COMPLETED WITH RESERVATIONS |
 | 07 | Model Implementation | COMPLETED WITH RESERVATIONS |
-| 08 | Model Testing | PENDING |
+| 08 | Model Testing | COMPLETED WITH RESERVATIONS |
 | 09 | Training Pipeline | PENDING |
 | 10 | Smoke Training | PENDING |
 | 11 | Pilot Training | PENDING |
@@ -46,25 +46,11 @@
 
 | Step | Activity | Status |
 |---|---|---|
-| 07.1 | Dedicated PyTorch environment | COMPLETED |
-| 07.2 | Python package organization | COMPLETED |
-| 07.3 | Spatial encoder implementation | COMPLETED |
-| 07.4 | Temporal feature fusion implementation | COMPLETED |
-| 07.5 | Temporal convolutional network implementation | COMPLETED |
-| 07.6 | Classification head and masked loss | COMPLETED |
-| 07.7 | Complete model integration | COMPLETED |
-| 07.8 | Verified configuration handling | COMPLETED |
-| 07.9 | Complete model GPU validation | COMPLETED WITH RESERVATIONS |
-| 07.10 | Documentation and phase closure | COMPLETED WITH RESERVATIONS |
+| 08.1 | Integrated runtime environment | COMPLETED |
+| 08.2 | Real-video model integration | COMPLETED |
+| 08.3 | Temporal reconstruction and checkpoint restoration | COMPLETED WITH RESERVATIONS |
 
-Phase 08 is the next planned phase and has not started.
-
-The initial model is implemented and synthetically validated
-on CPU and CUDA. Real-video model integration, training and
-final evaluation have not started.
-
-Instructor approval remains pending. Phase 07 implementation
-and smoke testing were explicitly authorized under D076.
+Phase 09 - Training Pipeline is next.
 
 ## 4. Latest Verified Results
 
@@ -381,6 +367,24 @@ See [Phase 07 report](phases/07_model_implementation.md).
 
 See [GPU validation evidence](evidence/phase07/model_gpu_validation_36586.json).
 
+### Phase 08
+
+- OpenCV 4.12.0.88 integrated into sbd-torch.
+- Existing PyTorch and NumPy versions preserved.
+- FFmpeg and FFprobe 9.0.2 reused from sbd-ml.
+- Slurm job 36669 passed on the V100.
+- Five real development videos, 1874 decoded frames.
+- Seventeen windows and five batches verified.
+- Two real-batch backward passes completed.
+- Training peak allocated GPU memory: 1573.284 MiB at batch size four.
+- Real-video full/chunked equivalence: maximum error 0.0.
+- Model checkpoint restoration: maximum error 0.0.
+- Model parameters remained unchanged.
+- No optimizer update or official test evaluation.
+- Full regression: 148/148 passed.
+
+See [Phase 08 report](phases/08_model_testing.md).
+
 ## 5. Development Environment
 
 Development interface:
@@ -429,9 +433,11 @@ Python:
 CUDA execution was verified on the Tesla V100-SXM2-32GB
 on gn01 using NVIDIA driver 570.86.10.
 
-The previous preprocessing environment remains separate.
-Real-video model integration and multimedia dependencies in
-the framework environment remain to be established.
+The framework environment includes OpenCV 4.12.0.88.
+FFmpeg and FFprobe are invoked from the existing sbd-ml
+environment using explicit executable paths.
+
+Real-video development integration passed in Phase 08.
 
 ## 6. Previous Project Preservation
 
@@ -466,9 +472,9 @@ Ignored files were not independently integrity-checked.
 | L004 | H100 hardware not verified | Optional verification |
 | L006 | PyTorch CUDA compatibility verified on the tested V100 only | Verify other GPU configurations, precision modes and actual training workloads when required |
 | L007 | Personal storage allowance unknown | Before additional large preprocessing caches or storage allocations |
-| L008 | Instructor approval pending | Scoped author authorizations D052, D061 and D076 are recorded; no full training authorization is implied |
+| L008 | Instructor approval pending | Scoped author decisions D052, D061, D076 and D083 apply; full training authorization remains separate |
 | L010 | Supplemental training integration unverified | Positive-only supervision and isolated unweighted loss reference passed; verify combined objective and scheduling |
-| L011 | Real-data ambiguity-mask integration unverified | Synthetic masked PyTorch loss and gradients passed; verify actual ClipShots batch supervision and optimizer behavior |
+| L011 | Complete real-data ambiguity-mask and optimizer behavior unverified | Sampled real batch supervision matched the window index; validate optimizer update rules |
 | L012 | TensorFlow GPU compatibility unverified | Before neural baseline evaluation |
 | L013 | Final experimentally validated architecture not selected | Initial candidate implemented; test and validate architecture choices using development data |
 | L014 | Final experimental protocol not defined | Before final evaluation |
@@ -478,19 +484,19 @@ Ignored files were not independently integrity-checked.
 | L019 | One zero-byte ClipShots source video | Retain documented unavailability or verify a separately recovered replacement |
 | L020 | Visual near-duplicate leakage not excluded | Document exact-hash audit scope; investigate perceptual duplicates if required |
 | L021 | Reference annotation completeness not guaranteed | Retain weak-label qualification and assess development-only sensitivity |
-| L022 | Real-data boundary behavior and spatial design not experimentally validated | Synthetic full-model CUDA equivalence passed; verify real-video integration and spatial resolution trade-offs |
+| L022 | Final spatial and temporal design not experimentally selected | Synthetic and sampled real-video equivalence passed; assess development performance |
 | L023 | CPU preprocessing throughput pilot limited to nine videos | Measure parallel loading, actual GPU utilization and training throughput |
-| L024 | Real-data framework batching and worker scheduling not integrated | Verify actual collated batches, GPU transfer, deterministic shuffling and nonduplicating worker partitioning |
+| L024 | Training worker scheduling and sustained throughput unverified | Sampled real batch transfer passed; implement and measure the training pipeline |
 | L025 | Persistent Phase 05 Slurm wrapper syntax-checked only | Verify actual execution when the procedures are next required |
 | L026 | General runtime architecture configuration not implemented | Fixed-v1 checksum-verified model construction passed; version and validate new variants and training settings |
 | L027 | Event postprocessing not calibrated on real model outputs | Validate consecutive hard cuts, gradual reconstruction, conflicts and thresholds using development data |
-| L028 | Final model runtime efficiency and GPU resource requirements unverified | Actual parameter count and synthetic backward memory observed; measure training and model-only/end-to-end inference performance |
+| L028 | Final runtime efficiency and GPU resource requirements unverified | Real batch-size-four backward memory observed; measure optimizer-based training and throughput |
 
 ## 8. Experimental Status
 
 | Component | Status |
 |---|---|
-| Custom model | IMPLEMENTED; SYNTHETIC CPU AND CUDA VALIDATION PASSED; NOT TRAINED |
+| Custom model | IMPLEMENTED; REAL DEVELOPMENT INTEGRATION PASSED; NOT TRAINED |
 | Physical dataset | ACQUIRED AND VERIFIED WITH ONE SOURCE EXCEPTION |
 | Training dataset | SPLIT DEFINED; PREPROCESSING IMPLEMENTED AND VALIDATED |
 | Validation split | CREATED AND REPRODUCED |
@@ -506,22 +512,14 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Reconcile the unresolved instructor approval prerequisite
-   and applicable authorization before subsequent substantive work.
-2. Begin Phase 08 - Model Testing under the applicable scope.
-3. Extend model correctness and negative-control tests.
-4. Establish real-video preprocessing and PyTorch environment
-   compatibility without altering the historical environment evidence.
-5. Verify real development-only batch integration, temporal
-   alignment, tensor transfer and supervision masks.
-6. Verify checkpoint serialization and restoration.
-7. Test model execution and numerical stability under the
-   intended execution conditions.
-8. Preserve the separation between implementation validation,
-   optimizer-based smoke training and full training.
-9. Measure practical GPU resource requirements before expensive
-   workloads.
-10. Keep the official test set isolated from development selection.
+1. Implement the training configuration and optimizer.
+2. Implement the training and validation loops.
+3. Preserve deterministic sampling and supervision masks.
+4. Implement complete checkpoint and resume state.
+5. Execute bounded smoke training.
+6. Measure pilot throughput and select practical batch size.
+7. Keep the official test set excluded from development.
+8. Obtain applicable authorization before full training.
 
 ## 10. Resume Instructions
 

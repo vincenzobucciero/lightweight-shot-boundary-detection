@@ -80,7 +80,7 @@ its standard CPU-based execution.
 | D041 | Select the repository license | DEFERRED |
 | D042 | Configure the remote Git repository | DEFERRED |
 | D043 | Configure Git author identity locally before the first commit | CONFIRMED |
-| D044 | Keep instructor approval as a prerequisite for substantive development, subject to the scoped author-authorized exceptions in D052, D061 and D076 | CONFIRMED |
+| D044 | Keep instructor approval as a prerequisite for substantive development, subject to the scoped author-authorized exceptions in D052, D061, D076 and D083 | CONFIRMED |
 | D045 | Compare one custom trained detector against PySceneDetect and pretrained TransNetV2 | CONFIRMED |
 | D046 | Use validated local ClipShots annotations and recorded provenance as the experimental reference | CONFIRMED |
 | D047 | Investigate noncausal dilated temporal convolution and explicit embedding differences | PROPOSED |
@@ -124,6 +124,14 @@ its standard CPU-based execution.
 | D080 | Construct the supported v1 model and primary loss from the immutable checksum-verified architecture configuration; reject unsupported or modified configuration artifacts | CONFIRMED |
 | D081 | Retain intermediate temporal masking and the 63/131/62 window partition following synthetic full-model CUDA equivalence validation; require real-data integration checks before final inference | CONFIRMED |
 | D082 | Preserve resolved environment inventories, persistent GPU validation entrypoints and compact execution evidence; distinguish synthetic memory observations from actual training and inference benchmarks | CONFIRMED |
+
+### Phase 08 - Model Testing
+
+| ID | Decision | Status |
+|---|---|---|
+| D083 | Prioritize essential Phase 08 integration tests and proceed toward the training pipeline and bounded smoke and pilot experiments without treating instructor approval or full training authorization as received | CONFIRMED |
+| D084 | Extend sbd-torch with pinned OpenCV and reuse the validated sbd-ml FFmpeg executables without changing the existing PyTorch and NumPy versions | CONFIRMED |
+| D085 | Accept the sampled real-development integration and model-weight checkpoint restoration as the initial implementation correctness gate while deferring full optimizer resume and training performance validation | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -401,4 +409,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D083.
+The next available decision identifier is D086.
