@@ -1,0 +1,38 @@
+{
+    "schema_version": 1,
+    "scope": "validation_only",
+    "official_test_access": false,
+    "common_matching": "maximum_cardinality_one_to_one_inclusive_overlap",
+    "selection_metric": "mean_of_hard_and_gradual_event_f1",
+    "tie_breaking": ["higher_all_typed_event_f1", "smaller_distance_to_default_threshold", "lower_threshold"],
+    "B01": {
+        "name": "PySceneDetect ContentDetector",
+        "external_commit": "c5ce29c73751e77139e838bd9ce9ab66a8e71a23",
+        "thresholds": [15.0, 20.0, 24.0, 27.0, 30.0, 35.0, 40.0, 45.0],
+        "default_threshold": 27.0,
+        "minimum_scene_length_frames": 15,
+        "filter": "original_flash_filter_merge",
+        "threshold_operator": "greater_or_equal",
+        "frame_input": "verified_ffmpeg_native_rgb_to_bgr",
+        "spatial_policy": "upstream_compute_downscale_factor_256_with_explicit_area_resize",
+        "timecode": "sequential_frame_index_clock_30fps_no_time_based_decisions",
+        "event_mapping": "cut_arrival_minus_one_to_cut_arrival",
+        "type_policy": "hard_cut_only"
+    },
+    "B02": {
+        "name": "TransNetV2 original pretrained",
+        "external_commit": "85cef72af9a916bdfd7cc94a670c9cdfbf12d1ed",
+        "thresholds": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95],
+        "default_threshold": 0.5,
+        "threshold_operator": "strictly_greater",
+        "frame_input": "ffmpeg_rgb24_stretched_48x27_presentation_order",
+        "output": "original_single_frame_predictions_to_scenes",
+        "event_mapping": "previous_scene_end_to_next_scene_start",
+        "type_policy": "duration_derived_hard_if_length_one_else_gradual",
+        "weights_sha256": {
+            "saved_model.pb": "8ac2a52c5719690d512805b6eaf5ce12097c1d8860b3d9de245dcbbc3100f554",
+            "variables/variables.data-00000-of-00001": "b8c9dc3eb807583e6215cabee9ca61737b3eb1bceff68418b43bf71459669367",
+            "variables/variables.index": "8b99e28b4ad11372d9a1ad9703298c2e370df14859da4245fdbe818e92dd403f"
+        }
+    }
+}

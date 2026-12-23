@@ -1,0 +1,83 @@
+{
+  "artifacts": {
+    "grid_results.json": "c21ee32bbc6eae76cf1f67f77a54ff309b5b15bd64f9229001f18fad06b48503",
+    "scores.npz": "49017c81d75223b3318dd21bb7f854599f90d0e99d180449bf4e94fd1b234e33",
+    "timings.json": "04a18ffc9d1270b02effbc5262534de9d47cf7b3cc15f983e9436c09e589ec4d"
+  },
+  "candidate_count": 10,
+  "capture_seconds": 0.5591931827366352,
+  "config_sha256": "d41fdf5fcc6f9ee55fb2a4c2f6f578d7a43ff7f66570c7d1ea06886f775bf6b4",
+  "default": {
+    "metrics": {
+      "type_agnostic": {
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "typed": {
+        "all_typed": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "gradual_transition": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "hard_cut": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "macro_f1": 0.0
+      }
+    },
+    "threshold": 0.5
+  },
+  "elapsed_seconds": 7.559057708829641,
+  "frames": 276,
+  "interpretation": "Validation-only selection; times include capture and calibration and are not standalone inference benchmarks.",
+  "invalid_excluded": 0,
+  "job_id": "36827",
+  "method": "B02",
+  "model_and_preflight_seconds": 6.982089515775442,
+  "numpy": "1.26.4",
+  "official_test_access": false,
+  "phase12_capture_sha256": "ed29fd5369111ac4dfa4718c320707865c5cf6dfb1542c838f6cc7d66e15d5c9",
+  "provenance": {
+    "commit": "85cef72af9a916bdfd7cc94a670c9cdfbf12d1ed",
+    "gpu": {
+      "compute_capability": [
+        7,
+        0
+      ],
+      "device_name": "Tesla V100-SXM2-32GB"
+    },
+    "license_sha256": "a8d7a056688ccedebe89f18fd60f1a47128df94cb82669cd02459934919cbb6f",
+    "tensorflow": "2.15.1",
+    "weights_sha256": {
+      "saved_model.pb": "8ac2a52c5719690d512805b6eaf5ce12097c1d8860b3d9de245dcbbc3100f554",
+      "variables/variables.data-00000-of-00001": "b8c9dc3eb807583e6215cabee9ca61737b3eb1bceff68418b43bf71459669367",
+      "variables/variables.index": "8b99e28b4ad11372d9a1ad9703298c2e370df14859da4245fdbe818e92dd403f"
+    }
+  },
+  "reference_events": 0,
+  "scope": "validation_only",
+  "selected": null,
+  "smoke": true,
+  "status": "PASS",
+  "videos": 3
+}

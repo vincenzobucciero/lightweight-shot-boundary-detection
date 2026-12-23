@@ -1,0 +1,58 @@
+Wed Dec 23 11:44:43 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.86.10              Driver Version: 570.86.10      CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-SXM2-32GB           On  |   00000000:61:00.0 Off |                    0 |
+| N/A   30C    P0             43W /  300W |       5MiB /  32768MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            3726      G   /usr/libexec/Xorg                         4MiB |
++-----------------------------------------------------------------------------------------+
+2026-12-23 11:44:44.239803: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-23 11:44:44.408511: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-12-23 11:44:44.408569: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-12-23 11:44:44.429951: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-23 11:44:44.472625: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-23 11:44:45.977228: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+TensorFlow: 2.15.1
+NumPy: 1.26.4
+CUDA build: OrderedDict([('cpu_compiler', '/usr/lib/llvm-17/bin/clang'), ('cuda_compute_capabilities', ['sm_50', 'sm_60', 'sm_70', 'sm_75', 'compute_80']), ('cuda_version', '12.2'), ('cudnn_version', '8'), ('is_cuda_build', True), ('is_rocm_build', False), ('is_tensorrt_build', True)])
+CUDA_VISIBLE_DEVICES: 0
+
+========== MODEL WEIGHT CHECKSUMS ==========
+8ac2a52c5719690d512805b6eaf5ce12097c1d8860b3d9de245dcbbc3100f554 saved_model.pb
+b8c9dc3eb807583e6215cabee9ca61737b3eb1bceff68418b43bf71459669367 variables/variables.data-00000-of-00001
+8b99e28b4ad11372d9a1ad9703298c2e370df14859da4245fdbe818e92dd403f variables/variables.index
+
+========== GPU VALIDATION ==========
+Detected GPUs: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+2026-12-23 11:44:47.228339: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1929] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 31129 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:61:00.0, compute capability: 7.0
+PASS: TensorFlow CUDA matrix multiplication
+
+========== CPU REFERENCE ==========
+
+========== GPU INFERENCE ==========
+2026-12-23 11:44:54.320385: I external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:454] Loaded cuDNN version 8904
+Output: 0
+Shape: (1, 100, 1)
+Device: /job:localhost/replica:0/task:0/device:GPU:0
+Maximum CPU/GPU difference: 1.4156103134155273e-07
+Output: 1
+Shape: (1, 100, 1)
+Device: /job:localhost/replica:0/task:0/device:GPU:0
+Maximum CPU/GPU difference: 9.685754776000977e-08
+
+PASS: pretrained TransNetV2 GPU inference
+PASS: CPU/GPU numerical agreement
+PASS: no ClipShots data accessed

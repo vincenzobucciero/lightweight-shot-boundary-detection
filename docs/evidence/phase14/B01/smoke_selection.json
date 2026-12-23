@@ -1,0 +1,72 @@
+{
+  "artifacts": {
+    "grid_results.json": "90c48c78e0bfbd8cb629244ae0824f7a2e1eb70bdd8f650dbb59b401cdb6345c",
+    "scores.npz": "e50cd914e01c6e2bcf622b3ac6a56fdc7ce0cbd509c6bc47d348dbe27027f2e9",
+    "timings.json": "3973d27ad8cd47136f4345b97a76ab45dca2ee21e7f2ede1d2212356bb523512"
+  },
+  "candidate_count": 8,
+  "capture_seconds": 1.1552012898027897,
+  "config_sha256": "d41fdf5fcc6f9ee55fb2a4c2f6f578d7a43ff7f66570c7d1ea06886f775bf6b4",
+  "default": {
+    "metrics": {
+      "type_agnostic": {
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "typed": {
+        "all_typed": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "gradual_transition": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "hard_cut": {
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "macro_f1": 0.0
+      }
+    },
+    "threshold": 27.0
+  },
+  "elapsed_seconds": 2.483061585575342,
+  "frames": 276,
+  "interpretation": "Validation-only selection; times include capture and calibration and are not standalone inference benchmarks.",
+  "invalid_excluded": 0,
+  "job_id": "36826",
+  "method": "B01",
+  "model_and_preflight_seconds": 1.2528164759278297,
+  "numpy": "2.2.6",
+  "official_test_access": false,
+  "phase12_capture_sha256": "ed29fd5369111ac4dfa4718c320707865c5cf6dfb1542c838f6cc7d66e15d5c9",
+  "provenance": {
+    "commit": "c5ce29c73751e77139e838bd9ce9ab66a8e71a23",
+    "license_sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+    "opencv": "4.12.0",
+    "scenedetect": "0.7.3-dev0"
+  },
+  "reference_events": 0,
+  "scope": "validation_only",
+  "selected": null,
+  "smoke": true,
+  "status": "PASS",
+  "videos": 3
+}

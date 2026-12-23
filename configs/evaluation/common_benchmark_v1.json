@@ -1,0 +1,189 @@
+{
+  "baseline_calibration": {
+    "path": "configs/evaluation/baseline_calibration_v1.json",
+    "sha256": "d41fdf5fcc6f9ee55fb2a4c2f6f578d7a43ff7f66570c7d1ea06886f775bf6b4"
+  },
+  "development_artifact_sha256": {
+    "annotations/train.json": "5a0b4f80760efaac287043240c3829fd3e3369b22b9b062df0270f6fa6660bc0",
+    "manifests/development_split_v1.jsonl": "1edf983cb60c1f8228895ea8ac2990d4706cff6289b0e4431ecfc076cf3e3fff"
+  },
+  "environment_evidence_sha256": {
+    "environments/requirements-transnet-gpu.txt": "d039dd3fb3f8ab81003943e31167cdf968e8e17cfd2ec10262f9fdb678b796a2",
+    "environments/sbd-torch-phase08-pip-inventory.txt": "fb83c813377522711fdfcbd3a2168458b250d204a990b180e65eb50fc4f8bc0b",
+    "environments/sbd-transnet-gpu-conda-explicit.txt": "a8e5f92d1a33f27479db53a57897f20d389a6aa84e06b1114a24584c5b63c867",
+    "environments/sbd-transnet-gpu-pip-inventory.txt": "6310e06ddccaa89ba1cd4f5a14769128403cb04dbf41da77996bac3af7b95212"
+  },
+  "implementation_sha256": {
+    "scripts/evaluation/calibrate_baselines.py": "27f93079d62fdd520182825771ff323ff909427ae7eeb62a4489e4230fbd0bff",
+    "scripts/evaluation/calibrate_validation_events.py": "09340afb2ce98cd0c64bb0bcfa9408cd2d3b59b80d4fe5111eee4c78827a5c14",
+    "scripts/evaluation/capture_validation_probabilities.py": "8de9db68d3d3240dd2933adf5d07bef0dfc727c5c43ccca543ea6433bc57e0b6",
+    "scripts/evaluation/validate_transnet_runtime.py": "e74ae46f8aaf0da049d13163610489fcbed6d5cbc2e31752d043d45a1685d7bc",
+    "slurm/evaluation/calibrate_pyscenedetect.sbatch": "c23f3f3f9beb290ed200a95dd4016524f166c2dab312255fa14c19cc0434835c",
+    "slurm/evaluation/calibrate_transnet.sbatch": "b0fb240520e783d009777d2cb7241efbf8d0e77a3db004a1801caa6e707f38a7",
+    "slurm/evaluation/validate_transnet_runtime.sbatch": "40d269f760ee19bc82679a051de49d0df2e47489d47d5ffd9a7f712af1bc5594",
+    "src/shot_detection/data/pipeline.py": "8ac9a9dd5ccaa833f4f16b0431af093b616cbefea2fb3ce918af244e0370d3aa",
+    "src/shot_detection/data/video.py": "884e296d368f3b86bef71f2a36d22f33517db6c6ea7acc1b35a76309c436eca5",
+    "src/shot_detection/evaluation/baseline_events.py": "63ee15db8e7864099a0bca2c85dc6e47c87a446e23cfd4a3734b0b6618a4c64d",
+    "src/shot_detection/evaluation/event_metrics.py": "bebd73b7a4ef342bedb16245fcdde6d40bb61588af3e9e7c3e76e80b94c092d7",
+    "src/shot_detection/inference/postprocessing.py": "c5b512ebf97e542db981e3c9a3ba46107cc05dc027cccdb1befb3437006baa9c",
+    "src/shot_detection/models/__init__.py": "493d73d13f74c1807e9e5dc862fef2af78ba2070ab4fc30d031d425b405daea0",
+    "src/shot_detection/models/classification_head.py": "f763e218e11cc8a069fd774ea2873f23930739bb88d99f93e6cb2127abbdb414",
+    "src/shot_detection/models/configuration.py": "cb5fcd2df371491a768963391a0b71ab7159c0ea52bd975765bb95a8003e1f98",
+    "src/shot_detection/models/lightweight_sbd.py": "4e97ac4db573a073e9f99b7b4c372c86f5465cc38c9891f19f578f9cf2cd6556",
+    "src/shot_detection/models/spatial_encoder.py": "cfdcc2843212111478fffd1b985e8930897d16c8962432f9620f185a13b2ecdb",
+    "src/shot_detection/models/temporal_fusion.py": "c60649d23321d7f4c54bfc861a04de284b7be4eea654ecbb4dc32f1b13c97f43",
+    "src/shot_detection/models/temporal_tcn.py": "c8a26ff25614cdfd9d87bf232c33fcb2367eebd3342b38eda939b8abbba636e3",
+    "tests/unit/test_baseline_events.py": "ecc48d5a12e6a7b51e2bfc55e2e7d6d966e28427130b412e4e8f51e2ad9e5afe"
+  },
+  "methods": {
+    "B01": {
+      "environment": "sbd-ml",
+      "implementation": {
+        "default_threshold": 27.0,
+        "event_mapping": "cut_arrival_minus_one_to_cut_arrival",
+        "external_commit": "c5ce29c73751e77139e838bd9ce9ab66a8e71a23",
+        "filter": "original_flash_filter_merge",
+        "frame_input": "verified_ffmpeg_native_rgb_to_bgr",
+        "minimum_scene_length_frames": 15,
+        "name": "PySceneDetect ContentDetector",
+        "spatial_policy": "upstream_compute_downscale_factor_256_with_explicit_area_resize",
+        "threshold_operator": "greater_or_equal",
+        "thresholds": [
+          15.0,
+          20.0,
+          24.0,
+          27.0,
+          30.0,
+          35.0,
+          40.0,
+          45.0
+        ],
+        "timecode": "sequential_frame_index_clock_30fps_no_time_based_decisions",
+        "type_policy": "hard_cut_only"
+      },
+      "provenance": {
+        "commit": "c5ce29c73751e77139e838bd9ce9ab66a8e71a23",
+        "license_sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+        "opencv": "4.12.0",
+        "scenedetect": "0.7.3-dev0"
+      },
+      "selected_threshold": 35.0,
+      "selection_evidence": {
+        "path": "docs/evidence/phase14/B01/selection.json",
+        "sha256": "c696444f94bc76389f990c68ecf828a23ef2b6f48227482e63e45451cb5e2eea"
+      }
+    },
+    "B02": {
+      "environment": "sbd-transnet-gpu",
+      "implementation": {
+        "default_threshold": 0.5,
+        "event_mapping": "previous_scene_end_to_next_scene_start",
+        "external_commit": "85cef72af9a916bdfd7cc94a670c9cdfbf12d1ed",
+        "frame_input": "ffmpeg_rgb24_stretched_48x27_presentation_order",
+        "name": "TransNetV2 original pretrained",
+        "output": "original_single_frame_predictions_to_scenes",
+        "threshold_operator": "strictly_greater",
+        "thresholds": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          0.95
+        ],
+        "type_policy": "duration_derived_hard_if_length_one_else_gradual",
+        "weights_sha256": {
+          "saved_model.pb": "8ac2a52c5719690d512805b6eaf5ce12097c1d8860b3d9de245dcbbc3100f554",
+          "variables/variables.data-00000-of-00001": "b8c9dc3eb807583e6215cabee9ca61737b3eb1bceff68418b43bf71459669367",
+          "variables/variables.index": "8b99e28b4ad11372d9a1ad9703298c2e370df14859da4245fdbe818e92dd403f"
+        }
+      },
+      "provenance": {
+        "commit": "85cef72af9a916bdfd7cc94a670c9cdfbf12d1ed",
+        "gpu": {
+          "compute_capability": [
+            7,
+            0
+          ],
+          "device_name": "Tesla V100-SXM2-32GB"
+        },
+        "license_sha256": "a8d7a056688ccedebe89f18fd60f1a47128df94cb82669cd02459934919cbb6f",
+        "tensorflow": "2.15.1",
+        "weights_sha256": {
+          "saved_model.pb": "8ac2a52c5719690d512805b6eaf5ce12097c1d8860b3d9de245dcbbc3100f554",
+          "variables/variables.data-00000-of-00001": "b8c9dc3eb807583e6215cabee9ca61737b3eb1bceff68418b43bf71459669367",
+          "variables/variables.index": "8b99e28b4ad11372d9a1ad9703298c2e370df14859da4245fdbe818e92dd403f"
+        }
+      },
+      "selected_threshold": 0.2,
+      "selection_evidence": {
+        "path": "docs/evidence/phase14/B02/selection.json",
+        "sha256": "020ed15955f64939e85bb2c076d47235c730ec9f718daca5f1e58afc5d56358d"
+      }
+    },
+    "M01": {
+      "checkpoint": {
+        "path": "logs/training/full_24h_v1/epoch_0008.pt",
+        "sha256": "7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e"
+      },
+      "environment": "sbd-torch",
+      "gradual_threshold": 0.7,
+      "hard_threshold": 0.9,
+      "maximum_merge_gap": 2,
+      "name": "Lightweight SBD",
+      "selected_epoch": 8,
+      "selection_evidence": {
+        "path": "docs/evidence/phase12/selection.json",
+        "sha256": "1cc7a4213796a1260f96b5738a7513c71030ad527c52e363a2395d2297ce9ab2"
+      },
+      "trained_descriptor": {
+        "path": "configs/model/lightweight_sbd_trained_v1.json",
+        "sha256": "c05d2e2f252e7c366b955d635a11d76095f99c5747cd93f55c9dd668f03f3c09"
+      }
+    }
+  },
+  "official_test_access": false,
+  "official_test_authorized": false,
+  "official_test_expected_videos": 500,
+  "official_test_policy": "No tuning, silent exclusions or unapproved execution; record all missing/invalid videos and reasons. Use identical membership for all methods.",
+  "protocol": {
+    "aggregation": "dataset_micro_per_type",
+    "gradual_definition": "end_minus_begin_greater_than_one",
+    "hard_cut_definition": "end_minus_begin_equals_one",
+    "interval_convention": "zero_based_closed",
+    "invalid_reference_policy": "exclude_invalid_geometry_count_all_predictions",
+    "matching": "maximum_cardinality_one_to_one_inclusive_overlap",
+    "note": "Common project protocol, not an assertion of exact original ClipShots evaluation equivalence.",
+    "primary_selection_metric": "mean_of_hard_and_gradual_event_f1",
+    "report": [
+      "per_type_precision_recall_f1",
+      "typed_micro_precision_recall_f1",
+      "macro_f1",
+      "type_agnostic_micro_precision_recall_f1",
+      "tp_fp_fn",
+      "per_video_results",
+      "runtime_resources"
+    ]
+  },
+  "runtime_validation": {
+    "path": "docs/evidence/phase14/transnet_gpu_validation_36825.log",
+    "sha256": "2a5752c9025674fa3eecf4c6e4c92304f67fec2fed83c5ba91063ffb908f5d89"
+  },
+  "schema_version": 1,
+  "status": "frozen_before_official_test",
+  "test_runner_status": "pending_implementation_and_validation",
+  "validation_inventory": {
+    "capture_metadata": {
+      "path": "docs/evidence/phase12/capture_metadata.json",
+      "sha256": "ed29fd5369111ac4dfa4718c320707865c5cf6dfb1542c838f6cc7d66e15d5c9"
+    },
+    "frames": 2341034,
+    "invalid_excluded": 1,
+    "reference_events": 14811,
+    "videos": 364
+  }
+}

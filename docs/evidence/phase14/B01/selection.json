@@ -1,0 +1,112 @@
+{
+  "artifacts": {
+    "grid_results.json": "8157f6efce6530ae9d883cbfd8c35a60a1d89bbc3e12f676fdba0e136187db7e",
+    "scores.npz": "597814d71c31be7c7378e6922237e51a1bb375cb9b6acce463f59240056409d0",
+    "selected_per_video.jsonl": "476ab3236737c7f860a219c848bdf3a179c6ff242bbf9f3e17b6ada1df2ba322",
+    "timings.json": "45d46215c668083bd0c4c6ac2aa9d0c2d6180a4a0260ede145867837709d7eab"
+  },
+  "candidate_count": 8,
+  "capture_seconds": 2422.8724583536386,
+  "config_sha256": "d41fdf5fcc6f9ee55fb2a4c2f6f578d7a43ff7f66570c7d1ea06886f775bf6b4",
+  "default": {
+    "metrics": {
+      "type_agnostic": {
+        "f1": 0.720020753615669,
+        "fn": 3709,
+        "fp": 4925,
+        "precision": 0.692706058526237,
+        "recall": 0.7495780163392074,
+        "tp": 11102
+      },
+      "typed": {
+        "all_typed": {
+          "f1": 0.6638562812114923,
+          "fn": 4575,
+          "fp": 5791,
+          "precision": 0.6386722405939976,
+          "recall": 0.6911079602997772,
+          "tp": 10236
+        },
+        "gradual_transition": {
+          "f1": 0.0,
+          "fn": 2625,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "hard_cut": {
+          "f1": 0.7256229397795343,
+          "fn": 1950,
+          "fp": 5791,
+          "precision": 0.6386722405939976,
+          "recall": 0.8399803052683407,
+          "tp": 10236
+        },
+        "macro_f1": 0.36281146988976715
+      }
+    },
+    "threshold": 27.0
+  },
+  "elapsed_seconds": 2655.744586918503,
+  "frames": 2341034,
+  "interpretation": "Validation-only selection; times include capture and calibration and are not standalone inference benchmarks.",
+  "invalid_excluded": 1,
+  "job_id": "36828",
+  "method": "B01",
+  "model_and_preflight_seconds": 0.24876843765377998,
+  "numpy": "2.2.6",
+  "official_test_access": false,
+  "phase12_capture_sha256": "ed29fd5369111ac4dfa4718c320707865c5cf6dfb1542c838f6cc7d66e15d5c9",
+  "provenance": {
+    "commit": "c5ce29c73751e77139e838bd9ce9ab66a8e71a23",
+    "license_sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+    "opencv": "4.12.0",
+    "scenedetect": "0.7.3-dev0"
+  },
+  "reference_events": 14811,
+  "scope": "validation_only",
+  "selected": {
+    "metrics": {
+      "type_agnostic": {
+        "f1": 0.7371609721733005,
+        "fn": 4347,
+        "fp": 3115,
+        "precision": 0.7706016643346344,
+        "recall": 0.7065019242454932,
+        "tp": 10464
+      },
+      "typed": {
+        "all_typed": {
+          "f1": 0.6877773864036633,
+          "fn": 5048,
+          "fp": 3816,
+          "precision": 0.7189778334192504,
+          "recall": 0.6591722368509891,
+          "tp": 9763
+        },
+        "gradual_transition": {
+          "f1": 0.0,
+          "fn": 2625,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "hard_cut": {
+          "f1": 0.7578497962352028,
+          "fn": 2423,
+          "fp": 3816,
+          "precision": 0.7189778334192504,
+          "recall": 0.8011652716231741,
+          "tp": 9763
+        },
+        "macro_f1": 0.3789248981176014
+      }
+    },
+    "threshold": 35.0
+  },
+  "smoke": false,
+  "status": "PASS",
+  "videos": 364
+}

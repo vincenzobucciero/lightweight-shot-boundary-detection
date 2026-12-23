@@ -223,7 +223,7 @@ excluded from Git version control.
 ## Project Status
 
 Phases 00-12 are completed, with documented reservations.
-Phase 13 (Ablation Studies) and final comparative evaluation remain pending.
+Phase 13 additional ablations are deferred. Phase 14 validation-only preparation is complete; official test evaluation remains pending.
 
 The custom 183474-parameter PyTorch model completed eight full
 primary-development epochs from scratch on one V100: 81360
@@ -245,6 +245,16 @@ and [Phase 12 report](docs/phases/12_full_training.md).
 Validation selection is not unbiased test performance.
 Gradual detection remains an open limitation. Official test
 evaluation has not started; instructor approval remains pending.
+
+### Common validation comparison
+
+| Method | Hard F1 | Gradual F1 | Macro F1 | Typed micro F1 | Agnostic micro F1 |
+|---|---:|---:|---:|---:|---:|
+| B01 | 75.78% | 0.00% | 37.89% | 68.78% | 73.72% |
+| B02 | 82.42% | 56.98% | 69.70% | 78.57% | 82.69% |
+| M01 | 85.77% | 58.77% | 72.27% | 81.13% | 83.20% |
+
+Validation-selected settings are frozen; these are not held-out test results. TransNetV2 at default threshold 0.5 achieves 84.33% agnostic F1.
 
 ## Documentation
 
@@ -268,6 +278,8 @@ directory, including:
 - [Phase 10 report](docs/phases/10_smoke_training.md).
 - [Phase 11 report](docs/phases/11_pilot_training.md).
 - [Phase 12 report](docs/phases/12_full_training.md).
+- [Phase 13 deferral](docs/phases/13_ablation_studies.md).
+- [Phase 14 progress](docs/phases/14_full_comparative_benchmark.md).
 - [Complete model GPU validation evidence](docs/evidence/phase07/model_gpu_validation_36586.json).
 - [Model architecture](docs/MODEL_ARCHITECTURE.md).
 - Dataset documentation (planned).

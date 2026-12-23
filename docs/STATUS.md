@@ -6,7 +6,7 @@
 |---|---|
 | Last update | 2026-12-23 |
 | Latest completed phase | 12 - Full Training |
-| Next planned phase | 13 - Ablation Studies |
+| Current phase | 14 - Full Comparative Benchmark |
 | Phase 12 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | PENDING |
 | Repository | lightweight-shot-boundary-detection |
@@ -34,8 +34,8 @@
 | 10 | Smoke Training | COMPLETED WITH RESERVATIONS |
 | 11 | Pilot Training | COMPLETED WITH RESERVATIONS |
 | 12 | Full Training | COMPLETED WITH RESERVATIONS |
-| 13 | Ablation Studies | PENDING |
-| 14 | Full Comparative Benchmark | PENDING |
+| 13 | Ablation Studies | DEFERRED |
+| 14 | Full Comparative Benchmark | IN PROGRESS |
 | 15 | Computational Efficiency Analysis | PENDING |
 | 16 | Error Analysis | PENDING |
 | 17 | Reproducibility and Final Validation | PENDING |
@@ -54,6 +54,10 @@
 | 12.2 | Full run, validation and checkpoints | COMPLETED |
 | 12.3 | Development-only checkpoint selection and calibration | COMPLETED |
 | 12.4 | Freeze candidate, curves and evidence | COMPLETED WITH RESERVATIONS |
+| 13.1 | Additional ablation experiments | DEFERRED |
+| 14.1 | Baseline environment and GPU validation | COMPLETED |
+| 14.2 | Common development-only calibration and settings freeze | COMPLETED |
+| 14.3 | Official test inference and comparative results | PENDING AUTHORIZATION |
 
 Training job 36684 completed 81360 updates over eight epochs.
 Validation capture 36806 and calibration 36814 passed.
@@ -439,6 +443,18 @@ See [Phase 11 report](phases/11_pilot_training.md).
 
 See [Phase 12 report](phases/12_full_training.md).
 
+### Phase 13 and Phase 14 preparation
+
+Additional ablations deferred. Three-method calibration completed on the identical validation inventory.
+
+| Method | Hard F1 | Gradual F1 | Macro F1 | Typed micro F1 | Agnostic micro F1 |
+|---|---:|---:|---:|---:|---:|
+| B01 | 75.78% | 0.00% | 37.89% | 68.78% | 73.72% |
+| B02 | 82.42% | 56.98% | 69.70% | 78.57% | 82.69% |
+| M01 | 85.77% | 58.77% | 72.27% | 81.13% | 83.20% |
+
+Frozen settings: B01 35, B02 0.2, M01 epoch 8 / 0.9 / 0.7 / gap 2. No official test access.
+
 ## 5. Development Environment
 
 Development interface:
@@ -529,9 +545,9 @@ Ignored files were not independently integrity-checked.
 | L008 | Instructor approval pending | Scoped author decisions D052, D061, D076, D083 and D091 apply; instructor approval remains pending |
 | L010 | Supplemental training integration unverified | Positive-only supervision and isolated unweighted loss reference passed; verify combined objective and scheduling |
 | L011 | Complete real-data ambiguity-mask and optimizer behavior unverified | Sampled real-batch and masked-loss controls passed; all-masked optimizer skip implemented but not exercised in completed pilots |
-| L012 | TensorFlow GPU compatibility unverified | Before neural baseline evaluation |
+| L012 | TensorFlow GPU compatibility validated | V100 smoke and full validation passed |
 | L013 | Final experimentally validated architecture not selected | Initial candidate implemented; test and validate architecture choices using development data |
-| L014 | Final experimental protocol not defined | Before final evaluation |
+| L014 | Common benchmark protocol frozen before test | Test entrypoint and authorization pending |
 | L015 | Repository license not selected | Before public release |
 | L017 | Git remote not configured | Deferred |
 | L018 | External baseline license review pending | Before code redistribution |
@@ -555,25 +571,22 @@ Ignored files were not independently integrity-checked.
 | Physical dataset | ACQUIRED AND VERIFIED WITH ONE SOURCE EXCEPTION |
 | Training dataset | SPLIT DEFINED; PREPROCESSING IMPLEMENTED AND VALIDATED |
 | Validation split | CREATED AND REPRODUCED |
-| Test protocol | NOT FINALIZED |
+| Test protocol | COMMON EVENT PROTOCOL FROZEN; TEST RUNNER PENDING |
 | PyTorch environment | CREATED AND V100 CUDA VERIFIED |
-| TensorFlow environment | NOT CREATED |
+| TensorFlow environment | SBD-TRANSNET-GPU VALIDATED |
 | Training experiments | SMOKE, FIXED-BATCH CONTROL, PILOT V1/V2 AND FULL RUN COMPLETED |
-| Ablation experiments | BOUNDED CLASS-WEIGHT PILOT COMPARISON ONLY; ARCHITECTURAL ABLATIONS PENDING |
-| New benchmark results | VALIDATION EVENT CALIBRATION; NO OFFICIAL TEST BENCHMARK |
+| Ablation experiments | BOUNDED CLASS-WEIGHT PILOT COMPARISON ONLY; ADDITIONAL ABLATIONS DEFERRED |
+| New benchmark results | THREE-METHOD COMMON VALIDATION CALIBRATION; NO OFFICIAL TEST BENCHMARK |
 
 Previous benchmark results remain separate from this
 project's experimental results.
 
 ## 9. Next Actions
 
-1. Decide the scope of additional Phase 13 ablations; retain the
-   controlled Phase 11 class-weight comparison.
-2. Establish the common evaluation protocol and baseline inference settings.
-3. Verify both baseline environments and development-only calibration.
-4. Preserve the selected epoch-8 detector and thresholds without test tuning.
-5. Obtain applicable authorization before official test inference.
-6. Retain all documented limitations and instructor-approval qualification.
+1. Implement and validate the test entrypoint against the frozen common benchmark configuration.
+2. Obtain applicable instructor approval and separate authorization before official test inference.
+3. Execute the three fixed methods on identical official test membership, without tuning.
+4. Archive results, exclusions, inference speed and resource measurements.
 
 ## 10. Resume Instructions
 

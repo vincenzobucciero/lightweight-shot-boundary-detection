@@ -141,6 +141,10 @@ its standard CPU-based execution.
 | D092 | Accept the completed eight-epoch FP32 primary-development run and preserve its checkpoints and measured training evidence | CONFIRMED |
 | D093 | Use validation-only joint calibration of epoch 6 and epoch 8 with one-to-one type-aware inclusive-overlap event matching and macro event F1 selection | CONFIRMED |
 | D094 | Freeze the selected epoch-8 trained candidate with hard threshold 0.9, gradual threshold 0.7 and merge gap 2; prohibit test-based tuning | CONFIRMED |
+| D095 | Defer additional Phase 13 ablations while retaining the bounded Phase 11 pilot evidence | CONFIRMED |
+| D096 | Apply the same type-aware event matching and macro F1 selection criterion to the three development-validation candidates | CONFIRMED |
+| D097 | Preserve the distinct validated baseline preprocessing and event conversion, and the separate TensorFlow GPU environment | CONFIRMED |
+| D098 | Freeze B01 threshold 35, B02 threshold 0.2 and the Phase 12 M01 candidate before official test inference; retain default-setting validation results and prohibit test tuning | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -445,6 +449,10 @@ benchmarking; no official test inference is authorized here.
 
 See [Phase 12 report](phases/12_full_training.md).
 
+### 4.16 Comparative Benchmark Preparation
+
+D095-D098 record the deferral, common validation comparison, runtime validation and frozen benchmark settings. Official test execution is not authorized by these decisions.
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -455,4 +463,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D095.
+The next available decision identifier is D099.

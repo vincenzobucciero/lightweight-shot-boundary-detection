@@ -1,0 +1,123 @@
+{
+  "artifacts": {
+    "grid_results.json": "eebca8bf66b00a87fa8602f0a494de0bd0daa908664abf136be56e077f630b0c",
+    "scores.npz": "e12207e46c3da9d2caba105671e65f56ddf2f82f3935adf36b26ff8aad90e2b3",
+    "selected_per_video.jsonl": "f32a7bee0b7a6c6f568d9ea538e83b87b24349d9a4a9f5de814fb98b262b9388",
+    "timings.json": "7b5c543b824f990fe70ebfcf6341099197690f44050ffcff13669f9addfe7aa4"
+  },
+  "candidate_count": 10,
+  "capture_seconds": 1275.1367009021342,
+  "config_sha256": "d41fdf5fcc6f9ee55fb2a4c2f6f578d7a43ff7f66570c7d1ea06886f775bf6b4",
+  "default": {
+    "metrics": {
+      "type_agnostic": {
+        "f1": 0.8433317797456555,
+        "fn": 2145,
+        "fp": 2561,
+        "precision": 0.8318119130491889,
+        "recall": 0.8551752076159611,
+        "tp": 12666
+      },
+      "typed": {
+        "all_typed": {
+          "f1": 0.778414008922032,
+          "fn": 3120,
+          "fp": 3536,
+          "precision": 0.7677809154790832,
+          "recall": 0.7893457565323071,
+          "tp": 11691
+        },
+        "gradual_transition": {
+          "f1": 0.30945905107283167,
+          "fn": 2113,
+          "fp": 172,
+          "precision": 0.7485380116959064,
+          "recall": 0.19504761904761905,
+          "tp": 512
+        },
+        "hard_cut": {
+          "f1": 0.8364697519548057,
+          "fn": 1007,
+          "fp": 3364,
+          "precision": 0.7686859657567214,
+          "recall": 0.9173641884129329,
+          "tp": 11179
+        },
+        "macro_f1": 0.5729644015138187
+      }
+    },
+    "threshold": 0.5
+  },
+  "elapsed_seconds": 1387.3327807709575,
+  "frames": 2341034,
+  "interpretation": "Validation-only selection; times include capture and calibration and are not standalone inference benchmarks.",
+  "invalid_excluded": 1,
+  "job_id": "36829",
+  "method": "B02",
+  "model_and_preflight_seconds": 6.856470786035061,
+  "numpy": "1.26.4",
+  "official_test_access": false,
+  "phase12_capture_sha256": "ed29fd5369111ac4dfa4718c320707865c5cf6dfb1542c838f6cc7d66e15d5c9",
+  "provenance": {
+    "commit": "85cef72af9a916bdfd7cc94a670c9cdfbf12d1ed",
+    "gpu": {
+      "compute_capability": [
+        7,
+        0
+      ],
+      "device_name": "Tesla V100-SXM2-32GB"
+    },
+    "license_sha256": "a8d7a056688ccedebe89f18fd60f1a47128df94cb82669cd02459934919cbb6f",
+    "tensorflow": "2.15.1",
+    "weights_sha256": {
+      "saved_model.pb": "8ac2a52c5719690d512805b6eaf5ce12097c1d8860b3d9de245dcbbc3100f554",
+      "variables/variables.data-00000-of-00001": "b8c9dc3eb807583e6215cabee9ca61737b3eb1bceff68418b43bf71459669367",
+      "variables/variables.index": "8b99e28b4ad11372d9a1ad9703298c2e370df14859da4245fdbe818e92dd403f"
+    }
+  },
+  "reference_events": 14811,
+  "scope": "validation_only",
+  "selected": {
+    "metrics": {
+      "type_agnostic": {
+        "f1": 0.8268867216804201,
+        "fn": 1033,
+        "fp": 4736,
+        "precision": 0.7441935832343092,
+        "recall": 0.9302545405441901,
+        "tp": 13778
+      },
+      "typed": {
+        "all_typed": {
+          "f1": 0.7857164291072768,
+          "fn": 1719,
+          "fp": 5422,
+          "precision": 0.7071405422923194,
+          "recall": 0.8839376139355885,
+          "tp": 13092
+        },
+        "gradual_transition": {
+          "f1": 0.5698412698412698,
+          "fn": 1189,
+          "fp": 979,
+          "precision": 0.5946169772256729,
+          "recall": 0.547047619047619,
+          "tp": 1436
+        },
+        "hard_cut": {
+          "f1": 0.8241824288492133,
+          "fn": 530,
+          "fp": 4443,
+          "precision": 0.7240201254736319,
+          "recall": 0.9565074675857541,
+          "tp": 11656
+        },
+        "macro_f1": 0.6970118493452415
+      }
+    },
+    "threshold": 0.2
+  },
+  "smoke": false,
+  "status": "PASS",
+  "videos": 364
+}

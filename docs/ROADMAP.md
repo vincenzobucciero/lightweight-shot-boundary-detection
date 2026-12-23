@@ -612,6 +612,8 @@ Completion criteria:
 
 ### Phase 13 - Ablation Studies
 
+Deferred: additional experiments postponed; Phase 11 pilot evidence retained.
+
 Objective:
 
 Investigate the contribution of selected architectural
@@ -646,6 +648,8 @@ This phase may be reduced or deferred if computational
 constraints threaten the primary project objectives.
 
 ### Phase 14 - Full Comparative Benchmark
+
+In progress: common validation calibration and protocol freeze completed; official test execution not authorized.
 
 Objective:
 

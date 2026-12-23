@@ -1,0 +1,478 @@
+PASS: score reuse matches original ContentDetector for all synthetic thresholds
+Video 1/364 | -2Zwpt4uUKw.mp4 | 5670 frames | capture 8.67s | elapsed 9.4s
+Video 2/364 | -MbPdAHekmA.mp4 | 11396 frames | capture 3.27s | elapsed 13.7s
+Video 3/364 | -NeNE1fFKapyGdoRTurzuA__.mp4 | 1261 frames | capture 3.96s | elapsed 17.8s
+Video 4/364 | -QxgeSRkyvynJkUZX1~pDg__.mp4 | 3703 frames | capture 1.13s | elapsed 19.2s
+Video 5/364 | -iPrpz_rtDU.mp4 | 14835 frames | capture 22.38s | elapsed 43.1s
+Video 6/364 | -mAcDdZi53E.mp4 | 3786 frames | capture 1.15s | elapsed 44.6s
+Video 7/364 | 02wrYt1SltEVqMicrhLiKA__.mp4 | 599 frames | capture 0.27s | elapsed 44.9s
+Video 8/364 | 0G1EmC8PGf~iCU5HllQCJw__.mp4 | 780 frames | capture 0.32s | elapsed 45.3s
+Video 9/364 | 0W9AHAbYHI8yn~2n3ht1Pw__.mp4 | 377 frames | capture 0.21s | elapsed 45.5s
+Video 10/364 | 0d1FGrvaI9IRj7oOeerJ9w__.mp4 | 734 frames | capture 0.30s | elapsed 45.9s
+Video 11/364 | 0f-G5DLL2Es.mp4 | 4222 frames | capture 1.27s | elapsed 47.5s
+Video 12/364 | 0gN2x7wiQXQWfgEkUg6tUkogC1vU1fm8.mp4 | 2851 frames | capture 6.56s | elapsed 54.4s
+Video 13/364 | 0gdJ3hzhQX~PcggAWsRoog__.mp4 | 209 frames | capture 0.16s | elapsed 54.6s
+Video 14/364 | 1295342309.mp4 | 2722 frames | capture 0.86s | elapsed 55.6s
+Video 15/364 | 1406322709.mp4 | 3015 frames | capture 0.94s | elapsed 56.9s
+Video 16/364 | 1JWCHLBZqZDtszRyClWYXs~G8tdnkO0D.mp4 | 234 frames | capture 0.17s | elapsed 57.0s
+Video 17/364 | 1ckg7qXEpC20gNJzyG1-Sg__.mp4 | 245 frames | capture 0.84s | elapsed 57.9s
+Video 18/364 | 1gxM0l7xKJW57hp1pz788g__.mp4 | 5586 frames | capture 1.66s | elapsed 60.1s
+Video 19/364 | 1~ZfhTVhpyTs2fcMM-mwcg__.mp4 | 524 frames | capture 1.69s | elapsed 61.8s
+Video 20/364 | 2073980109.mp4 | 5640 frames | capture 1.67s | elapsed 64.0s
+Video 21/364 | 2074890309.mp4 | 8943 frames | capture 7.44s | elapsed 72.2s
+Video 22/364 | 2088137709.mp4 | 2354 frames | capture 0.76s | elapsed 73.2s
+Video 23/364 | 2092883209.mp4 | 2826 frames | capture 4.53s | elapsed 77.9s
+Video 24/364 | 2106314909.mp4 | 6316 frames | capture 1.86s | elapsed 80.3s
+Video 25/364 | 2134890009.mp4 | 7352 frames | capture 2.17s | elapsed 83.1s
+Video 26/364 | 2136996609.mp4 | 6914 frames | capture 2.02s | elapsed 85.8s
+Video 27/364 | 2171450809.mp4 | 1757 frames | capture 0.59s | elapsed 86.5s
+Video 28/364 | 2181633009.mp4 | 2452 frames | capture 4.01s | elapsed 90.7s
+Video 29/364 | 2183120109.mp4 | 2580 frames | capture 0.81s | elapsed 91.8s
+Video 30/364 | 2207851209.mp4 | 2894 frames | capture 0.91s | elapsed 93.0s
+Video 31/364 | 2215133809.mp4 | 3596 frames | capture 1.11s | elapsed 94.4s
+Video 32/364 | 2221477609.mp4 | 2946 frames | capture 0.93s | elapsed 95.6s
+Video 33/364 | 2265147609.mp4 | 4302 frames | capture 1.32s | elapsed 97.3s
+Video 34/364 | 2283146109.mp4 | 2443 frames | capture 0.78s | elapsed 98.3s
+Video 35/364 | 2283410209.mp4 | 1478 frames | capture 0.52s | elapsed 99.0s
+Video 36/364 | 2302733909.mp4 | 3238 frames | capture 1.01s | elapsed 100.3s
+Video 37/364 | 2306422109.mp4 | 1647 frames | capture 0.56s | elapsed 101.0s
+Video 38/364 | 2358203809.mp4 | 4407 frames | capture 1.34s | elapsed 102.7s
+Video 39/364 | 2374884709.mp4 | 3435 frames | capture 1.07s | elapsed 104.1s
+Video 40/364 | 2402576009.mp4 | 7085 frames | capture 2.07s | elapsed 106.8s
+Video 41/364 | 2453347609.mp4 | 4501 frames | capture 1.35s | elapsed 108.5s
+Video 42/364 | 2567218009.mp4 | 3731 frames | capture 5.98s | elapsed 114.8s
+Video 43/364 | 2614226909.mp4 | 6617 frames | capture 1.96s | elapsed 117.4s
+Video 44/364 | 2638543609.mp4 | 4874 frames | capture 1.47s | elapsed 119.3s
+Video 45/364 | 2643083109.mp4 | 3520 frames | capture 1.09s | elapsed 120.7s
+Video 46/364 | 2648419709.mp4 | 6983 frames | capture 2.06s | elapsed 123.3s
+Video 47/364 | 2653776809.mp4 | 3202 frames | capture 1.00s | elapsed 124.6s
+Video 48/364 | 2679554209.mp4 | 1644 frames | capture 0.56s | elapsed 125.3s
+Video 49/364 | 2701198809.mp4 | 2206 frames | capture 0.71s | elapsed 126.2s
+Video 50/364 | 2723609109.mp4 | 4819 frames | capture 1.45s | elapsed 128.1s
+Video 51/364 | 2750262109.mp4 | 7919 frames | capture 2.30s | elapsed 131.1s
+Video 52/364 | 2750662509.mp4 | 3311 frames | capture 1.03s | elapsed 132.4s
+Video 53/364 | 2753546409.mp4 | 1414 frames | capture 0.49s | elapsed 133.0s
+Video 54/364 | 2779840709.mp4 | 8758 frames | capture 2.53s | elapsed 136.3s
+Video 55/364 | 2790860409.mp4 | 4403 frames | capture 6.96s | elapsed 143.7s
+Video 56/364 | 2807333309.mp4 | 3279 frames | capture 1.02s | elapsed 145.0s
+Video 57/364 | 2813004909.mp4 | 5504 frames | capture 1.65s | elapsed 147.1s
+Video 58/364 | 2814403509.mp4 | 3295 frames | capture 1.01s | elapsed 148.4s
+Video 59/364 | 2821424909.mp4 | 3257 frames | capture 1.01s | elapsed 149.7s
+Video 60/364 | 2823592309.mp4 | 2973 frames | capture 0.92s | elapsed 150.9s
+Video 61/364 | 2825662709.mp4 | 3004 frames | capture 0.94s | elapsed 152.1s
+Video 62/364 | 2834360009.mp4 | 3428 frames | capture 1.06s | elapsed 153.5s
+Video 63/364 | 2915864809.mp4 | 2940 frames | capture 0.92s | elapsed 154.7s
+Video 64/364 | 2fTy3utPmyU.mp4 | 4364 frames | capture 1.31s | elapsed 156.4s
+Video 65/364 | 3063764709.mp4 | 2848 frames | capture 0.90s | elapsed 157.6s
+Video 66/364 | 3088448109.mp4 | 4727 frames | capture 1.43s | elapsed 159.4s
+Video 67/364 | 3143361009.mp4 | 1619 frames | capture 0.55s | elapsed 160.1s
+Video 68/364 | 3145368809.mp4 | 2255 frames | capture 0.74s | elapsed 161.0s
+Video 69/364 | 3152205709.mp4 | 7097 frames | capture 2.09s | elapsed 163.8s
+Video 70/364 | 3221822209.mp4 | 5592 frames | capture 1.67s | elapsed 165.9s
+Video 71/364 | 3302453309.mp4 | 3195 frames | capture 0.98s | elapsed 167.2s
+Video 72/364 | 3316034409.mp4 | 2350 frames | capture 3.74s | elapsed 171.1s
+Video 73/364 | 3376038509.mp4 | 2326 frames | capture 0.75s | elapsed 172.1s
+Video 74/364 | 3394122709.mp4 | 2306 frames | capture 0.74s | elapsed 173.0s
+Video 75/364 | 3529604709.mp4 | 2106 frames | capture 0.68s | elapsed 173.9s
+Video 76/364 | 3530134209.mp4 | 3639 frames | capture 1.13s | elapsed 175.4s
+Video 77/364 | 3546513709.mp4 | 4626 frames | capture 1.39s | elapsed 177.1s
+Video 78/364 | 3557949009.mp4 | 2083 frames | capture 0.67s | elapsed 178.0s
+Video 79/364 | 3558548709.mp4 | 5336 frames | capture 1.60s | elapsed 180.0s
+Video 80/364 | 3590421509.mp4 | 3716 frames | capture 1.15s | elapsed 181.5s
+Video 81/364 | 3615347409.mp4 | 4576 frames | capture 1.39s | elapsed 183.3s
+Video 82/364 | 3616846609.mp4 | 6930 frames | capture 2.04s | elapsed 186.0s
+Video 83/364 | 3654199709.mp4 | 4942 frames | capture 1.47s | elapsed 187.9s
+Video 84/364 | 3682136409.mp4 | 2616 frames | capture 0.83s | elapsed 188.9s
+Video 85/364 | 3702044609.mp4 | 4094 frames | capture 1.25s | elapsed 190.5s
+Video 86/364 | 3709688209.mp4 | 5267 frames | capture 1.58s | elapsed 192.6s
+Video 87/364 | 3720656009.mp4 | 5108 frames | capture 1.53s | elapsed 194.5s
+Video 88/364 | 3859026809.mp4 | 3994 frames | capture 1.21s | elapsed 196.1s
+Video 89/364 | 3860015809.mp4 | 2306 frames | capture 0.75s | elapsed 197.1s
+Video 90/364 | 3868971609.mp4 | 4263 frames | capture 1.27s | elapsed 198.7s
+Video 91/364 | 3873721509.mp4 | 5528 frames | capture 1.67s | elapsed 200.9s
+Video 92/364 | 3926575209.mp4 | 7370 frames | capture 2.17s | elapsed 203.7s
+Video 93/364 | 3QgytRqmcONVYP26zcDy4Q__.mp4 | 1757 frames | capture 3.16s | elapsed 207.0s
+Video 94/364 | 3mEe0kz_R-4.mp4 | 10476 frames | capture 15.81s | elapsed 223.8s
+Video 95/364 | 4004307909.mp4 | 4500 frames | capture 1.38s | elapsed 225.6s
+Video 96/364 | 4105490309.mp4 | 4513 frames | capture 1.37s | elapsed 227.3s
+Video 97/364 | 4209725909.mp4 | 5706 frames | capture 8.94s | elapsed 236.8s
+Video 98/364 | 4225214609.mp4 | 4500 frames | capture 1.35s | elapsed 238.5s
+Video 99/364 | 4242748409.mp4 | 6596 frames | capture 1.93s | elapsed 241.0s
+Video 100/364 | 4242826409.mp4 | 4798 frames | capture 1.43s | elapsed 242.9s
+Video 101/364 | 4380030109.mp4 | 5272 frames | capture 1.58s | elapsed 244.9s
+Video 102/364 | 4405010409.mp4 | 6341 frames | capture 1.88s | elapsed 247.3s
+Video 103/364 | 4416353409.mp4 | 1887 frames | capture 0.64s | elapsed 248.2s
+Video 104/364 | 4483098209.mp4 | 2860 frames | capture 0.91s | elapsed 249.3s
+Video 105/364 | 4521710909.mp4 | 7489 frames | capture 2.21s | elapsed 252.2s
+Video 106/364 | 4522222809.mp4 | 2230 frames | capture 0.74s | elapsed 253.1s
+Video 107/364 | 4531876509.mp4 | 1546 frames | capture 2.52s | elapsed 255.8s
+Video 108/364 | 4608110209.mp4 | 7343 frames | capture 2.17s | elapsed 258.6s
+Video 109/364 | 4609134809.mp4 | 3259 frames | capture 1.01s | elapsed 259.9s
+Video 110/364 | 4617030909.mp4 | 6700 frames | capture 1.97s | elapsed 262.5s
+Video 111/364 | 4662568409.mp4 | 5082 frames | capture 1.50s | elapsed 264.5s
+Video 112/364 | 4790852709.mp4 | 8625 frames | capture 2.48s | elapsed 267.7s
+Video 113/364 | 4815676409.mp4 | 1569 frames | capture 0.54s | elapsed 268.4s
+Video 114/364 | 4831474809.mp4 | 1794 frames | capture 0.60s | elapsed 269.1s
+Video 115/364 | 4848020609.mp4 | 2310 frames | capture 0.74s | elapsed 270.1s
+Video 116/364 | 4899408009.mp4 | 4010 frames | capture 1.22s | elapsed 271.6s
+Video 117/364 | 4935423409.mp4 | 2759 frames | capture 0.86s | elapsed 272.7s
+Video 118/364 | 4965696209.mp4 | 2352 frames | capture 0.76s | elapsed 273.7s
+Video 119/364 | 5063678509.mp4 | 3012 frames | capture 0.93s | elapsed 274.9s
+Video 120/364 | 5090229009.mp4 | 6500 frames | capture 1.91s | elapsed 277.4s
+Video 121/364 | 5090757509.mp4 | 2251 frames | capture 0.74s | elapsed 278.3s
+Video 122/364 | 5113102409.mp4 | 4223 frames | capture 1.27s | elapsed 279.9s
+Video 123/364 | 5116385009.mp4 | 4341 frames | capture 1.32s | elapsed 281.6s
+Video 124/364 | 5144243009.mp4 | 6795 frames | capture 1.97s | elapsed 284.2s
+Video 125/364 | 5186777109.mp4 | 2240 frames | capture 0.73s | elapsed 285.1s
+Video 126/364 | 519sAutApb0.mp4 | 4171 frames | capture 1.28s | elapsed 286.8s
+Video 127/364 | 5205808409.mp4 | 2208 frames | capture 0.73s | elapsed 287.7s
+Video 128/364 | 5214938109.mp4 | 5761 frames | capture 1.70s | elapsed 289.9s
+Video 129/364 | 5215428109.mp4 | 3328 frames | capture 1.02s | elapsed 291.2s
+Video 130/364 | 5261869509.mp4 | 2732 frames | capture 0.87s | elapsed 292.3s
+Video 131/364 | 5270901709.mp4 | 3437 frames | capture 1.07s | elapsed 293.7s
+Video 132/364 | 5283997809.mp4 | 3237 frames | capture 1.00s | elapsed 295.0s
+Video 133/364 | 5309243009.mp4 | 3905 frames | capture 1.19s | elapsed 296.5s
+Video 134/364 | 5378442309.mp4 | 2230 frames | capture 0.73s | elapsed 297.4s
+Video 135/364 | 5382525509.mp4 | 1406 frames | capture 0.49s | elapsed 298.1s
+Video 136/364 | 5383479909.mp4 | 2400 frames | capture 0.78s | elapsed 299.0s
+Video 137/364 | 5390813709.mp4 | 2016 frames | capture 0.66s | elapsed 299.9s
+Video 138/364 | 5396382909.mp4 | 1881 frames | capture 0.63s | elapsed 300.7s
+Video 139/364 | 5399854709.mp4 | 5815 frames | capture 1.72s | elapsed 302.9s
+Video 140/364 | 5415823009.mp4 | 3665 frames | capture 1.13s | elapsed 304.3s
+Video 141/364 | 5416698209.mp4 | 3901 frames | capture 1.20s | elapsed 305.9s
+Video 142/364 | 5432519309.mp4 | 3958 frames | capture 7.72s | elapsed 314.0s
+Video 143/364 | 5470925309.mp4 | 5946 frames | capture 1.76s | elapsed 316.2s
+Video 144/364 | 5X8F5lFuhg9bGIHCKAsrMA__.mp4 | 478 frames | capture 0.24s | elapsed 316.5s
+Video 145/364 | 5zoUl6KK1SgKPx85aXXeQg__.mp4 | 4251 frames | capture 9.08s | elapsed 326.0s
+Video 146/364 | 6-mQVM2itaQ.mp4 | 3201 frames | capture 0.98s | elapsed 327.2s
+Video 147/364 | 61OrkAGHqtU.mp4 | 5948 frames | capture 1.76s | elapsed 329.5s
+Video 148/364 | 63GIbmyJZpypWcwYzg4T6g__.mp4 | 9003 frames | capture 27.36s | elapsed 357.7s
+Video 149/364 | 65lNGaYfiGb9TETiubfc5A__.mp4 | 285 frames | capture 0.19s | elapsed 357.9s
+Video 150/364 | 6VATuaM-zUg.mp4 | 5074 frames | capture 1.55s | elapsed 360.0s
+Video 151/364 | 6kGLQPsPs~v6penMMCljOg__.mp4 | 467 frames | capture 0.23s | elapsed 360.3s
+Video 152/364 | 6r2yW9TQxvA~dda5NmJtCC5L0IsyFcuj.mp4 | 123 frames | capture 0.78s | elapsed 361.1s
+Video 153/364 | 7AFODxAYcAU.mp4 | 7336 frames | capture 11.28s | elapsed 373.1s
+Video 154/364 | 7DKd3QJqjeQ.mp4 | 3913 frames | capture 1.19s | elapsed 374.6s
+Video 155/364 | 7DwPhRZAMEY.mp4 | 8620 frames | capture 13.17s | elapsed 388.5s
+Video 156/364 | 7ME2NWcU7Ms.mp4 | 3923 frames | capture 6.14s | elapsed 395.0s
+Video 157/364 | 7SFLSz_3ICw.mp4 | 3895 frames | capture 5.96s | elapsed 401.3s
+Video 158/364 | 7W8Z-qpwLes.mp4 | 5207 frames | capture 1.54s | elapsed 403.3s
+Video 159/364 | 7gGaM-ci3qI.mp4 | 5128 frames | capture 7.95s | elapsed 411.7s
+Video 160/364 | 7nMT04yNr2E.mp4 | 13247 frames | capture 20.20s | elapsed 433.1s
+Video 161/364 | 7vO7zDLkzsk.mp4 | 3582 frames | capture 5.56s | elapsed 439.0s
+Video 162/364 | 84g2Im1WiHE.mp4 | 2695 frames | capture 4.54s | elapsed 443.8s
+Video 163/364 | 86tqRa9yH7s.mp4 | 7162 frames | capture 10.88s | elapsed 455.3s
+Video 164/364 | 8FUq5lzePsTZOZsgfwyMLYhirjG0zydL.mp4 | 125 frames | capture 0.77s | elapsed 456.1s
+Video 165/364 | 8InecqtF24g.mp4 | 7073 frames | capture 10.78s | elapsed 467.5s
+Video 166/364 | 8JGuXGhXNikDJsdHNZYJJA__.mp4 | 1810 frames | capture 5.63s | elapsed 473.3s
+Video 167/364 | 8fF_a5ZrbLQ.mp4 | 6507 frames | capture 10.10s | elapsed 484.0s
+Video 168/364 | 8i0yye2LmNA.mp4 | 5741 frames | capture 1.72s | elapsed 486.2s
+Video 169/364 | 8j-gN5KgcIfUj2-79gNchQ__.mp4 | 1254 frames | capture 0.46s | elapsed 486.8s
+Video 170/364 | 8kPzTiP1QrA.mp4 | 3938 frames | capture 1.20s | elapsed 488.3s
+Video 171/364 | 8nlOg33x6XjDU-FXBxrelrOz2j82FANF.mp4 | 153 frames | capture 0.15s | elapsed 488.5s
+Video 172/364 | 8qVJri775Qu-WrfFZQq7UA__.mp4 | 228 frames | capture 0.17s | elapsed 488.7s
+Video 173/364 | 90weAnewCX8.mp4 | 2203 frames | capture 0.71s | elapsed 489.6s
+Video 174/364 | 90zOHf4W8nQ.mp4 | 7714 frames | capture 2.24s | elapsed 492.5s
+Video 175/364 | 96Sek4naFGc.mp4 | 4432 frames | capture 1.33s | elapsed 494.2s
+Video 176/364 | 9RjLMSD1dEM.mp4 | 5845 frames | capture 8.96s | elapsed 503.7s
+Video 177/364 | 9X~BL2a7mPk2mS1g~WNYfg__.mp4 | 223 frames | capture 0.17s | elapsed 503.9s
+Video 178/364 | 9vEISO3pT88.mp4 | 4800 frames | capture 7.30s | elapsed 511.6s
+Video 179/364 | 9x3ly9X9TGk.mp4 | 5401 frames | capture 8.27s | elapsed 520.4s
+Video 180/364 | A-4BuejLsCw.mp4 | 5395 frames | capture 8.19s | elapsed 529.1s
+Video 181/364 | A0~i5RHprsrW-HvL0waHlw__.mp4 | 673 frames | capture 2.15s | elapsed 531.3s
+Video 182/364 | AGLTlZmFlqQ.mp4 | 7872 frames | capture 2.31s | elapsed 534.4s
+Video 183/364 | AN5UYQXsQXLqO0UUYDklpw__.mp4 | 636 frames | capture 0.28s | elapsed 534.7s
+Video 184/364 | AbPIota0Ae9Nchok4mjVzQ__.mp4 | 355 frames | capture 0.20s | elapsed 535.0s
+Video 185/364 | Aj2MVG078vU~DMeJuUAwUFoz6tAfo9Pe.mp4 | 939 frames | capture 2.27s | elapsed 537.3s
+Video 186/364 | B7KRBtBgHMiTrLlData4og__.mp4 | 17346 frames | capture 71.38s | elapsed 610.4s
+Video 187/364 | BCJPZtMidSE.mp4 | 7069 frames | capture 2.10s | elapsed 613.1s
+Video 188/364 | BOiXQHYGiqOqJyYbO2wahA__.mp4 | 464 frames | capture 1.49s | elapsed 614.6s
+Video 189/364 | BUZOIh72RZE.mp4 | 5270 frames | capture 8.05s | elapsed 623.1s
+Video 190/364 | BeGWb91RTHtF5m4nnDDXAw__.mp4 | 319 frames | capture 0.19s | elapsed 623.3s
+Video 191/364 | CP-OsKEmfeE.mp4 | 9026 frames | capture 13.60s | elapsed 637.8s
+Video 192/364 | CnqabaZSbbs.mp4 | 11240 frames | capture 3.24s | elapsed 642.0s
+Video 193/364 | CtPELPb79G4.mp4 | 5940 frames | capture 1.74s | elapsed 644.2s
+Video 194/364 | D5G-YWdOza7nwzKgyjjBvg__.mp4 | 5283 frames | capture 1.59s | elapsed 646.3s
+Video 195/364 | D5cABKpcgNE.mp4 | 4311 frames | capture 1.32s | elapsed 648.1s
+Video 196/364 | DGdVBF0rCKU.mp4 | 9988 frames | capture 2.92s | elapsed 651.9s
+Video 197/364 | DIo3JgL5XwwFuB9tJZalBGQqLaX7KjGL.mp4 | 1385 frames | capture 0.49s | elapsed 652.6s
+Video 198/364 | DPEd66TNQd4.mp4 | 1935 frames | capture 0.64s | elapsed 653.4s
+Video 199/364 | DYzFnR3NcQo.mp4 | 4157 frames | capture 6.24s | elapsed 660.0s
+Video 200/364 | E7Vqp9fhtpQ92JqNvI9MWw__.mp4 | 1533 frames | capture 0.53s | elapsed 660.7s
+Video 201/364 | EBl5MJp-mTk.mp4 | 6450 frames | capture 9.78s | elapsed 671.0s
+Video 202/364 | EOdkK7k1tMU.mp4 | 3035 frames | capture 4.67s | elapsed 676.0s
+Video 203/364 | El0lZJP7jAs.mp4 | 3459 frames | capture 1.09s | elapsed 677.4s
+Video 204/364 | EzRPbZJ8n-o.mp4 | 5802 frames | capture 1.71s | elapsed 679.6s
+Video 205/364 | F1rXF8BEfNM.mp4 | 11078 frames | capture 16.63s | elapsed 697.3s
+Video 206/364 | FourHorsemenFeatureDocumentaryOfficialVersionmkv.mp4 | 148344 frames | capture 220.49s | elapsed 930.7s
+Video 207/364 | GBdMd-y8b8A.mp4 | 13120 frames | capture 3.86s | elapsed 935.7s
+Video 208/364 | GCtSwoB_0gk.mp4 | 8712 frames | capture 2.59s | elapsed 939.1s
+Video 209/364 | G_bMWSKQ4QE.mp4 | 4181 frames | capture 1.27s | elapsed 940.7s
+Video 210/364 | GcPFgAinaiU.mp4 | 6459 frames | capture 9.83s | elapsed 951.1s
+Video 211/364 | Gtl-EaCSHvtYHmD0wLXXRQ__.mp4 | 200 frames | capture 0.15s | elapsed 951.3s
+Video 212/364 | HR5eRmdAcXw.mp4 | 11513 frames | capture 3.32s | elapsed 955.6s
+Video 213/364 | HSthvCklfwAkqsozb9ufRQ__.mp4 | 212 frames | capture 0.17s | elapsed 955.8s
+Video 214/364 | Hf7GVC2_bn4.mp4 | 4677 frames | capture 1.40s | elapsed 957.6s
+Video 215/364 | IHetE95Mylc.mp4 | 4521 frames | capture 1.36s | elapsed 959.4s
+Video 216/364 | IKgEDoRO6hk.mp4 | 11386 frames | capture 3.26s | elapsed 963.6s
+Video 217/364 | IeAiU4tR1xMi3mJXQz-Wfg__.mp4 | 786 frames | capture 0.32s | elapsed 964.0s
+Video 218/364 | JK8y-Owx7l~aShXcdbN8tg__.mp4 | 3061 frames | capture 0.96s | elapsed 965.3s
+Video 219/364 | JSsNR0mdi0c.mp4 | 5450 frames | capture 1.61s | elapsed 967.3s
+Video 220/364 | JxwQhI0RYNQxNRe~EpGRTg__.mp4 | 98 frames | capture 0.13s | elapsed 967.5s
+Video 221/364 | LSxzOXlerew.mp4 | 7429 frames | capture 2.17s | elapsed 970.3s
+Video 222/364 | LlXlMkwxcVY.mp4 | 6134 frames | capture 9.34s | elapsed 980.2s
+Video 223/364 | Lr-lDyHtM-w.mp4 | 3811 frames | capture 5.82s | elapsed 986.3s
+Video 224/364 | MA1j3QWvYBQ.mp4 | 1719 frames | capture 0.58s | elapsed 987.1s
+Video 225/364 | Mnkrf~Lr3GtHMwY1Mk4JEA__.mp4 | 590 frames | capture 0.27s | elapsed 987.4s
+Video 226/364 | NP3M0ezw8bAgYJAwc3boEYg2hPmiJG9d.mp4 | 6564 frames | capture 23.01s | elapsed 1011.0s
+Video 227/364 | NT0zyYe2n3c.mp4 | 8240 frames | capture 2.45s | elapsed 1014.2s
+Video 228/364 | NTXztPywgmy-ZOyhTv1IEA__.mp4 | 148 frames | capture 0.14s | elapsed 1014.3s
+Video 229/364 | NUPGJdulONZUQIjWQejJ5VV3mXaGqeBE.mp4 | 509 frames | capture 0.24s | elapsed 1014.6s
+Video 230/364 | NZTPk9vBPX4.mp4 | 3402 frames | capture 5.22s | elapsed 1020.1s
+Video 231/364 | Nj094n1Vpca3Z8-8e2mDDw__.mp4 | 1765 frames | capture 9.44s | elapsed 1029.8s
+Video 232/364 | O-MNsvTeEG3GZPgqFJeELQ__.mp4 | 413 frames | capture 0.22s | elapsed 1030.0s
+Video 233/364 | O8PZda0OvFI.mp4 | 4168 frames | capture 6.36s | elapsed 1036.8s
+Video 234/364 | O9h-7UtBAwW~Aa2gsHMoaf8tHI5O0BPG.mp4 | 153 frames | capture 0.14s | elapsed 1036.9s
+Video 235/364 | OVBS9LLrmZs.mp4 | 10929 frames | capture 3.16s | elapsed 1041.0s
+Video 236/364 | OayGsj4CglUMIe0eaRBwdQ__.mp4 | 338 frames | capture 0.20s | elapsed 1041.3s
+Video 237/364 | ObsoleteFullDocumentaryOfficial2016mkv.mp4 | 89535 frames | capture 135.30s | elapsed 1184.6s
+Video 238/364 | OpyE7s0MuRg.mp4 | 4251 frames | capture 1.30s | elapsed 1186.2s
+Video 239/364 | P84lxEtzQ5o.mp4 | 7878 frames | capture 2.29s | elapsed 1189.2s
+Video 240/364 | PhzBrdEZQhgLNEoanwXyFQ__.mp4 | 228 frames | capture 0.17s | elapsed 1189.4s
+Video 241/364 | PumEh_01ZQ4.mp4 | 14211 frames | capture 4.09s | elapsed 1194.8s
+Video 242/364 | Q5JHeSVRxYhP-Zdzw4i6IheaoGc0DAi3.mp4 | 770 frames | capture 0.32s | elapsed 1195.2s
+Video 243/364 | Q5fFoepW62I.mp4 | 4122 frames | capture 1.24s | elapsed 1196.8s
+Video 244/364 | Q9BNdgKaoKLxVNRKcChvbQ__.mp4 | 3932 frames | capture 1.21s | elapsed 1198.3s
+Video 245/364 | QPLszB9zzgc.mp4 | 12970 frames | capture 3.74s | elapsed 1203.2s
+Video 246/364 | QoUCeT4KeI8.mp4 | 5152 frames | capture 1.55s | elapsed 1205.2s
+Video 247/364 | Qq18TAglYOI.mp4 | 4349 frames | capture 1.32s | elapsed 1206.9s
+Video 248/364 | RD3fSTQQQII.mp4 | 12485 frames | capture 3.69s | elapsed 1211.7s
+Video 249/364 | Rjzql6CbvVCYGM8NzPS-gQ__.mp4 | 2771 frames | capture 0.87s | elapsed 1212.9s
+Video 250/364 | RrFJjZ6RJPvwLGjm7TgFEQZJsKM1SSSW.mp4 | 3917 frames | capture 1.19s | elapsed 1214.4s
+Video 251/364 | RuVA-WzjXiSyWXz8quwW-g__.mp4 | 470 frames | capture 0.23s | elapsed 1214.7s
+Video 252/364 | S00ZSPrMvS0.mp4 | 5527 frames | capture 1.65s | elapsed 1216.8s
+Video 253/364 | S07Lhbn80vk.mp4 | 4412 frames | capture 1.35s | elapsed 1218.5s
+Video 254/364 | SPUC0R2ciwo.mp4 | 10079 frames | capture 2.94s | elapsed 1222.3s
+Video 255/364 | SYqNQwkWi9o.mp4 | 3979 frames | capture 1.22s | elapsed 1223.9s
+Video 256/364 | THPlCS-nMCmFOzbU0aOzMg__.mp4 | 10659 frames | capture 3.13s | elapsed 1227.9s
+Video 257/364 | TheCollapseofTheSovietUnionADocumentaryFilm2006mkv.mp4 | 92559 frames | capture 141.98s | elapsed 1378.1s
+Video 258/364 | TheJerseyShoreofEnglandDocumentarymkv.mp4 | 87127 frames | capture 133.31s | elapsed 1519.2s
+Video 259/364 | UBIVdnwL4j4UNOWTY90vDg__.mp4 | 1380 frames | capture 0.55s | elapsed 1519.8s
+Video 260/364 | UFxl3MyPTo6pdqwM~Tcrkg__.mp4 | 239 frames | capture 0.18s | elapsed 1520.0s
+Video 261/364 | UKQK8HTRYqI.mp4 | 7482 frames | capture 2.30s | elapsed 1523.1s
+Video 262/364 | UY4kELu0mAjhR4m7h1fC8Q__.mp4 | 5646 frames | capture 1.75s | elapsed 1525.3s
+Video 263/364 | UiGY8rBwTFf3zgrn8p58roIY9hBM4pqA.mp4 | 1047 frames | capture 2.33s | elapsed 1527.8s
+Video 264/364 | V4DRFQtnVy1LiFsdZXYrfQ__.mp4 | 15034 frames | capture 4.26s | elapsed 1533.3s
+Video 265/364 | VWw5GQ2xsf85ShUvfa0K9A__.mp4 | 245 frames | capture 0.17s | elapsed 1533.5s
+Video 266/364 | WB_vaZinZ70.mp4 | 9404 frames | capture 2.76s | elapsed 1537.1s
+Video 267/364 | WNHn6xDsvP4.mp4 | 5404 frames | capture 1.66s | elapsed 1539.2s
+Video 268/364 | WO0w35zFIzU.mp4 | 5376 frames | capture 8.19s | elapsed 1547.8s
+Video 269/364 | WdH5Qmde5-slQE-t7iA1r5hxaqSZO9mh.mp4 | 867 frames | capture 0.36s | elapsed 1548.3s
+Video 270/364 | Whpt5IOaFchIzn1b9kL6Kg__.mp4 | 151 frames | capture 0.15s | elapsed 1548.4s
+Video 271/364 | WtVLS4VeGjpq2LwwhW~S~w__.mp4 | 296 frames | capture 0.19s | elapsed 1548.7s
+Video 272/364 | X5pmU3mOmmE.mp4 | 4408 frames | capture 1.41s | elapsed 1550.5s
+Video 273/364 | XESeKARgI9nqWW1h2Lzneg__.mp4 | 209 frames | capture 0.16s | elapsed 1550.7s
+Video 274/364 | XnzR3BHifMkcfATAUMtpSw__.mp4 | 384 frames | capture 0.22s | elapsed 1550.9s
+Video 275/364 | X~goY47q8-9DPRuxr7r4Jg__.mp4 | 305 frames | capture 0.19s | elapsed 1551.1s
+Video 276/364 | YTUkMvO55Rji8MA1zGHlVfoLenoMWKAT.mp4 | 155 frames | capture 0.15s | elapsed 1551.3s
+Video 277/364 | ZtGbMpgIdtw.mp4 | 6574 frames | capture 9.91s | elapsed 1561.8s
+Video 278/364 | ZziGDzDXxwbB5rYG5Th55g__.mp4 | 1469 frames | capture 8.17s | elapsed 1570.1s
+Video 279/364 | _HUaNgw271I.mp4 | 5251 frames | capture 1.59s | elapsed 1572.2s
+Video 280/364 | _bgW1pAhrfE.mp4 | 3820 frames | capture 5.81s | elapsed 1578.3s
+Video 281/364 | a1QvFs9_6mQ.mp4 | 7139 frames | capture 2.09s | elapsed 1581.1s
+Video 282/364 | a1nLl53R7r8SfRLmushPSg__.mp4 | 228 frames | capture 0.17s | elapsed 1581.3s
+Video 283/364 | a3tHabwCcrKbBeFTpxFShg__.mp4 | 581 frames | capture 3.28s | elapsed 1584.6s
+Video 284/364 | a4fiYRKCzqKOQv8MXk0vcg__.mp4 | 841 frames | capture 0.34s | elapsed 1585.0s
+Video 285/364 | aDhqBWT3U8iG963Ww9Q2hg__.mp4 | 135 frames | capture 0.52s | elapsed 1585.6s
+Video 286/364 | aUafGbz12jRCyJkhD6QMEg__.mp4 | 2100 frames | capture 11.61s | elapsed 1597.4s
+Video 287/364 | aVevx1KXW5uJ1P-RggHjgg__.mp4 | 4931 frames | capture 1.47s | elapsed 1599.3s
+Video 288/364 | apRVYV4tqQp~sLUgdyfuW8auXTE~sGUd.mp4 | 1453 frames | capture 0.51s | elapsed 1599.9s
+Video 289/364 | b13rEzXJ2mzWRwGLgPjZQQ__.mp4 | 2072 frames | capture 7.58s | elapsed 1607.7s
+Video 290/364 | cP8y6ydvKqsoyv-1S0Fh4A__.mp4 | 3169 frames | capture 9.60s | elapsed 1617.6s
+Video 291/364 | cXNOnE7oaAUr8w4x2T-gRA__.mp4 | 1628 frames | capture 0.56s | elapsed 1618.3s
+Video 292/364 | d5y1XTtuBoU.mp4 | 3896 frames | capture 1.19s | elapsed 1619.8s
+Video 293/364 | dLh6BLzGbbOj~MNFhgdctw__.mp4 | 472 frames | capture 0.24s | elapsed 1620.1s
+Video 294/364 | dR9W6lhQjBF9nN0XYcC2CA__.mp4 | 199 frames | capture 0.16s | elapsed 1620.3s
+Video 295/364 | documentary_19.mp4 | 100398 frames | capture 150.16s | elapsed 1779.4s
+Video 296/364 | documentary_24.mp4 | 155926 frames | capture 232.06s | elapsed 2024.7s
+Video 297/364 | documentary_37.mp4 | 63065 frames | capture 93.49s | elapsed 2123.9s
+Video 298/364 | documentary_41.mp4 | 157588 frames | capture 232.55s | elapsed 2370.0s
+Video 299/364 | dvFEQI8IVzCWL4dL1b0xNQ__.mp4 | 1051 frames | capture 0.43s | elapsed 2370.6s
+Video 300/364 | eBO_dpq9WPo.mp4 | 3416 frames | capture 1.06s | elapsed 2371.9s
+Video 301/364 | eDWCYymYOODAHpvTKGdgoQ__.mp4 | 10950 frames | capture 3.17s | elapsed 2376.0s
+Video 302/364 | eE8JWTgg6A-WG-9SC71DEg__.mp4 | 9003 frames | capture 26.23s | elapsed 2403.1s
+Video 303/364 | eYsBqUtEM6o.mp4 | 4246 frames | capture 1.25s | elapsed 2404.7s
+Video 304/364 | euBw6OI8UEt95c6w7gu1kCe4sEWA9J2W.mp4 | 155 frames | capture 0.14s | elapsed 2404.9s
+Video 305/364 | fsbABnAtkO0.mp4 | 6138 frames | capture 1.83s | elapsed 2407.2s
+Video 306/364 | gL7lYnou-RnT2PnfTDLwDw__.mp4 | 135 frames | capture 0.49s | elapsed 2407.7s
+Video 307/364 | gORNCDcOQbKT43dACiGf5x4AYNeJNpiK.mp4 | 2092 frames | capture 0.69s | elapsed 2408.6s
+Video 308/364 | gVkb7m0UywcgqDt9sxuZ8Q__.mp4 | 227 frames | capture 0.16s | elapsed 2408.8s
+Video 309/364 | gezVzO4FqLc.mp4 | 11954 frames | capture 3.55s | elapsed 2413.4s
+Video 310/364 | hYEQt4Mls3qrvbDNV-pvBA__.mp4 | 4366 frames | capture 1.31s | elapsed 2415.1s
+Video 311/364 | hopY-r-AvNfE2ZAJagJg2g__.mp4 | 280 frames | capture 0.17s | elapsed 2415.3s
+Video 312/364 | i1aK5734ZM~JkVMB8aDcNA__.mp4 | 1829 frames | capture 4.81s | elapsed 2420.2s
+Video 313/364 | iUdQb64lPgviuIqFpuGh0A__.mp4 | 187 frames | capture 0.15s | elapsed 2420.4s
+Video 314/364 | ibUObV1jPPUuo9Cp89mbkA__.mp4 | 1944 frames | capture 0.63s | elapsed 2421.2s
+Video 315/364 | ifC37Pnidzif9mvoftIOrg__.mp4 | 4538 frames | capture 9.43s | elapsed 2431.1s
+Video 316/364 | j3M4gM0VcH8o8sV~~coWgYCwMUfS8a~h.mp4 | 13198 frames | capture 3.74s | elapsed 2436.0s
+Video 317/364 | jhwmZmH3x7s.mp4 | 1597 frames | capture 0.76s | elapsed 2436.9s
+Video 318/364 | k91jQEHLMMI.mp4 | 4767 frames | capture 1.41s | elapsed 2438.7s
+Video 319/364 | k9Kz59dv9mU.mp4 | 4003 frames | capture 6.02s | elapsed 2445.1s
+Video 320/364 | kXh_aE0NOhQ.mp4 | 4356 frames | capture 1.30s | elapsed 2446.8s
+Video 321/364 | lsaqiBxiEGs0s-qGT3RnNQ__.mp4 | 1836 frames | capture 2.96s | elapsed 2450.0s
+Video 322/364 | m~MC9OtxuGPCPUnOMIuKPw__.mp4 | 93 frames | capture 0.12s | elapsed 2450.1s
+Video 323/364 | nGI1r57MSKI.mp4 | 3864 frames | capture 1.17s | elapsed 2451.6s
+Video 324/364 | nRq4kw-1rOFzS8vYDmcwwQ__.mp4 | 7054 frames | capture 2.05s | elapsed 2454.3s
+Video 325/364 | nlLKm3P9QLTvmlsC68uusw__.mp4 | 121 frames | capture 0.13s | elapsed 2454.4s
+Video 326/364 | nrX4I2cpz-1x5wQ9y-uUrg__.mp4 | 2649 frames | capture 7.91s | elapsed 2462.6s
+Video 327/364 | oPOSgzVQa3U.mp4 | 6709 frames | capture 1.94s | elapsed 2465.1s
+Video 328/364 | pCsc1oq1Ckh5LTqJsy3Idg__.mp4 | 6978 frames | capture 2.02s | elapsed 2467.8s
+Video 329/364 | pLyBTEzeBtFR3aYNTOYH3A__.mp4 | 943 frames | capture 5.00s | elapsed 2472.9s
+Video 330/364 | pSy1OY20-Ko.mp4 | 8004 frames | capture 2.31s | elapsed 2475.9s
+Video 331/364 | pdmBYKmVNdQ.mp4 | 5418 frames | capture 1.59s | elapsed 2478.0s
+Video 332/364 | qEm2BSgblJ8.mp4 | 2465 frames | capture 3.70s | elapsed 2481.9s
+Video 333/364 | qxxi2BgAaXZI1b5g7Aaoww__.mp4 | 531 frames | capture 0.24s | elapsed 2482.2s
+Video 334/364 | rxUKaO6uzAk.mp4 | 3627 frames | capture 1.10s | elapsed 2483.6s
+Video 335/364 | sCjvKUxqFZE.mp4 | 3836 frames | capture 1.16s | elapsed 2485.1s
+Video 336/364 | tFBQJmA~CuC4iQ78U0hH4w__.mp4 | 150 frames | capture 0.53s | elapsed 2485.7s
+Video 337/364 | tNVS8eEtTOj4fGyyQTznMw__.mp4 | 449 frames | capture 0.22s | elapsed 2485.9s
+Video 338/364 | tYaFMb5LlqCQcbagdxuGFg__.mp4 | 2902 frames | capture 8.54s | elapsed 2494.8s
+Video 339/364 | tvKLHfBhDk7Akv8a4jYh6Q__.mp4 | 1210 frames | capture 0.44s | elapsed 2495.3s
+Video 340/364 | u8cjbRdWuqUK1du5vH3Wi0qriYCcqtDI.mp4 | 91 frames | capture 0.12s | elapsed 2495.5s
+Video 341/364 | u_6fDbzg6DE.mp4 | 6051 frames | capture 1.76s | elapsed 2497.7s
+Video 342/364 | vIp-Rbl8oTD6JrDp8I0Qnw__.mp4 | 153 frames | capture 0.14s | elapsed 2497.9s
+Video 343/364 | vKOcMcIUGLQ.mp4 | 6993 frames | capture 10.51s | elapsed 2509.0s
+Video 344/364 | vZS~FBOLXfR2PtnZZAiMRw__.mp4 | 213 frames | capture 0.15s | elapsed 2509.2s
+Video 345/364 | vvfQvsbnMRY.mp4 | 4593 frames | capture 1.38s | elapsed 2511.0s
+Video 346/364 | wYP2zcP1h88.mp4 | 4707 frames | capture 1.41s | elapsed 2512.8s
+Video 347/364 | wevIBCJGLQdPDwr~sij5Uw__.mp4 | 1290 frames | capture 3.83s | elapsed 2516.8s
+Video 348/364 | wmOfRatBP297g5ntbRx8wQ__.mp4 | 1009 frames | capture 0.38s | elapsed 2517.2s
+Video 349/364 | x75GIs4Jb1EEw4PuyDSepA__.mp4 | 1531 frames | capture 0.52s | elapsed 2517.9s
+Video 350/364 | xSz4ZB3ySis.mp4 | 4617 frames | capture 1.39s | elapsed 2519.7s
+Video 351/364 | xi1FXPD85cs.mp4 | 7121 frames | capture 2.08s | elapsed 2522.4s
+Video 352/364 | xkkWhTnZtWs.mp4 | 7456 frames | capture 2.17s | elapsed 2525.2s
+Video 353/364 | yf7IIEHTmB0bhvOoj3imCw__.mp4 | 261 frames | capture 0.17s | elapsed 2525.4s
+Video 354/364 | yrfUOTq6zICOKKy0qZgLfg__.mp4 | 92 frames | capture 0.12s | elapsed 2525.5s
+Video 355/364 | y~hHka0oOpMN~SLG1lBD~Kmu8UtmzAqO.mp4 | 228 frames | capture 0.76s | elapsed 2526.3s
+Video 356/364 | z-i8yTK1i3fVNWeOQuAVgmULyVJGO--D.mp4 | 155 frames | capture 0.65s | elapsed 2527.0s
+Video 357/364 | z6sDFFmSosetVMI1Jn4NVQ__.mp4 | 1128 frames | capture 4.15s | elapsed 2531.2s
+Video 358/364 | zEaTPGgdQuD09xe7myxJmg__.mp4 | 1862 frames | capture 0.61s | elapsed 2532.0s
+Video 359/364 | zKANxELit~ZWthXw-mneCw__.mp4 | 4415 frames | capture 1.31s | elapsed 2533.7s
+Video 360/364 | zNi0ZuHbEpo2m-Cr.mp4 | 667 frames | capture 1.47s | elapsed 2535.3s
+Video 361/364 | zh39xpifJ3-U9hyMDK0x6A__.mp4 | 376 frames | capture 0.20s | elapsed 2535.5s
+Video 362/364 | ~7HFPhgJUipyzET51UHwDQ__.mp4 | 44434 frames | capture 90.56s | elapsed 2630.5s
+Video 363/364 | ~aWnRUrXn3ZXAqBsqEgx1w__.mp4 | 424 frames | capture 0.23s | elapsed 2630.8s
+Video 364/364 | ~g3eTMED1EU5EF39TXIvWw__.mp4 | 821 frames | capture 0.32s | elapsed 2631.2s
+{
+  "status": "PASS",
+  "scope": "validation_only",
+  "smoke": false,
+  "official_test_access": false,
+  "method": "B01",
+  "config_sha256": "d41fdf5fcc6f9ee55fb2a4c2f6f578d7a43ff7f66570c7d1ea06886f775bf6b4",
+  "phase12_capture_sha256": "ed29fd5369111ac4dfa4718c320707865c5cf6dfb1542c838f6cc7d66e15d5c9",
+  "provenance": {
+    "commit": "c5ce29c73751e77139e838bd9ce9ab66a8e71a23",
+    "license_sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+    "scenedetect": "0.7.3-dev0",
+    "opencv": "4.12.0"
+  },
+  "numpy": "2.2.6",
+  "job_id": "36828",
+  "videos": 364,
+  "frames": 2341034,
+  "reference_events": 14811,
+  "invalid_excluded": 1,
+  "candidate_count": 8,
+  "default": {
+    "threshold": 27.0,
+    "metrics": {
+      "typed": {
+        "hard_cut": {
+          "tp": 10236,
+          "fp": 5791,
+          "fn": 1950,
+          "precision": 0.6386722405939976,
+          "recall": 0.8399803052683407,
+          "f1": 0.7256229397795343
+        },
+        "gradual_transition": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2625,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "all_typed": {
+          "tp": 10236,
+          "fp": 5791,
+          "fn": 4575,
+          "precision": 0.6386722405939976,
+          "recall": 0.6911079602997772,
+          "f1": 0.6638562812114923
+        },
+        "macro_f1": 0.36281146988976715
+      },
+      "type_agnostic": {
+        "tp": 11102,
+        "fp": 4925,
+        "fn": 3709,
+        "precision": 0.692706058526237,
+        "recall": 0.7495780163392074,
+        "f1": 0.720020753615669
+      }
+    }
+  },
+  "selected": {
+    "threshold": 35.0,
+    "metrics": {
+      "typed": {
+        "hard_cut": {
+          "tp": 9763,
+          "fp": 3816,
+          "fn": 2423,
+          "precision": 0.7189778334192504,
+          "recall": 0.8011652716231741,
+          "f1": 0.7578497962352028
+        },
+        "gradual_transition": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2625,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "all_typed": {
+          "tp": 9763,
+          "fp": 3816,
+          "fn": 5048,
+          "precision": 0.7189778334192504,
+          "recall": 0.6591722368509891,
+          "f1": 0.6877773864036633
+        },
+        "macro_f1": 0.3789248981176014
+      },
+      "type_agnostic": {
+        "tp": 10464,
+        "fp": 3115,
+        "fn": 4347,
+        "precision": 0.7706016643346344,
+        "recall": 0.7065019242454932,
+        "f1": 0.7371609721733005
+      }
+    }
+  },
+  "model_and_preflight_seconds": 0.24876843765377998,
+  "capture_seconds": 2422.8724583536386,
+  "elapsed_seconds": 2655.744586918503,
+  "artifacts": {
+    "scores.npz": "597814d71c31be7c7378e6922237e51a1bb375cb9b6acce463f59240056409d0",
+    "grid_results.json": "8157f6efce6530ae9d883cbfd8c35a60a1d89bbc3e12f676fdba0e136187db7e",
+    "timings.json": "45d46215c668083bd0c4c6ac2aa9d0c2d6180a4a0260ede145867837709d7eab",
+    "selected_per_video.jsonl": "476ab3236737c7f860a219c848bdf3a179c6ff242bbf9f3e17b6ada1df2ba322"
+  },
+  "interpretation": "Validation-only selection; times include capture and calibration and are not standalone inference benchmarks."
+}
+PASS: baseline validation completed.
