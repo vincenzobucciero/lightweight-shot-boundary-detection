@@ -1,0 +1,79 @@
+{
+  "artifacts": {
+    "epoch_0006_probabilities.npz": "91c9d4383768d72b1f6d5300a5e1ca551741a5d7609d9fdacebb48efd29ad5d2",
+    "epoch_0008_probabilities.npz": "dcd600c9e74b58b48c5f5d23ebcbe2023746351cfe8e6b01a6bd2986a414b482",
+    "video_index.json": "b5aa3c5fc5df32b19cda6d2246ac1d082415abaa97e79354f5202e747e7c64da"
+  },
+  "calibration_config_sha256": "c9b4a0f54dc7f1133ccc217cae4995e665ae4eb3def8a873884edbe469546b04",
+  "checkpoints": {
+    "6": {
+      "path": "logs/training/full_24h_v1/epoch_0006.pt",
+      "sha256": "d974c83c9db2313f056deed2f4db3ee919170d7259185e3e3a5f1b1ce3e6d4c9"
+    },
+    "8": {
+      "path": "logs/training/full_24h_v1/epoch_0008.pt",
+      "sha256": "7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e"
+    }
+  },
+  "elapsed_seconds": 979.5162403099239,
+  "frames": 2341034,
+  "gpu": "Tesla V100-SXM2-32GB",
+  "job_id": "36806",
+  "official_test_access": false,
+  "peak_allocated_mib": 1286.7529296875,
+  "scope": "validation_only",
+  "status": "PASS",
+  "training_signature": {
+    "architecture_sha256": "2a2b242daf74464cd65dda9d802049819a3fb0db713fb1a9ee7de672ce7790d0",
+    "code_sha256": {
+      "scripts/training/train_lightweight_sbd.py": "ec8781a7eb2962f87d78248aa0b90b5971775108665f4363d1e33e457b301d1b",
+      "src/shot_detection/__init__.py": "3c850398c76025ff1a6c7dcce7742b2365c003ca2526c7b908e6420a0b87147b",
+      "src/shot_detection/data/__init__.py": "5c77ffc9c8da788b77e3e550f942320950ff7dfe9bf98b70af6e81fe302d38ab",
+      "src/shot_detection/data/buffer.py": "ac4744d701e285b2c5d224921fc4c7fc9c61108d3c9b7d70d14e4c9253fa3bef",
+      "src/shot_detection/data/collate.py": "5ceea115e40e9bbc2d99ebe359288207d1907b9be6bd5e67a64819bc2ffd1920",
+      "src/shot_detection/data/dataset.py": "5cd8a10887675f469d8ce1f783ffb2fac39e494680c6b06b5ccffb24b990c4c3",
+      "src/shot_detection/data/pipeline.py": "8ac9a9dd5ccaa833f4f16b0431af093b616cbefea2fb3ce918af244e0370d3aa",
+      "src/shot_detection/data/sampling.py": "cd52d26ae551194461e0e295f40f35118cdf1f34223b5ee094a1c45f5f890ffc",
+      "src/shot_detection/data/spatial.py": "fde8193a55d3ffe1b625d0c0ecc96e7eae717be0ac3646a76666c2569468ffc7",
+      "src/shot_detection/data/targets.py": "4e4fa689bdb7518fb44fcb545fd62b2af1b3eb5845f36318bef0560669ff7400",
+      "src/shot_detection/data/temporal.py": "e7020cd7d816566dd0a924322e84195187f457f42d854deba9ba1478bb091cd0",
+      "src/shot_detection/data/video.py": "884e296d368f3b86bef71f2a36d22f33517db6c6ea7acc1b35a76309c436eca5",
+      "src/shot_detection/evaluation/__init__.py": "bb4e3dec4c06073c00e49b752402bcf2cebdb0cdefe9d7643598fcfc9812cbc3",
+      "src/shot_detection/inference/__init__.py": "75c041993e1b1d3d5171bc64c6de517fc7a68c508c9b3a56c8aa7ff4b6b7613d",
+      "src/shot_detection/models/__init__.py": "493d73d13f74c1807e9e5dc862fef2af78ba2070ab4fc30d031d425b405daea0",
+      "src/shot_detection/models/classification_head.py": "f763e218e11cc8a069fd774ea2873f23930739bb88d99f93e6cb2127abbdb414",
+      "src/shot_detection/models/configuration.py": "cb5fcd2df371491a768963391a0b71ab7159c0ea52bd975765bb95a8003e1f98",
+      "src/shot_detection/models/lightweight_sbd.py": "4e97ac4db573a073e9f99b7b4c372c86f5465cc38c9891f19f578f9cf2cd6556",
+      "src/shot_detection/models/spatial_encoder.py": "cfdcc2843212111478fffd1b985e8930897d16c8962432f9620f185a13b2ecdb",
+      "src/shot_detection/models/temporal_fusion.py": "c60649d23321d7f4c54bfc861a04de284b7be4eea654ecbb4dc32f1b13c97f43",
+      "src/shot_detection/models/temporal_tcn.py": "c8a26ff25614cdfd9d87bf232c33fcb2367eebd3342b38eda939b8abbba636e3",
+      "src/shot_detection/training/__init__.py": "6f02555cd570e5c707f69c2f8ca51706e2703ae704b50cf7f75231b8bd63a006",
+      "src/shot_detection/training/experiment.py": "9130009a2bd1a15bd03806fc76563fb34b6c4cf798c7f66b1980edcbc9c65f1a",
+      "src/shot_detection/training/losses.py": "133289615e3d567f9ce6556632541278798929a3085fc971edad24c6d3df3a5b",
+      "src/shot_detection/utils/__init__.py": "265e91df149c6692895711bf636df1db9d981099567a0647a5f92ebb294b5d22"
+    },
+    "cuda_build": "12.6",
+    "cudnn": 91002,
+    "dataset_artifacts": {
+      "annotations/train.json": "5a0b4f80760efaac287043240c3829fd3e3369b22b9b062df0270f6fa6660bc0",
+      "manifests/dataset_manifest.jsonl": "f29ca229376f2e6166fec60267ce044235451d910cbca74fee2430de02c2dd00",
+      "manifests/development_split_v1.jsonl": "1edf983cb60c1f8228895ea8ac2990d4706cff6289b0e4431ecfc076cf3e3fff",
+      "manifests/development_window_index_v1.jsonl": "e6736ea0b04e91909b9e32952b80790424b820fe15b8c0c70cea5531d7134316"
+    },
+    "ffmpeg": "e0d21a0943ed3ecee0931676f8c905c61176f980566e34ed16512bebc4c5fd0e",
+    "ffprobe": "462b52520eebaa5943da175960821a9d13e905f5f44cfa4ac8ee72fc9fb52a27",
+    "gpu": "Tesla V100-SXM2-32GB",
+    "gpu_capability": [
+      7,
+      0
+    ],
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "python": "Python 3.10.22",
+    "torch": "2.14.1+cu126",
+    "training_config_sha256": "098a310b4d3b31e433645504268c600300fc07f9130b7058f4c6b6839c94cccb"
+  },
+  "validation_plan_sha256": "427f06faff588c65ecc6ec2101db00b855e08e0dc952afdd20bcb7ab8f14c366",
+  "videos": 364,
+  "windows": 18049
+}

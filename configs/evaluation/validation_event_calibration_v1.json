@@ -1,0 +1,27 @@
+{
+    "schema_version": 1,
+    "scope": "validation_only",
+    "checkpoint_epochs": [6, 8],
+    "checkpoint_selection": "joint_validation_event_calibration",
+    "hard_thresholds": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95],
+    "gradual_thresholds": [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+    "gradual_merge_gaps": [0, 1, 2],
+    "minimum_gradual_arrival_frames": 2,
+    "conflict_resolution": "hard_cut_priority",
+    "interval_convention": "zero_based_closed",
+    "matching": "maximum_cardinality_one_to_one_inclusive_overlap",
+    "type_aware": true,
+    "invalid_reference_policy": "exclude_invalid_geometry_count_all_predictions",
+    "aggregation": "dataset_micro_per_type",
+    "selection_metric": "mean_of_hard_and_gradual_event_f1",
+    "tie_breaking": [
+        "higher_all_typed_event_f1",
+        "earlier_epoch",
+        "smaller_merge_gap",
+        "smaller_total_distance_to_default_thresholds",
+        "lower_hard_threshold",
+        "lower_gradual_threshold"
+    ],
+    "postprocessing_design_sha256": "eedbd7ffb61d023ef5ee9fbdeb7d3a7eec6b7cd3cb12125a5debaeb49db03800",
+    "official_test_access": false
+}

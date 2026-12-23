@@ -1,0 +1,115 @@
+{
+  "calibration": {
+    "config_path": "configs/evaluation/validation_event_calibration_v1.json",
+    "config_sha256": "c9b4a0f54dc7f1133ccc217cae4995e665ae4eb3def8a873884edbe469546b04",
+    "scope": "validation_only",
+    "selection_path": "docs/evidence/phase12/selection.json",
+    "selection_sha256": "1cc7a4213796a1260f96b5738a7513c71030ad527c52e363a2395d2297ce9ab2"
+  },
+  "event_matching": "maximum_cardinality_one_to_one_inclusive_overlap",
+  "model": {
+    "architecture_path": "configs/model/lightweight_sbd_v1.json",
+    "architecture_sha256": "2a2b242daf74464cd65dda9d802049819a3fb0db713fb1a9ee7de672ce7790d0",
+    "checkpoint": {
+      "path": "logs/training/full_24h_v1/epoch_0008.pt",
+      "sha256": "7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e"
+    },
+    "epoch": 8
+  },
+  "note": "Frozen candidate descriptor; final benchmark entrypoint must verify and apply it.",
+  "official_test_access": false,
+  "official_test_authorized": false,
+  "postprocessing": {
+    "calibration": {
+      "candidate_gradual_merge_gaps": [
+        0,
+        1,
+        2
+      ],
+      "freeze_before_test": true,
+      "gradual_thresholds": [
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "hard_thresholds": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95
+      ],
+      "scope": "validation_only",
+      "selection_metric": "mean_of_hard_and_gradual_event_f1",
+      "status": "completed_on_validation_only"
+    },
+    "configuration_status": "selected_on_validation",
+    "conflict_resolution": {
+      "reapply_minimum_gradual_length": true,
+      "remove_hard_arrivals_from_gradual_groups": true,
+      "split_gradual_groups_on_conflict": true,
+      "strategy": "hard_cut_priority"
+    },
+    "gradual_transition": {
+      "confidence": "mean_probability_over_event_arrival_frames",
+      "event_mapping": "first_arrival_minus_one_to_last_arrival",
+      "grouping": "consecutive_positive_frames",
+      "maximum_merge_gap": 2,
+      "minimum_arrival_frames": 2,
+      "threshold": 0.7,
+      "threshold_operator": "greater_or_equal"
+    },
+    "hard_cut": {
+      "event_mapping": "frame_minus_one_to_frame",
+      "grouping": "consecutive_positive_frames",
+      "peak_selection": "maximum_probability",
+      "threshold": 0.9,
+      "threshold_operator": "greater_or_equal",
+      "tie_breaking": "earliest_frame"
+    },
+    "input": {
+      "activation": "independent_sigmoid",
+      "channel_order": [
+        "hard_cut",
+        "gradual_transition"
+      ],
+      "exclude_first_frame": true,
+      "frame_index_origin": 0,
+      "representation": "stitched_per_video_probabilities"
+    },
+    "output": {
+      "allow_interior_overlap": false,
+      "allow_shared_endpoints": true,
+      "include_confidence": true,
+      "include_transition_type": true,
+      "interval_convention": "zero_based_closed",
+      "sort_by": "begin_then_end"
+    },
+    "schema_version": 1
+  },
+  "postprocessing_design": {
+    "path": "configs/model/transition_postprocessing_v1.json",
+    "sha256": "eedbd7ffb61d023ef5ee9fbdeb7d3a7eec6b7cd3cb12125a5debaeb49db03800"
+  },
+  "runtime_configuration_automatic": false,
+  "schema_version": 1,
+  "status": "trained_and_selected_on_validation",
+  "training": {
+    "configuration_path": "configs/training/full_24h_v1.json",
+    "configuration_sha256": "098a310b4d3b31e433645504268c600300fc07f9130b7058f4c6b6839c94cccb",
+    "epochs": 8,
+    "optimizer_updates": 81360
+  }
+}

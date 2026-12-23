@@ -4,17 +4,17 @@
 
 | Field | Value |
 |---|---|
-| Last update | 2026-12-22 |
-| Latest completed phase | 11 - Pilot Training |
-| Current phase | 12 - Full Training |
-| Phase 12 status | IN PROGRESS |
+| Last update | 2026-12-23 |
+| Latest completed phase | 12 - Full Training |
+| Next planned phase | 13 - Ablation Studies |
+| Phase 12 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | PENDING |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
 | Initial commit | 726f609ed2c1985d5f4cbb519204ab712aee9861 |
 | Git remote | NOT CONFIGURED |
 | Model implementation | IMPLEMENTED; REAL DEVELOPMENT INTEGRATION PASSED |
-| Model training | FULL TRAINING IN PROGRESS |
+| Model training | COMPLETED; EPOCH 8 SELECTED ON VALIDATION |
 | Final evaluation | NOT STARTED |
 
 ## 2. Phase Progress
@@ -33,7 +33,7 @@
 | 09 | Training Pipeline | COMPLETED WITH RESERVATIONS |
 | 10 | Smoke Training | COMPLETED WITH RESERVATIONS |
 | 11 | Pilot Training | COMPLETED WITH RESERVATIONS |
-| 12 | Full Training | IN PROGRESS |
+| 12 | Full Training | COMPLETED WITH RESERVATIONS |
 | 13 | Ablation Studies | PENDING |
 | 14 | Full Comparative Benchmark | PENDING |
 | 15 | Computational Efficiency Analysis | PENDING |
@@ -51,11 +51,12 @@
 | 10.1 | Bounded smoke and fixed-batch sanity control | COMPLETED WITH RESERVATIONS |
 | 11.1 | Controlled pilot comparison and threshold diagnostics | COMPLETED WITH RESERVATIONS |
 | 12.1 | Full configuration and author authorization | COMPLETED |
-| 12.2 | Full run, validation and checkpoints | IN PROGRESS |
-| 12.3 | Development-only checkpoint selection and calibration | PENDING |
+| 12.2 | Full run, validation and checkpoints | COMPLETED |
+| 12.3 | Development-only checkpoint selection and calibration | COMPLETED |
+| 12.4 | Freeze candidate, curves and evidence | COMPLETED WITH RESERVATIONS |
 
-Full-training Slurm job: 36684. Eight epochs are requested;
-completion is not yet asserted.
+Training job 36684 completed 81360 updates over eight epochs.
+Validation capture 36806 and calibration 36814 passed.
 
 ## 4. Latest Verified Results
 
@@ -423,18 +424,20 @@ See [Phase 10 report](phases/10_smoke_training.md).
 
 See [Phase 11 report](phases/11_pilot_training.md).
 
-### Phase 12 (in progress)
+### Phase 12
 
-- Slurm job 36684: bounded full run launched from scratch.
-- 3273 primary training videos; 364 validation videos; supplemental disabled.
-- Eight epochs, batch size 16, FP32, AdamW 0.0003, constant schedule.
-- 162717 training windows and 18049 validation windows per epoch.
-- 81360 planned updates if all batches have supervision; 24-hour walltime limit.
-- Checkpoint every 250 batches and at each epoch; resume remains available.
-- Approximate runtime extrapolated from pilot: 21 hours, not guaranteed.
-- No final result is claimed.
+- Eight full epochs, 81360 optimizer updates, batch size 16, one V100.
+- Complete primary validation membership: 364 videos, 2341034 frames.
+- 600 event-calibration configurations across epochs 6 and 8.
+- Selected epoch 8: hard 0.9, gradual 0.7, merge gap 2.
+- Validation F1 hard 0.857668, gradual 0.587747, macro 0.722708,
+  typed micro 0.811265; type-agnostic micro 0.832005.
+- One-to-one inclusive overlap, not the original official evaluator.
+- 170 regression tests and 1620 production/reference cases passed.
+- The trained descriptor and checkpoint are pinned; final test excluded.
+- Slurm accounting disabled; training/capture timing from local evidence.
 
-See [full-run launch evidence](evidence/phase12/full_launch.json).
+See [Phase 12 report](phases/12_full_training.md).
 
 ## 5. Development Environment
 
@@ -537,40 +540,40 @@ Ignored files were not independently integrity-checked.
 | L021 | Reference annotation completeness not guaranteed | Retain weak-label qualification and assess development-only sensitivity |
 | L022 | Final spatial and temporal design not experimentally selected | Synthetic and sampled real-video equivalence passed; assess development performance |
 | L023 | CPU preprocessing throughput pilot limited to nine videos | Measure parallel loading, actual GPU utilization and training throughput |
-| L024 | Training worker scheduling and sustained throughput unverified | Batch-16 pilot measured approximately 2482-2527 core frames/s in the final epochs; full-run throughput remains to be verified |
+| L024 | Training worker scheduling and sustained throughput unverified | Full-run epoch 8 training throughput 2394.15 core frames/s; worker scheduling and standalone inference profiling pending |
 | L025 | Persistent Phase 05 Slurm wrapper syntax-checked only | Verify actual execution when the procedures are next required |
 | L026 | General runtime architecture configuration not implemented | Fixed-v1 checksum-verified model construction passed; version and validate new variants and training settings |
-| L027 | Event postprocessing not calibrated on real model outputs | Validate consecutive hard cuts, gradual reconstruction, conflicts and thresholds using development data |
-| L028 | Final runtime efficiency and GPU resource requirements unverified | Pilot batch-16 peak allocated memory 6286.59 MiB; full-run and inference benchmarks pending |
-| L029 | Gradual transition learning weak in bounded pilots | Assess full-development learning and calibrate event postprocessing without accessing the official test set |
+| L027 | Event postprocessing calibrated on validation only | Frozen candidate settings; apply unchanged in common test benchmark |
+| L028 | Final runtime efficiency and GPU resource requirements unverified | Full-run peak allocated memory 6286.59 MiB; standalone inference benchmark pending |
+| L029 | Gradual transition detection remains weaker than hard cuts | Validation event F1 58.77% vs 85.77%; assess calibrated candidate in common benchmark |
 
 ## 8. Experimental Status
 
 | Component | Status |
 |---|---|
-| Custom model | IMPLEMENTED; SMOKE AND PILOT TRAINED; FULL TRAINING IN PROGRESS |
+| Custom model | TRAINED AND VALIDATION-CALIBRATED; OFFICIAL TEST PENDING |
 | Physical dataset | ACQUIRED AND VERIFIED WITH ONE SOURCE EXCEPTION |
 | Training dataset | SPLIT DEFINED; PREPROCESSING IMPLEMENTED AND VALIDATED |
 | Validation split | CREATED AND REPRODUCED |
 | Test protocol | NOT FINALIZED |
 | PyTorch environment | CREATED AND V100 CUDA VERIFIED |
 | TensorFlow environment | NOT CREATED |
-| Training experiments | SMOKE, FIXED-BATCH CONTROL, PILOT V1/V2 COMPLETED; FULL RUN IN PROGRESS |
-| Ablation experiments | NONE |
-| New benchmark results | PREPROCESSING AND DEVELOPMENT TRAINING DIAGNOSTICS; NO OFFICIAL TEST BENCHMARK |
+| Training experiments | SMOKE, FIXED-BATCH CONTROL, PILOT V1/V2 AND FULL RUN COMPLETED |
+| Ablation experiments | BOUNDED CLASS-WEIGHT PILOT COMPARISON ONLY; ARCHITECTURAL ABLATIONS PENDING |
+| New benchmark results | VALIDATION EVENT CALIBRATION; NO OFFICIAL TEST BENCHMARK |
 
 Previous benchmark results remain separate from this
 project's experimental results.
 
 ## 9. Next Actions
 
-1. Monitor the full training job and retain periodic checkpoints.
-2. Resume the same configuration if needed; do not modify signed source files.
-3. Inspect complete validation history, including gradual-channel diagnostics.
-4. Select checkpoint and calibrate event reconstruction on development data only.
-5. Define common event matching and comparative evaluation protocol.
-6. Keep the official test set excluded until final evaluation settings are frozen.
-7. Retain the pending instructor-approval qualification.
+1. Decide the scope of additional Phase 13 ablations; retain the
+   controlled Phase 11 class-weight comparison.
+2. Establish the common evaluation protocol and baseline inference settings.
+3. Verify both baseline environments and development-only calibration.
+4. Preserve the selected epoch-8 detector and thresholds without test tuning.
+5. Obtain applicable authorization before official test inference.
+6. Retain all documented limitations and instructor-approval qualification.
 
 ## 10. Resume Instructions
 

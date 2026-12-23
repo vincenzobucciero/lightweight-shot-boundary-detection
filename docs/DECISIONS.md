@@ -138,6 +138,9 @@ its standard CPU-based execution.
 | D089 | Retain original positive weights 14.19 and 7.52 after inverse-frequency gradual weighting degraded frame AP in both channels | CONFIRMED |
 | D090 | Select FP32 batch size 16, AdamW learning rate 0.0003, constant scheduler and eight full primary-development epochs with a 24-hour walltime budget | CONFIRMED |
 | D091 | Authorize the specific eight-epoch full-training run before the instructor response, without treating instructor approval as received or authorizing official test evaluation | CONFIRMED |
+| D092 | Accept the completed eight-epoch FP32 primary-development run and preserve its checkpoints and measured training evidence | CONFIRMED |
+| D093 | Use validation-only joint calibration of epoch 6 and epoch 8 with one-to-one type-aware inclusive-overlap event matching and macro event F1 selection | CONFIRMED |
+| D094 | Freeze the selected epoch-8 trained candidate with hard threshold 0.9, gradual threshold 0.7 and merge gap 2; prohibit test-based tuning | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -428,6 +431,20 @@ See [Phase 09](phases/09_training_pipeline.md),
 [Phase 10](phases/10_smoke_training.md), and
 [Phase 11](phases/11_pilot_training.md).
 
+### 4.15 Full Training and Validation Event Calibration
+
+Related decisions: D092-D094.
+
+Eight epochs and 81360 optimizer updates completed. Selection among
+two checkpoint candidates and 600 grid configurations favors epoch 8.
+One-to-one inclusive-overlap matching retains shared endpoints and
+aggregates counts per type. Macro validation event F1 is 0.722708.
+This is development selection, not unbiased test performance.
+The candidate and calibration evidence are frozen for subsequent
+benchmarking; no official test inference is authorized here.
+
+See [Phase 12 report](phases/12_full_training.md).
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -438,4 +455,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D092.
+The next available decision identifier is D095.

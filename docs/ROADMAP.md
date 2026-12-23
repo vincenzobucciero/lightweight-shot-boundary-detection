@@ -580,7 +580,7 @@ Completion criteria:
 
 ### Phase 12 - Full Training
 
-In progress: eight epochs, one V100, 24-hour walltime; see [STATUS.md](STATUS.md).
+Completed with reservations: eight epochs and validation-only event selection; see [Phase 12 report](phases/12_full_training.md).
 
 Objective:
 

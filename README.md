@@ -94,7 +94,8 @@ equivalence between full-sequence and stitched-window logits.
 
 Real-video development integration, optimizer updates, checkpoint
 resumption, smoke training and two bounded pilots have passed.
-Full training is in progress; final comparative evaluation is pending.
+Eight full epochs and validation-only event calibration have completed.
+Final comparative evaluation is pending.
 
 See [Model architecture](docs/MODEL_ARCHITECTURE.md).
 
@@ -113,7 +114,7 @@ PySceneDetect and TransNetV2 are external methods used
 exclusively as comparative baselines.
 
 The proposed model has been implemented independently using
-PyTorch. Full training is in progress on the established development split.
+PyTorch. Full training has completed on the established development split.
 
 ## Dataset
 
@@ -221,31 +222,29 @@ excluded from Git version control.
 
 ## Project Status
 
-Phases 00-11 are completed, with documented reservations.
-Phase 12 (Full Training) is in progress. Final comparative
-evaluation and ablation studies remain pending.
+Phases 00-12 are completed, with documented reservations.
+Phase 13 (Ablation Studies) and final comparative evaluation remain pending.
 
-The custom PyTorch model contains 183,474 trainable parameters
-and a 126-frame raw receptive field. The initial implementation
-passed synthetic and sampled real-video integration checks.
+The custom 183474-parameter PyTorch model completed eight full
+primary-development epochs from scratch on one V100: 81360
+optimizer updates. All 170 regression tests and 1620 event
+reference-equivalence cases passed. The best of epochs 6 and 8
+after 600 validation-only calibration combinations is epoch 8.
 
-- Training pipeline: implemented; controlled optimizer-checkpoint resume passed.
-- Smoke training: 10 epochs, 20 optimizer updates; fixed-batch memorization verified.
-- Pilot training: two controlled three-epoch runs, 582 updates each.
-- Selected positive weights: 14.19 for hard cuts and 7.52 for gradual transitions.
-- Latest full regression: 160/160 tests passed.
-- Full training: eight epochs, batch size 16, AdamW, initial learning rate 0.0003,
-  complete primary training and validation inventories, one V100 allocation.
-- Gradual-transition detection remains an open limitation.
-- The official 500-video test set has not been used for training or model selection.
+| Validation event metric | Selected epoch 8 |
+|---|---:|
+| Hard-cut F1 | 85.77% |
+| Gradual-transition F1 | 58.77% |
+| Macro F1 | 72.27% |
+| Typed micro F1 | 81.13% |
+| Type-agnostic micro F1 | 83.20% |
 
-The first pilot obtained frame-level AP of 88.28% (hard cut) and
-2.56% (gradual). These are small development-subset diagnostics,
-not event-level or official-test performance.
-
-Instructor approval remains pending. The project author explicitly
-authorized this bounded full-training run (D091) without treating
-instructor approval as received.
+Hard threshold 0.9, gradual threshold 0.7, merge gap 2.
+See [trained candidate](configs/model/lightweight_sbd_trained_v1.json)
+and [Phase 12 report](docs/phases/12_full_training.md).
+Validation selection is not unbiased test performance.
+Gradual detection remains an open limitation. Official test
+evaluation has not started; instructor approval remains pending.
 
 ## Documentation
 
@@ -268,6 +267,7 @@ directory, including:
 - [Phase 09 report](docs/phases/09_training_pipeline.md).
 - [Phase 10 report](docs/phases/10_smoke_training.md).
 - [Phase 11 report](docs/phases/11_pilot_training.md).
+- [Phase 12 report](docs/phases/12_full_training.md).
 - [Complete model GPU validation evidence](docs/evidence/phase07/model_gpu_validation_36586.json).
 - [Model architecture](docs/MODEL_ARCHITECTURE.md).
 - Dataset documentation (planned).
