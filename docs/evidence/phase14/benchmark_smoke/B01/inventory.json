@@ -1,0 +1,23 @@
+[
+  {
+    "content_sha256": "09c2bb115db59406f29b33e3273da82ceab1bb78cfe08abf69bc3dca0f38d945",
+    "filename": "u8cjbRdWuqUK1du5vH3Wi0qriYCcqtDI.mp4",
+    "frame_count": 91,
+    "id": "v0339",
+    "source_split": "train"
+  },
+  {
+    "content_sha256": "2dc00fa7086f2ab262f3ce86bdce6f88555b65c1e4dd9699bebfb414d8bc5cd4",
+    "filename": "tFBQJmA~CuC4iQ78U0hH4w__.mp4",
+    "frame_count": 150,
+    "id": "v0335",
+    "source_split": "train"
+  },
+  {
+    "content_sha256": "5e072e9bcac6ef97014b5cba32a1ab9116c68fd9469584da332319d235f32402",
+    "filename": "gL7lYnou-RnT2PnfTDLwDw__.mp4",
+    "frame_count": 135,
+    "id": "v0305",
+    "source_split": "train"
+  }
+]

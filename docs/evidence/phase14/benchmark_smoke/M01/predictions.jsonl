@@ -1,0 +1,3 @@
+{"filename": "u8cjbRdWuqUK1du5vH3Wi0qriYCcqtDI.mp4", "frame_count": 91, "id": "v0339", "inference_seconds": 9.620884977281094, "predictions": [], "smoke_max_score_error": 1.4901161193847656e-07}
+{"filename": "tFBQJmA~CuC4iQ78U0hH4w__.mp4", "frame_count": 150, "id": "v0335", "inference_seconds": 0.3196381814777851, "predictions": [], "smoke_max_score_error": 4.6938657760620117e-07}
+{"filename": "gL7lYnou-RnT2PnfTDLwDw__.mp4", "frame_count": 135, "id": "v0305", "inference_seconds": 0.26823682337999344, "predictions": [{"begin": 107, "confidence": 0.9854568839073181, "end": 108, "type": "hard_cut"}, {"begin": 130, "confidence": 0.9785309433937073, "end": 131, "type": "hard_cut"}], "smoke_max_score_error": 2.384185791015625e-07}
