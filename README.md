@@ -95,7 +95,7 @@ equivalence between full-sequence and stitched-window logits.
 Real-video development integration, optimizer updates, checkpoint
 resumption, smoke training and two bounded pilots have passed.
 Eight full epochs and validation-only event calibration have completed.
-The common official-test comparative benchmark and repeated development efficiency analysis are complete with reservations.
+The common official-test comparative benchmark, repeated development efficiency analysis and post-hoc error analysis are complete with reservations.
 
 See [Model architecture](docs/MODEL_ARCHITECTURE.md).
 
@@ -223,7 +223,7 @@ excluded from Git version control.
 ## Project Status
 
 Phases 00-12 are completed, with documented reservations.
-Phase 13 additional ablations are deferred. Phases 14 and 15 are completed with reservations; Phase 16 is next.
+Phase 13 additional ablations are deferred. Phases 14-16 are completed with reservations; Phase 17 is next (Reproducibility and Final Validation).
 
 The custom 183474-parameter PyTorch model completed eight full
 primary-development epochs from scratch on one V100: 81360
@@ -278,6 +278,13 @@ Timing uses 12 validation videos, three repetitions; F1 is from the separate off
 - [Phase 15 report](docs/phases/15_computational_efficiency_analysis.md).
 - [Efficiency figure](docs/evidence/phase15/efficiency_comparison.png).
 - [Accuracy-throughput figure](docs/evidence/phase15/accuracy_efficiency.png).
+
+### Error analysis
+
+M01 reduces hard-cut false positives by 60.7% relative to B02 and detects 65.72% of 2-5-frame gradual references versus 31.44% for B02; gradual false positives remain a limitation. Six preselected AI-assisted visual reviews illustrate plausible, not causal, failure modes. No test tuning.
+
+- [Phase 16 report](docs/phases/16_error_analysis.md).
+- [Gradual duration recall](docs/evidence/phase16/gradual_duration_recall.png).
 
 ## Documentation
 

@@ -150,6 +150,9 @@ its standard CPU-based execution.
 | D101 | Use a deterministic 12-video development timing sample, three repetitions and sequential neural inference on one V100; verify direct PySceneDetect output equivalence outside timing | CONFIRMED |
 | D102 | Record measured throughput, synthetic latency and trainable parameters with explicit native context and device differences; do not infer unaudited baseline MAC or FLOP counts | CONFIRMED |
 | D103 | Accept the recovered Phase 15 measurements with reservations on cache state, node sharing, allocator comparability and fixed measurement order; preserve frozen test results and defer broader resource comparisons | CONFIRMED |
+| D104 | Perform post-hoc error analysis exclusively on the frozen benchmark archives with unchanged one-to-one matching and no new inference or test-based tuning | CONFIRMED |
+| D105 | Report paired reference outcomes, gradual duration bins, per-video distributions, conditional localization and unmatched geometric categories as descriptive diagnostics | CONFIRMED |
+| D106 | Document six deterministic AI-assisted visual examples with explicit uncertainty; retain reference labels and preserve raw review materials outside Git | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -474,6 +477,13 @@ Operational memory does not follow parameter count alone. The accuracy
 comparison remains based on the frozen official test, and no new test
 selection is permitted.
 
+### 4.19 Error Analysis
+
+D104-D106 fix the post-hoc diagnostic scope and descriptive interpretation.
+The six selected examples illustrate potential limitations, not causal proof
+or estimates of visual failure prevalence. Reference labels, trained weights,
+and official benchmark settings remain unchanged.
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -484,4 +494,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D104.
+The next available decision identifier is D107.

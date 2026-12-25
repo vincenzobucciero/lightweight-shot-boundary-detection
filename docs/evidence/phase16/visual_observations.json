@@ -1,0 +1,334 @@
+{
+  "archive_sha256": "f5ee0208d95139aa20dfca46974a061ded3a1a27be3ef260ae3f7099ecb2720a",
+  "cases": {
+    "B02_only_gradual_transition": {
+      "case": {
+        "anchor": {
+          "begin": 4026,
+          "end": 4046,
+          "type": "gradual_transition"
+        },
+        "anchor_index": 0,
+        "anchor_source": "reference",
+        "filename": "--XNzaz_Y4g.mp4",
+        "id": "t0000",
+        "predictions": {
+          "B01": [
+            {
+              "begin": 4026,
+              "end": 4027,
+              "type": "hard_cut"
+            }
+          ],
+          "B02": [
+            {
+              "begin": 4009,
+              "end": 4011,
+              "type": "gradual_transition"
+            },
+            {
+              "begin": 4026,
+              "end": 4027,
+              "type": "hard_cut"
+            },
+            {
+              "begin": 4034,
+              "end": 4037,
+              "type": "gradual_transition"
+            },
+            {
+              "begin": 4056,
+              "end": 4057,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": []
+        },
+        "reference_match_status": {
+          "B01": false,
+          "B02": true,
+          "M01": false
+        },
+        "references": [
+          {
+            "begin": 4026,
+            "end": 4046,
+            "type": "gradual_transition"
+          }
+        ],
+        "window": [
+          4011,
+          4061
+        ]
+      },
+      "contact_sheet_sha256": "d4934a91aa604b6190918de0601012aa2914e1a6f101efd4bf6d2023f587199d",
+      "interpretation": "Fade versus illumination ambiguity is plausible, but the editing or acquisition cause cannot be established. B02's matched [4034,4037] only covers part of reference [4026,4046] (closed IoU 4/21); B01 and B02 also output a hard cut [4026,4027]. M01 emits no event in the window.",
+      "visual_observation": "The illustrated eyes, pink paper and pencil/hand remain recognizable across a sharp darkening around frame 4027 and gradual recovery through the annotated interval."
+    },
+    "B02_only_hard_cut": {
+      "case": {
+        "anchor": {
+          "begin": 434,
+          "end": 435,
+          "type": "hard_cut"
+        },
+        "anchor_index": 4,
+        "anchor_source": "reference",
+        "filename": "-1uGONNrRlM.mp4",
+        "id": "t0003",
+        "predictions": {
+          "B01": [
+            {
+              "begin": 434,
+              "end": 435,
+              "type": "hard_cut"
+            }
+          ],
+          "B02": [
+            {
+              "begin": 434,
+              "end": 435,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": []
+        },
+        "reference_match_status": {
+          "B01": true,
+          "B02": true,
+          "M01": false
+        },
+        "references": [
+          {
+            "begin": 434,
+            "end": 435,
+            "type": "hard_cut"
+          }
+        ],
+        "window": [
+          419,
+          450
+        ]
+      },
+      "contact_sheet_sha256": "3754a8dfaab9723c9e56f6315ed91461c1020bf8b0d992c4104bbab06e8fa965",
+      "interpretation": "Abrupt framing change within a visually similar moving scene is a plausible challenge, not a proven causal failure. B01 and B02 match the exact reference [434,435]; M01 does not.",
+      "visual_observation": "The skateboarder's legs and ramp change abruptly to a concrete-wall/trees view at 434/435; both views have a similar palette and circular dark framing."
+    },
+    "M01_distant_FP_gradual_transition": {
+      "case": {
+        "anchor": {
+          "begin": 1,
+          "confidence": 0.8594932754834493,
+          "end": 16,
+          "type": "gradual_transition"
+        },
+        "anchor_index": 0,
+        "anchor_source": "M01_prediction",
+        "filename": "--XNzaz_Y4g.mp4",
+        "id": "t0000",
+        "predictions": {
+          "B01": [],
+          "B02": [
+            {
+              "begin": 7,
+              "end": 9,
+              "type": "gradual_transition"
+            }
+          ],
+          "M01": [
+            {
+              "begin": 1,
+              "confidence": 0.8594932754834493,
+              "end": 16,
+              "type": "gradual_transition"
+            }
+          ]
+        },
+        "reference_match_status": null,
+        "references": [],
+        "window": [
+          0,
+          31
+        ]
+      },
+      "contact_sheet_sha256": "5342ede2654131b3412a30633f64bcf6500a8cd677d3cb1f90d8fd2e59be7e92",
+      "interpretation": "M01 [1,16] and B02 [7,9] resemble an opening fade-in. There is no reference in the review window. Start-of-video annotation conventions may matter, but the unmatched M01 event remains a false positive under the frozen protocol.",
+      "visual_observation": "Black initial frame followed by a progressively brightening title card."
+    },
+    "M01_distant_FP_hard_cut": {
+      "case": {
+        "anchor": {
+          "begin": 750,
+          "confidence": 0.909693717956543,
+          "end": 751,
+          "type": "hard_cut"
+        },
+        "anchor_index": 1,
+        "anchor_source": "M01_prediction",
+        "filename": "--XNzaz_Y4g.mp4",
+        "id": "t0000",
+        "predictions": {
+          "B01": [
+            {
+              "begin": 750,
+              "end": 751,
+              "type": "hard_cut"
+            }
+          ],
+          "B02": [
+            {
+              "begin": 746,
+              "end": 747,
+              "type": "hard_cut"
+            },
+            {
+              "begin": 750,
+              "end": 751,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": [
+            {
+              "begin": 750,
+              "confidence": 0.909693717956543,
+              "end": 751,
+              "type": "hard_cut"
+            }
+          ]
+        },
+        "reference_match_status": null,
+        "references": [],
+        "window": [
+          735,
+          766
+        ]
+      },
+      "contact_sheet_sha256": "065ff2eda02a4fede4c915c1331e59258e2d993f5e188056cd967e255060b6ca",
+      "interpretation": "All three methods detect [750,751]; B02 additionally detects [746,747]. No reference is present in the window. An overlay or dissolve-like change is plausible rather than an isolated hard cut. The thumbnail evidence does not establish an annotation error.",
+      "visual_observation": "A text overlay progressively disappears and an underlying drawing becomes visible; there is a pronounced change around 750/751."
+    },
+    "M01_only_gradual_transition": {
+      "case": {
+        "anchor": {
+          "begin": 641,
+          "end": 645,
+          "type": "gradual_transition"
+        },
+        "anchor_index": 7,
+        "anchor_source": "reference",
+        "filename": "-1uGONNrRlM.mp4",
+        "id": "t0003",
+        "predictions": {
+          "B01": [],
+          "B02": [
+            {
+              "begin": 642,
+              "end": 643,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": [
+            {
+              "begin": 637,
+              "confidence": 0.772199310362339,
+              "end": 645,
+              "type": "gradual_transition"
+            }
+          ]
+        },
+        "reference_match_status": {
+          "B01": false,
+          "B02": false,
+          "M01": true
+        },
+        "references": [
+          {
+            "begin": 641,
+            "end": 645,
+            "type": "gradual_transition"
+          }
+        ],
+        "window": [
+          626,
+          660
+        ]
+      },
+      "contact_sheet_sha256": "939c72b1326998b60b4956879bf4c5ef480de8bb5d008b6de650f45ea7f562ed",
+      "interpretation": "M01 matches reference [641,645] with [637,645], beginning four frames early and ending exactly (closed IoU 5/9). B02 emits hard cut [642,643], an opposite-type detection; B01 emits none.",
+      "visual_observation": "Skateboard/ramp views visibly superimpose around frames 642-643, consistent with a short dissolve."
+    },
+    "M01_only_hard_cut": {
+      "case": {
+        "anchor": {
+          "begin": 114,
+          "end": 115,
+          "type": "hard_cut"
+        },
+        "anchor_index": 2,
+        "anchor_source": "reference",
+        "filename": "-57JLTgyV70.mp4",
+        "id": "t0004",
+        "predictions": {
+          "B01": [
+            {
+              "begin": 114,
+              "end": 115,
+              "type": "hard_cut"
+            }
+          ],
+          "B02": [
+            {
+              "begin": 116,
+              "end": 117,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": [
+            {
+              "begin": 114,
+              "confidence": 0.908832848072052,
+              "end": 115,
+              "type": "hard_cut"
+            },
+            {
+              "begin": 116,
+              "confidence": 0.9019101858139038,
+              "end": 117,
+              "type": "hard_cut"
+            }
+          ]
+        },
+        "reference_match_status": {
+          "B01": true,
+          "B02": false,
+          "M01": true
+        },
+        "references": [
+          {
+            "begin": 114,
+            "end": 115,
+            "type": "hard_cut"
+          },
+          {
+            "begin": 116,
+            "end": 117,
+            "type": "hard_cut"
+          }
+        ],
+        "window": [
+          99,
+          130
+        ]
+      },
+      "contact_sheet_sha256": "c2b5af1f0edb0a2514a30c98f1b2dfa31a2822ada3644810d8b468a6c8dbaf92",
+      "interpretation": "M01 matches both hard cuts [114,115] and [116,117]. B01 detects the first and B02 the second. 'M01 only' refers to the first anchor relative to B02, not to B01. One example of closely spaced cuts around a bright flash does not establish general robustness.",
+      "visual_observation": "A logo on black through 114 changes to bright white at 115-116, then another black-background title/logo appears at 117."
+    }
+  },
+  "new_inference": false,
+  "reference_labels_changed": false,
+  "review_metadata_sha256": "517ac3bc3c34a9d14cdaca5b063f348837fe57cb0c2989a4a3202ab9ffb27311",
+  "review_method": "AI-assisted inspection of all six contact sheets; not independent expert annotation",
+  "scope": "posthoc_qualitative_review_only",
+  "threshold_optimization": false
+}

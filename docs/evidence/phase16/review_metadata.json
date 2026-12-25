@@ -1,0 +1,345 @@
+{
+  "cases": {
+    "B02_only_gradual_transition": {
+      "case": {
+        "anchor": {
+          "begin": 4026,
+          "end": 4046,
+          "type": "gradual_transition"
+        },
+        "anchor_index": 0,
+        "anchor_source": "reference",
+        "filename": "--XNzaz_Y4g.mp4",
+        "id": "t0000",
+        "predictions": {
+          "B01": [
+            {
+              "begin": 4026,
+              "end": 4027,
+              "type": "hard_cut"
+            }
+          ],
+          "B02": [
+            {
+              "begin": 4009,
+              "end": 4011,
+              "type": "gradual_transition"
+            },
+            {
+              "begin": 4026,
+              "end": 4027,
+              "type": "hard_cut"
+            },
+            {
+              "begin": 4034,
+              "end": 4037,
+              "type": "gradual_transition"
+            },
+            {
+              "begin": 4056,
+              "end": 4057,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": []
+        },
+        "reference_match_status": {
+          "B01": false,
+          "B02": true,
+          "M01": false
+        },
+        "references": [
+          {
+            "begin": 4026,
+            "end": 4046,
+            "type": "gradual_transition"
+          }
+        ],
+        "window": [
+          4011,
+          4061
+        ]
+      },
+      "frame_count": 51,
+      "image": "B02_only_gradual_transition.jpg",
+      "sha256": "d4934a91aa604b6190918de0601012aa2914e1a6f101efd4bf6d2023f587199d",
+      "source_video_sha256": "1c181ae9665cb5a87ebd1be54e5c99f310cdfa57df193b262e34aa78d734cc6d"
+    },
+    "B02_only_hard_cut": {
+      "case": {
+        "anchor": {
+          "begin": 434,
+          "end": 435,
+          "type": "hard_cut"
+        },
+        "anchor_index": 4,
+        "anchor_source": "reference",
+        "filename": "-1uGONNrRlM.mp4",
+        "id": "t0003",
+        "predictions": {
+          "B01": [
+            {
+              "begin": 434,
+              "end": 435,
+              "type": "hard_cut"
+            }
+          ],
+          "B02": [
+            {
+              "begin": 434,
+              "end": 435,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": []
+        },
+        "reference_match_status": {
+          "B01": true,
+          "B02": true,
+          "M01": false
+        },
+        "references": [
+          {
+            "begin": 434,
+            "end": 435,
+            "type": "hard_cut"
+          }
+        ],
+        "window": [
+          419,
+          450
+        ]
+      },
+      "frame_count": 32,
+      "image": "B02_only_hard_cut.jpg",
+      "sha256": "3754a8dfaab9723c9e56f6315ed91461c1020bf8b0d992c4104bbab06e8fa965",
+      "source_video_sha256": "ab84a6411c2b93f6fc269e1cb890566aaa0536e649f8c65a82569faa34a127f3"
+    },
+    "M01_distant_FP_gradual_transition": {
+      "case": {
+        "anchor": {
+          "begin": 1,
+          "confidence": 0.8594932754834493,
+          "end": 16,
+          "type": "gradual_transition"
+        },
+        "anchor_index": 0,
+        "anchor_source": "M01_prediction",
+        "filename": "--XNzaz_Y4g.mp4",
+        "id": "t0000",
+        "predictions": {
+          "B01": [],
+          "B02": [
+            {
+              "begin": 7,
+              "end": 9,
+              "type": "gradual_transition"
+            }
+          ],
+          "M01": [
+            {
+              "begin": 1,
+              "confidence": 0.8594932754834493,
+              "end": 16,
+              "type": "gradual_transition"
+            }
+          ]
+        },
+        "reference_match_status": null,
+        "references": [],
+        "window": [
+          0,
+          31
+        ]
+      },
+      "frame_count": 32,
+      "image": "M01_distant_FP_gradual_transition.jpg",
+      "sha256": "5342ede2654131b3412a30633f64bcf6500a8cd677d3cb1f90d8fd2e59be7e92",
+      "source_video_sha256": "1c181ae9665cb5a87ebd1be54e5c99f310cdfa57df193b262e34aa78d734cc6d"
+    },
+    "M01_distant_FP_hard_cut": {
+      "case": {
+        "anchor": {
+          "begin": 750,
+          "confidence": 0.909693717956543,
+          "end": 751,
+          "type": "hard_cut"
+        },
+        "anchor_index": 1,
+        "anchor_source": "M01_prediction",
+        "filename": "--XNzaz_Y4g.mp4",
+        "id": "t0000",
+        "predictions": {
+          "B01": [
+            {
+              "begin": 750,
+              "end": 751,
+              "type": "hard_cut"
+            }
+          ],
+          "B02": [
+            {
+              "begin": 746,
+              "end": 747,
+              "type": "hard_cut"
+            },
+            {
+              "begin": 750,
+              "end": 751,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": [
+            {
+              "begin": 750,
+              "confidence": 0.909693717956543,
+              "end": 751,
+              "type": "hard_cut"
+            }
+          ]
+        },
+        "reference_match_status": null,
+        "references": [],
+        "window": [
+          735,
+          766
+        ]
+      },
+      "frame_count": 32,
+      "image": "M01_distant_FP_hard_cut.jpg",
+      "sha256": "065ff2eda02a4fede4c915c1331e59258e2d993f5e188056cd967e255060b6ca",
+      "source_video_sha256": "1c181ae9665cb5a87ebd1be54e5c99f310cdfa57df193b262e34aa78d734cc6d"
+    },
+    "M01_only_gradual_transition": {
+      "case": {
+        "anchor": {
+          "begin": 641,
+          "end": 645,
+          "type": "gradual_transition"
+        },
+        "anchor_index": 7,
+        "anchor_source": "reference",
+        "filename": "-1uGONNrRlM.mp4",
+        "id": "t0003",
+        "predictions": {
+          "B01": [],
+          "B02": [
+            {
+              "begin": 642,
+              "end": 643,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": [
+            {
+              "begin": 637,
+              "confidence": 0.772199310362339,
+              "end": 645,
+              "type": "gradual_transition"
+            }
+          ]
+        },
+        "reference_match_status": {
+          "B01": false,
+          "B02": false,
+          "M01": true
+        },
+        "references": [
+          {
+            "begin": 641,
+            "end": 645,
+            "type": "gradual_transition"
+          }
+        ],
+        "window": [
+          626,
+          660
+        ]
+      },
+      "frame_count": 35,
+      "image": "M01_only_gradual_transition.jpg",
+      "sha256": "939c72b1326998b60b4956879bf4c5ef480de8bb5d008b6de650f45ea7f562ed",
+      "source_video_sha256": "ab84a6411c2b93f6fc269e1cb890566aaa0536e649f8c65a82569faa34a127f3"
+    },
+    "M01_only_hard_cut": {
+      "case": {
+        "anchor": {
+          "begin": 114,
+          "end": 115,
+          "type": "hard_cut"
+        },
+        "anchor_index": 2,
+        "anchor_source": "reference",
+        "filename": "-57JLTgyV70.mp4",
+        "id": "t0004",
+        "predictions": {
+          "B01": [
+            {
+              "begin": 114,
+              "end": 115,
+              "type": "hard_cut"
+            }
+          ],
+          "B02": [
+            {
+              "begin": 116,
+              "end": 117,
+              "type": "hard_cut"
+            }
+          ],
+          "M01": [
+            {
+              "begin": 114,
+              "confidence": 0.908832848072052,
+              "end": 115,
+              "type": "hard_cut"
+            },
+            {
+              "begin": 116,
+              "confidence": 0.9019101858139038,
+              "end": 117,
+              "type": "hard_cut"
+            }
+          ]
+        },
+        "reference_match_status": {
+          "B01": true,
+          "B02": false,
+          "M01": true
+        },
+        "references": [
+          {
+            "begin": 114,
+            "end": 115,
+            "type": "hard_cut"
+          },
+          {
+            "begin": 116,
+            "end": 117,
+            "type": "hard_cut"
+          }
+        ],
+        "window": [
+          99,
+          130
+        ]
+      },
+      "frame_count": 32,
+      "image": "M01_only_hard_cut.jpg",
+      "sha256": "c2b5af1f0edb0a2514a30c98f1b2dfa31a2822ada3644810d8b468a6c8dbaf92",
+      "source_video_sha256": "6695aa1d9ed11636c87c24ca6e0266b57c0cdd21a29ea8ace19531dac4207411"
+    }
+  },
+  "ffmpeg_sha256": "e0d21a0943ed3ecee0931676f8c905c61176f980566e34ed16512bebc4c5fd0e",
+  "new_inference": false,
+  "note": "Display thumbnails; original decoded frame indices, no timestamp seeking; no audio. Visual interpretation not automated.",
+  "renderer_sha256": "f67cb149cc9d76cc5f6e457c37446ebb3b40f62ee5b249adf4695d5249a3ce82",
+  "scope": "posthoc_qualitative_review_only",
+  "source_error_summary_sha256": "687d70cdbf25ab4bf966b092e042a4f8a89210eabf83f9d3c964175fdda23ee5",
+  "status": "PASS",
+  "threshold_optimization": false,
+  "thumbnail_dimensions": [
+    180,
+    320
+  ]
+}

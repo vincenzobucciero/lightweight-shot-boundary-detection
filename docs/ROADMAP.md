@@ -724,6 +724,8 @@ Completion criteria:
 
 ### Phase 16 - Error Analysis
 
+Completed with reservations: frozen official-test diagnostics and six qualitative examples; see [Phase 16 report](phases/16_error_analysis.md).
+
 Objective:
 
 Understand the limitations of the proposed model.

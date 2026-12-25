@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scope": "posthoc_official_test_diagnostics_only",
+  "source_summary_sha256": "58a9ddf60190c196cbd8c1c09ca1c64632d8896cde2a6bdef90fe3aaaf85afad",
+  "new_inference": false,
+  "threshold_optimization": false,
+  "matching": "same_deterministic_maximum_cardinality_one_to_one_inclusive_overlap_as_frozen_evaluator",
+  "near_gap_frames": 5,
+  "gradual_duration_bins_frames": ["2-5", "6-15", "16-30", "31-60", "61+"],
+  "duration_convention": "end_minus_begin",
+  "unmatched_taxonomy_priority": ["same_type_overlap_unmatched", "opposite_type_overlap", "near_without_overlap", "distant_without_overlap", "no_events"],
+  "paired_reference_comparison": ["M01", "B02"],
+  "case_selection": "first_in_frozen_video_order_per_disagreement_type_and_M01_distant_FP_type",
+  "case_padding_frames": 15,
+  "interpretation": "Descriptive diagnostic categories only; no causal claims or test-based model selection."
+}

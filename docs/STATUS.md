@@ -5,11 +5,12 @@
 | Field | Value |
 |---|---|
 | Last update | 2026-12-25 |
-| Latest completed phase | 15 - Computational Efficiency Analysis |
-| Next planned phase | 16 - Error Analysis |
+| Latest completed phase | 16 - Error Analysis |
+| Next planned phase | 17 - Reproducibility and Final Validation |
 | Phase 12 status | COMPLETED WITH RESERVATIONS |
 | Phase 14 status | COMPLETED WITH RESERVATIONS |
 | Phase 15 status | COMPLETED WITH RESERVATIONS |
+| Phase 16 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | AUTHOR CONFIRMED APPLICABLE PREREQUISITE ON 2026-12-25 |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -39,7 +40,7 @@
 | 13 | Ablation Studies | DEFERRED |
 | 14 | Full Comparative Benchmark | COMPLETED WITH RESERVATIONS |
 | 15 | Computational Efficiency Analysis | COMPLETED WITH RESERVATIONS |
-| 16 | Error Analysis | PENDING |
+| 16 | Error Analysis | COMPLETED WITH RESERVATIONS |
 | 17 | Reproducibility and Final Validation | PENDING |
 | 18 | Technical Report | PENDING |
 | 19 | Presentation and Demonstration | PENDING |
@@ -64,6 +65,10 @@
 | 15.1 | Common development timing protocol and repeated runs | COMPLETED |
 | 15.2 | Neural parameter counts, memory and synthetic latency | COMPLETED WITH RESERVATIONS |
 | 15.3 | Evidence, plots and documentation | COMPLETED |
+| 16.1 | Frozen benchmark error accounting and paired outcomes | COMPLETED |
+| 16.2 | Duration, localization and unmatched geometry | COMPLETED |
+| 16.3 | Qualitative contact-sheet review and limitations | COMPLETED WITH RESERVATIONS |
+| 16.4 | Integrity, regression and documentation | COMPLETED |
 
 Training job 36684 completed 81360 updates over eight epochs.
 Validation capture 36806 and calibration 36814 passed.
@@ -481,6 +486,12 @@ All 500 videos; five invalid reference intervals excluded, no videos excluded. A
 
 12 validation videos, 50,547 frames per repetition, three repetitions. M01 is 1.51x faster than B02 in this deployment and has 41.51x fewer trainable parameters. M01 operational GPU allocator peak is higher; B02 equivalent analytical MAC/FLOP count unavailable. No test tuning or rerun. See [Phase 15 report](phases/15_computational_efficiency_analysis.md).
 
+### Phase 16 error analysis
+
+M01 reduces hard-cut false positives by 60.7% relative to B02 and detects 65.72% of 2-5-frame gradual references versus 31.44% for B02; gradual false positives remain a limitation. Six preselected AI-assisted visual reviews illustrate plausible, not causal, failure modes. No test tuning.
+
+See [Phase 16 report](phases/16_error_analysis.md).
+
 ## 5. Development Environment
 
 Development interface:
@@ -609,10 +620,10 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Proceed to Phase 16 - Error Analysis, following its existing roadmap.
-2. Preserve frozen settings, trained checkpoint and official benchmark results.
-3. Preserve Phase 13 deferral and the documented accuracy/efficiency limitations.
-4. Use archived evidence and distinguish real-video throughput, synthetic latency and analytical estimates.
+1. Proceed to Phase 17 - Reproducibility and Final Validation, following its existing roadmap.
+2. Preserve the frozen model, official test results, and Phase 13 deferral.
+3. Reuse verified accuracy, efficiency and error-analysis evidence without test tuning.
+4. Retain all documented reservations and instructor-approval prerequisites.
 
 ## 10. Resume Instructions
 
