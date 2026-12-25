@@ -691,6 +691,8 @@ Completion criteria:
 
 ### Phase 15 - Computational Efficiency Analysis
 
+Completed with reservations: repeated development-only timing and model inventory; see [Phase 15 report](phases/15_computational_efficiency_analysis.md).
+
 Objective:
 
 Characterize the computational cost of the proposed

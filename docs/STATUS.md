@@ -5,10 +5,11 @@
 | Field | Value |
 |---|---|
 | Last update | 2026-12-25 |
-| Latest completed phase | 14 - Full Comparative Benchmark |
-| Next planned phase | 15 - Computational Efficiency Analysis |
+| Latest completed phase | 15 - Computational Efficiency Analysis |
+| Next planned phase | 16 - Error Analysis |
 | Phase 12 status | COMPLETED WITH RESERVATIONS |
 | Phase 14 status | COMPLETED WITH RESERVATIONS |
+| Phase 15 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | AUTHOR CONFIRMED APPLICABLE PREREQUISITE ON 2026-12-25 |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -37,7 +38,7 @@
 | 12 | Full Training | COMPLETED WITH RESERVATIONS |
 | 13 | Ablation Studies | DEFERRED |
 | 14 | Full Comparative Benchmark | COMPLETED WITH RESERVATIONS |
-| 15 | Computational Efficiency Analysis | PENDING |
+| 15 | Computational Efficiency Analysis | COMPLETED WITH RESERVATIONS |
 | 16 | Error Analysis | PENDING |
 | 17 | Reproducibility and Final Validation | PENDING |
 | 18 | Technical Report | PENDING |
@@ -60,6 +61,9 @@
 | 14.2 | Common development-only calibration and settings freeze | COMPLETED |
 | 14.3 | Official test inference and comparative results | COMPLETED |
 | 14.4 | Integrity checks and evidence consolidation | COMPLETED WITH RESERVATIONS |
+| 15.1 | Common development timing protocol and repeated runs | COMPLETED |
+| 15.2 | Neural parameter counts, memory and synthetic latency | COMPLETED WITH RESERVATIONS |
+| 15.3 | Evidence, plots and documentation | COMPLETED |
 
 Training job 36684 completed 81360 updates over eight epochs.
 Validation capture 36806 and calibration 36814 passed.
@@ -465,7 +469,17 @@ Frozen settings: B01 35, B02 0.2, M01 epoch 8 / 0.9 / 0.7 / gap 2. No official t
 | B02 TransNetV2 | 68.79% | 63.40% | 66.10% | 67.37% | 72.18% |
 | M01 Lightweight SBD | 79.66% | 61.70% | 70.68% | 73.73% | 75.28% |
 
-All 500 videos; five invalid reference intervals excluded, no videos excluded. Author confirmed applicable instructor approval and separately authorized test execution. Frozen settings unchanged; controlled efficiency analysis pending.
+All 500 videos; five invalid reference intervals excluded, no videos excluded. Author confirmed applicable instructor approval and separately authorized test execution. Frozen settings unchanged; repeated efficiency measurements completed in Phase 15.
+
+### Phase 15 computational efficiency
+
+| Method | Device | Trainable parameters | Median FPS | Min-Max FPS | Typed test F1 |
+|---|---|---:|---:|---:|---:|
+| B01 PySceneDetect | CPU | 0 | 1,456.11 | 1,453.74-1,457.42 | 55.21% |
+| B02 TransNetV2 | V100 | 7,616,258 | 1,846.33 | 1,841.83-1,846.64 | 67.37% |
+| M01 Lightweight SBD | V100 | 183,474 | 2,784.97 | 2,776.34-2,787.98 | 73.73% |
+
+12 validation videos, 50,547 frames per repetition, three repetitions. M01 is 1.51x faster than B02 in this deployment and has 41.51x fewer trainable parameters. M01 operational GPU allocator peak is higher; B02 equivalent analytical MAC/FLOP count unavailable. No test tuning or rerun. See [Phase 15 report](phases/15_computational_efficiency_analysis.md).
 
 ## 5. Development Environment
 
@@ -595,10 +609,10 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Define Phase 15 controlled, repeated efficiency measurements on comparable hardware.
-2. Keep the frozen detector, threshold configuration and official test results unchanged.
-3. Distinguish model complexity, decoding, inference, postprocessing, memory and elapsed runtime.
-4. Preserve Phase 13 deferral and common evaluation limitations.
+1. Proceed to Phase 16 - Error Analysis, following its existing roadmap.
+2. Preserve frozen settings, trained checkpoint and official benchmark results.
+3. Preserve Phase 13 deferral and the documented accuracy/efficiency limitations.
+4. Use archived evidence and distinguish real-video throughput, synthetic latency and analytical estimates.
 
 ## 10. Resume Instructions
 

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scope": "validation_efficiency_only",
+  "official_test_access": false,
+  "frozen_config_sha256": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+  "sampling": {
+    "seed": 42,
+    "length_quartiles": 4,
+    "videos_per_quartile": 3,
+    "ranking": "sha256(seed,source_split,filename)",
+    "exclude_by_accuracy": false
+  },
+  "real_video": {
+    "repetitions": 3,
+    "warmup": "one middle-length sampled video",
+    "order": "filename order rotated by four positions per repetition",
+    "timed": "decode, resize, model/scoring and frozen event conversion",
+    "excluded": "model loading, SHA256 checks, reference scoring, output serialization",
+    "B01": "direct selected threshold, verify equivalence with score replay outside timer",
+    "B02": "original predict_frames and selected scene conversion",
+    "M01": "original 256/131 window pipeline and frozen event conversion"
+  },
+  "synthetic": {
+    "seed": 42,
+    "warmup_calls": 5,
+    "timed_calls": 20,
+    "M01_batches": [1, 16],
+    "B02_batches": [1],
+    "timing": "host tensor input, actual model call, activation and synchronized host output; excludes video decode and event conversion"
+  },
+  "resources": {
+    "cpu_cores": 4,
+    "B01": "CPU low-wn",
+    "B02_M01": "same V100 allocation low-gn, sequential separate processes",
+    "node_exclusivity": false,
+    "precision": "frozen runtime settings, no mixed precision change"
+  }
+}

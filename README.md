@@ -95,7 +95,7 @@ equivalence between full-sequence and stitched-window logits.
 Real-video development integration, optimizer updates, checkpoint
 resumption, smoke training and two bounded pilots have passed.
 Eight full epochs and validation-only event calibration have completed.
-The common official-test comparative benchmark is complete; controlled efficiency analysis is pending.
+The common official-test comparative benchmark and repeated development efficiency analysis are complete with reservations.
 
 See [Model architecture](docs/MODEL_ARCHITECTURE.md).
 
@@ -223,7 +223,7 @@ excluded from Git version control.
 ## Project Status
 
 Phases 00-12 are completed, with documented reservations.
-Phase 13 additional ablations are deferred. Phase 14 is completed with reservations; Phase 15 computational efficiency analysis is next.
+Phase 13 additional ablations are deferred. Phases 14 and 15 are completed with reservations; Phase 16 is next.
 
 The custom 183474-parameter PyTorch model completed eight full
 primary-development epochs from scratch on one V100: 81360
@@ -263,7 +263,21 @@ Validation-selected settings are frozen; these are not held-out test results. Tr
 | B02 TransNetV2 | 68.79% | 63.40% | 66.10% | 67.37% | 72.18% |
 | M01 Lightweight SBD | 79.66% | 61.70% | 70.68% | 73.73% | 75.28% |
 
-500/500 official videos; fixed validation-selected settings; common project event evaluator. M01 leads hard, macro and both micro F1; B02 leads gradual F1. Operational timing is preliminary pending Phase 15.
+500/500 official videos; fixed validation-selected settings; common project event evaluator. M01 leads hard, macro and both micro F1; B02 leads gradual F1. Phase 14 operational timing is preliminary; repeated Phase 15 development timing follows.
+
+### Computational efficiency
+
+| Method | Device | Trainable parameters | Median FPS | Min-Max FPS | Typed test F1 |
+|---|---|---:|---:|---:|---:|
+| B01 PySceneDetect | CPU | 0 | 1,456.11 | 1,453.74-1,457.42 | 55.21% |
+| B02 TransNetV2 | V100 | 7,616,258 | 1,846.33 | 1,841.83-1,846.64 | 67.37% |
+| M01 Lightweight SBD | V100 | 183,474 | 2,784.97 | 2,776.34-2,787.98 | 73.73% |
+
+Timing uses 12 validation videos, three repetitions; F1 is from the separate official test. CPU B01 and V100 neural deployments differ. M01 has fewer trainable parameters and higher observed throughput, but its operational GPU allocator peak is larger than B02's.
+
+- [Phase 15 report](docs/phases/15_computational_efficiency_analysis.md).
+- [Efficiency figure](docs/evidence/phase15/efficiency_comparison.png).
+- [Accuracy-throughput figure](docs/evidence/phase15/accuracy_efficiency.png).
 
 ## Documentation
 

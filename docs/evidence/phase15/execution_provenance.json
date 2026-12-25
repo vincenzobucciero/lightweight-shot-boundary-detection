@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-25",
+  "frozen_settings_changed": false,
+  "generated_evidence_sha256": {
+    "accuracy_efficiency.png": "aef74731746b8f0bd6173bf69a503b9be79b097a275fa684ed940a67877bac5a",
+    "efficiency_comparison.png": "06e1c510a223785064217f3c180a954d80689d8aaa09844d628cc0aca55208cd",
+    "regression.txt": "7ce6c3b46031afd00e68a27b1187d8fb0cbb54c22fa203570fc2207fb8d9b45e"
+  },
+  "jobs": {
+    "B01": 37374,
+    "B02_M01": 37377,
+    "gpu_failed_metadata": 37375,
+    "summary": 37378,
+    "unused_summary": 37376
+  },
+  "log_sha256": {
+    "logs/efficiency_cpu_37374.log": "5d0521a017994f357449d8315ccbefeeb1945af636bfaeea04840f2a66fa42e9",
+    "logs/efficiency_gpu_37375.log": "1b09cee50fdb36ece00581bde93b6e5cec8c658286e01ddfa8bc7ff552f14d78",
+    "logs/efficiency_gpu_37377.log": "b716baff8ed7cab68fd470ac42c163ec3581e80f004c16aec44edd7631876b18",
+    "logs/efficiency_summary_37378.log": "fab2c11f3c8cef2b4aafd454a30547f321cf10892e8d58d4eb60671c6642f5ac"
+  },
+  "official_test_rerun": false,
+  "regression_tests_passed": 187,
+  "result_sha256": {
+    "B01": "30f8b67dcc748b0fc827d7f0cc741c656874a7bd541d21aa4a7d49ba382886dd",
+    "B02": "18b59b16f3ae617c1272ad9458229c6d290d0a5a7b0a22a04fa8c7faf775e0e2",
+    "M01": "0cc914de6a43e194179d6c4e484e0583701e98a936ccf9236dab97d9ebe9ac91"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "configs/evaluation/common_benchmark_v1.json": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+    "configs/evaluation/efficiency_protocol_v1.json": "cb1d35c939f419fad2e5609c8e541e18070392ef6f3a8c2fb55bbb45a3a5691d",
+    "configs/model/model_complexity_v1.json": "07e331e9fd5d52dec556aa23cb552a1f7e81051d18784f02974a5cbcac7aef2d",
+    "docs/evidence/phase14/official_test/summary.json": "58a9ddf60190c196cbd8c1c09ca1c64632d8896cde2a6bdef90fe3aaaf85afad",
+    "logs/training/full_24h_v1/epoch_0008.pt": "7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e",
+    "scripts/evaluation/measure_efficiency.py": "965b640726cc7cbd06a8db88638dbb52ebbf1ef523e5e4ed0901dd629300d156",
+    "scripts/evaluation/run_common_benchmark.py": "a18c615e5ef8444815311ac8f28f4b16061d03d0ead928d84f30134ea688b457",
+    "slurm/evaluation/efficiency_cpu.sbatch": "478cf5c1cd2947925439aa4aaf59dae55b4bb701c7b14e6fca3ab4c7d37e9ee8",
+    "slurm/evaluation/efficiency_gpu.sbatch": "fc2d40823b29e6705975d0f20f8846f075b0b8903a87d07ce3af681a2394c547",
+    "slurm/evaluation/efficiency_summary.sbatch": "19308317d05ce1cdb0cd2b1e76c67a946331fa4fac2d70ba20f48b8686cc6b3b",
+    "tests/unit/test_efficiency_protocol.py": "45753fc3a5e4219fbaae2f3665d622dfb456545daab9acaaab8bfaae220c3f97"
+  },
+  "starting_checkpoint": "a90144a46cc18728b1b46c162c36d24eba051962",
+  "status": "PASS",
+  "summary_sha256": "353990b656b2c20d0bd38807da5b7559ccfaabe7f328e4477d80dc94488a778d"
+}

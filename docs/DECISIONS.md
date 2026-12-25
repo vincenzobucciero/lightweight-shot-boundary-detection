@@ -147,6 +147,9 @@ its standard CPU-based execution.
 | D098 | Freeze B01 threshold 35, B02 threshold 0.2 and the Phase 12 M01 candidate before official test inference; retain default-setting validation results and prohibit test tuning | CONFIRMED |
 | D099 | Record the author's confirmation of the applicable instructor prerequisite and explicit authorization of the frozen official test benchmark on 2026-12-25 | CONFIRMED |
 | D100 | Accept the complete common-protocol official test results without further test tuning; keep operational timing provisional until Phase 15 | CONFIRMED |
+| D101 | Use a deterministic 12-video development timing sample, three repetitions and sequential neural inference on one V100; verify direct PySceneDetect output equivalence outside timing | CONFIRMED |
+| D102 | Record measured throughput, synthetic latency and trainable parameters with explicit native context and device differences; do not infer unaudited baseline MAC or FLOP counts | CONFIRMED |
+| D103 | Accept the recovered Phase 15 measurements with reservations on cache state, node sharing, allocator comparability and fixed measurement order; preserve frozen test results and defer broader resource comparisons | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -462,6 +465,15 @@ test benchmark. All 500 videos were processed; the calibrated configurations
 remain frozen. M01 leads hard, macro and both micro F1 metrics; B02 leads
 gradual F1. Phase 15 will address controlled efficiency measurements.
 
+### 4.18 Computational Efficiency Analysis
+
+D101-D103 establish the repeated development-only efficiency protocol,
+corrected metadata collection and qualified interpretation. M01 leads measured
+throughput and has substantially fewer trainable parameters than B02.
+Operational memory does not follow parameter count alone. The accuracy
+comparison remains based on the frozen official test, and no new test
+selection is permitted.
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -472,4 +484,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D101.
+The next available decision identifier is D104.
