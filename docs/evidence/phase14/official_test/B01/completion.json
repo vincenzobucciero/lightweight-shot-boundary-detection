@@ -1,0 +1,28 @@
+{
+  "authorization_sha256": "c57aa18d63c32c6bd64ccbc64f79521f6ef8f8a51d6e8347ca6b5b2ac4b2bb0d",
+  "child_peak_rss_mib": 69.76171875,
+  "frames": 3241806,
+  "frames_per_second": 1465.719860610333,
+  "frozen_config_sha256": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+  "gpu_memory": {},
+  "inference_seconds": 2211.750067062676,
+  "inventory_sha256": "8a59353d8d67b003b6e70a0ade5dde15723b72ff29ab5a5c665a8caa41270ef0",
+  "job_id": "37364",
+  "method": "B01",
+  "model_and_preflight_seconds": 0.2260904461145401,
+  "official_test_access": true,
+  "predictions_sha256": "314385404135e523d66cf5ebb30344ff13e3eaa4ba2fa79e2905ae41181b6544",
+  "provenance": {
+    "commit": "c5ce29c73751e77139e838bd9ce9ab66a8e71a23",
+    "license_sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+    "opencv": "4.12.0",
+    "scenedetect": "0.7.3-dev0"
+  },
+  "python_peak_rss_mib": 66.12890625,
+  "runner_commit": "e09eb2f6a0579cfc53bde9022cf30337470ade5e",
+  "runner_sha256": "a18c615e5ef8444815311ac8f28f4b16061d03d0ead928d84f30134ea688b457",
+  "scope": "official_test",
+  "status": "PASS",
+  "timing_note": "Includes decoding, inference and selected event conversion; excludes hashes, model loading and evaluation. Not a controlled Phase 15 benchmark.",
+  "videos": 500
+}

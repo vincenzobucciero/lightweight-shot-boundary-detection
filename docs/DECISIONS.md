@@ -145,6 +145,8 @@ its standard CPU-based execution.
 | D096 | Apply the same type-aware event matching and macro F1 selection criterion to the three development-validation candidates | CONFIRMED |
 | D097 | Preserve the distinct validated baseline preprocessing and event conversion, and the separate TensorFlow GPU environment | CONFIRMED |
 | D098 | Freeze B01 threshold 35, B02 threshold 0.2 and the Phase 12 M01 candidate before official test inference; retain default-setting validation results and prohibit test tuning | CONFIRMED |
+| D099 | Record the author's confirmation of the applicable instructor prerequisite and explicit authorization of the frozen official test benchmark on 2026-12-25 | CONFIRMED |
+| D100 | Accept the complete common-protocol official test results without further test tuning; keep operational timing provisional until Phase 15 | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -453,6 +455,13 @@ See [Phase 12 report](phases/12_full_training.md).
 
 D095-D098 record the deferral, common validation comparison, runtime validation and frozen benchmark settings. Official test execution is not authorized by these decisions.
 
+### 4.17 Official Test Benchmark Closure
+
+D099-D100 record the author-confirmed authorization and completed common-protocol
+test benchmark. All 500 videos were processed; the calibrated configurations
+remain frozen. M01 leads hard, macro and both micro F1 metrics; B02 leads
+gradual F1. Phase 15 will address controlled efficiency measurements.
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -463,4 +472,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D099.
+The next available decision identifier is D101.

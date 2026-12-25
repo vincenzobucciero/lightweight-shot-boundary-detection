@@ -95,7 +95,7 @@ equivalence between full-sequence and stitched-window logits.
 Real-video development integration, optimizer updates, checkpoint
 resumption, smoke training and two bounded pilots have passed.
 Eight full epochs and validation-only event calibration have completed.
-Final comparative evaluation is pending.
+The common official-test comparative benchmark is complete; controlled efficiency analysis is pending.
 
 See [Model architecture](docs/MODEL_ARCHITECTURE.md).
 
@@ -223,7 +223,7 @@ excluded from Git version control.
 ## Project Status
 
 Phases 00-12 are completed, with documented reservations.
-Phase 13 additional ablations are deferred. Phase 14 validation-only preparation is complete; official test evaluation remains pending.
+Phase 13 additional ablations are deferred. Phase 14 is completed with reservations; Phase 15 computational efficiency analysis is next.
 
 The custom 183474-parameter PyTorch model completed eight full
 primary-development epochs from scratch on one V100: 81360
@@ -243,8 +243,7 @@ Hard threshold 0.9, gradual threshold 0.7, merge gap 2.
 See [trained candidate](configs/model/lightweight_sbd_trained_v1.json)
 and [Phase 12 report](docs/phases/12_full_training.md).
 Validation selection is not unbiased test performance.
-Gradual detection remains an open limitation. Official test
-evaluation has not started; instructor approval remains pending.
+Gradual detection remains an open limitation. The author confirmed the instructor prerequisite and authorized the completed official benchmark.
 
 ### Common validation comparison
 
@@ -255,6 +254,16 @@ evaluation has not started; instructor approval remains pending.
 | M01 | 85.77% | 58.77% | 72.27% | 81.13% | 83.20% |
 
 Validation-selected settings are frozen; these are not held-out test results. TransNetV2 at default threshold 0.5 achieves 84.33% agnostic F1.
+
+### Official test comparison
+
+| Method | Hard F1 | Gradual F1 | Macro F1 | Typed micro F1 | Agnostic micro F1 |
+|---|---:|---:|---:|---:|---:|
+| B01 PySceneDetect | 66.09% | 0.00% | 33.05% | 55.21% | 61.55% |
+| B02 TransNetV2 | 68.79% | 63.40% | 66.10% | 67.37% | 72.18% |
+| M01 Lightweight SBD | 79.66% | 61.70% | 70.68% | 73.73% | 75.28% |
+
+500/500 official videos; fixed validation-selected settings; common project event evaluator. M01 leads hard, macro and both micro F1; B02 leads gradual F1. Operational timing is preliminary pending Phase 15.
 
 ## Documentation
 
@@ -279,7 +288,7 @@ directory, including:
 - [Phase 11 report](docs/phases/11_pilot_training.md).
 - [Phase 12 report](docs/phases/12_full_training.md).
 - [Phase 13 deferral](docs/phases/13_ablation_studies.md).
-- [Phase 14 progress](docs/phases/14_full_comparative_benchmark.md).
+- [Phase 14 report](docs/phases/14_full_comparative_benchmark.md).
 - [Complete model GPU validation evidence](docs/evidence/phase07/model_gpu_validation_36586.json).
 - [Model architecture](docs/MODEL_ARCHITECTURE.md).
 - Dataset documentation (planned).

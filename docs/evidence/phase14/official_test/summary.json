@@ -1,0 +1,237 @@
+{
+  "authorization_sha256": "c57aa18d63c32c6bd64ccbc64f79521f6ef8f8a51d6e8347ca6b5b2ac4b2bb0d",
+  "excluded_videos": [],
+  "frames": 3241806,
+  "frozen_config_sha256": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+  "invalid_reference_events": 5,
+  "official_test_access": true,
+  "per_video_sha256": {
+    "B01": "e9f9ff56cebaa1b39a79a5c315ae9479477e1afa4461f03e1aa65ed8efcd2ebf",
+    "B02": "c6fb01671b24c244a42ad61862912d66aeedb893eadd9ff013202667cb6354db",
+    "M01": "4431263fa5500d22cc3f8ae6efde72bd331b9bdb0576d5b87b59767debffa14a"
+  },
+  "reference_events": 7204,
+  "results": {
+    "B01": {
+      "type_agnostic": {
+        "f1": 0.6155056501215849,
+        "fn": 2901,
+        "fp": 2475,
+        "precision": 0.6348480377692535,
+        "recall": 0.5973070516379789,
+        "tp": 4303
+      },
+      "typed": {
+        "all_typed": {
+          "f1": 0.5521384637390931,
+          "fn": 3344,
+          "fp": 2918,
+          "precision": 0.5694895249336087,
+          "recall": 0.5358134369794558,
+          "tp": 3860
+        },
+        "gradual_transition": {
+          "f1": 0.0,
+          "fn": 2301,
+          "fp": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "hard_cut": {
+          "f1": 0.6609023200068487,
+          "fn": 1043,
+          "fp": 2918,
+          "precision": 0.5694895249336087,
+          "recall": 0.7872730981032021,
+          "tp": 3860
+        },
+        "macro_f1": 0.33045116000342434
+      }
+    },
+    "B02": {
+      "type_agnostic": {
+        "f1": 0.7218430034129693,
+        "fn": 859,
+        "fp": 4031,
+        "precision": 0.6115073245952197,
+        "recall": 0.8807606885063853,
+        "tp": 6345
+      },
+      "typed": {
+        "all_typed": {
+          "f1": 0.6737201365187714,
+          "fn": 1282,
+          "fp": 4454,
+          "precision": 0.5707401696222051,
+          "recall": 0.8220433092726264,
+          "tp": 5922
+        },
+        "gradual_transition": {
+          "f1": 0.6339883394515223,
+          "fn": 833,
+          "fp": 862,
+          "precision": 0.6300429184549357,
+          "recall": 0.6379834854411126,
+          "tp": 1468
+        },
+        "hard_cut": {
+          "f1": 0.6879295698509538,
+          "fn": 449,
+          "fp": 3592,
+          "precision": 0.5535669898086005,
+          "recall": 0.9084234142361819,
+          "tp": 4454
+        },
+        "macro_f1": 0.660958954651238
+      }
+    },
+    "M01": {
+      "type_agnostic": {
+        "f1": 0.752822606366014,
+        "fn": 1303,
+        "fp": 2572,
+        "precision": 0.6964475392422991,
+        "recall": 0.8191282620766241,
+        "tp": 5901
+      },
+      "typed": {
+        "all_typed": {
+          "f1": 0.7372584040313835,
+          "fn": 1425,
+          "fp": 2694,
+          "precision": 0.6820488610881624,
+          "recall": 0.8021932259855635,
+          "tp": 5779
+        },
+        "gradual_transition": {
+          "f1": 0.6170171715222844,
+          "fn": 702,
+          "fp": 1283,
+          "precision": 0.554823039555864,
+          "recall": 0.6949152542372882,
+          "tp": 1599
+        },
+        "hard_cut": {
+          "f1": 0.7966457023060797,
+          "fn": 723,
+          "fp": 1411,
+          "precision": 0.7476301198354498,
+          "recall": 0.8525392616765246,
+          "tp": 4180
+        },
+        "macro_f1": 0.706831436914182
+      }
+    }
+  },
+  "runner_commit": "e09eb2f6a0579cfc53bde9022cf30337470ade5e",
+  "runs": {
+    "B01": {
+      "authorization_sha256": "c57aa18d63c32c6bd64ccbc64f79521f6ef8f8a51d6e8347ca6b5b2ac4b2bb0d",
+      "child_peak_rss_mib": 69.76171875,
+      "frames": 3241806,
+      "frames_per_second": 1465.719860610333,
+      "frozen_config_sha256": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+      "gpu_memory": {},
+      "inference_seconds": 2211.750067062676,
+      "inventory_sha256": "8a59353d8d67b003b6e70a0ade5dde15723b72ff29ab5a5c665a8caa41270ef0",
+      "job_id": "37364",
+      "method": "B01",
+      "model_and_preflight_seconds": 0.2260904461145401,
+      "official_test_access": true,
+      "predictions_sha256": "314385404135e523d66cf5ebb30344ff13e3eaa4ba2fa79e2905ae41181b6544",
+      "provenance": {
+        "commit": "c5ce29c73751e77139e838bd9ce9ab66a8e71a23",
+        "license_sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+        "opencv": "4.12.0",
+        "scenedetect": "0.7.3-dev0"
+      },
+      "python_peak_rss_mib": 66.12890625,
+      "runner_commit": "e09eb2f6a0579cfc53bde9022cf30337470ade5e",
+      "runner_sha256": "a18c615e5ef8444815311ac8f28f4b16061d03d0ead928d84f30134ea688b457",
+      "scope": "official_test",
+      "status": "PASS",
+      "timing_note": "Includes decoding, inference and selected event conversion; excludes hashes, model loading and evaluation. Not a controlled Phase 15 benchmark.",
+      "videos": 500
+    },
+    "B02": {
+      "authorization_sha256": "c57aa18d63c32c6bd64ccbc64f79521f6ef8f8a51d6e8347ca6b5b2ac4b2bb0d",
+      "child_peak_rss_mib": 1657.8046875,
+      "frames": 3241806,
+      "frames_per_second": 1926.502920987144,
+      "frozen_config_sha256": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+      "gpu_memory": {
+        "allocator_peak_mib": 1266.578857421875
+      },
+      "inference_seconds": 1682.7412845753133,
+      "inventory_sha256": "8a59353d8d67b003b6e70a0ade5dde15723b72ff29ab5a5c665a8caa41270ef0",
+      "job_id": "37365",
+      "method": "B02",
+      "model_and_preflight_seconds": 7.493237506598234,
+      "official_test_access": true,
+      "predictions_sha256": "5e030c578e6b402203086468049dccba74320a7a0dbeddbf57bf59861bb8ec84",
+      "provenance": {
+        "commit": "85cef72af9a916bdfd7cc94a670c9cdfbf12d1ed",
+        "gpu": {
+          "compute_capability": [
+            7,
+            0
+          ],
+          "device_name": "Tesla V100-SXM2-32GB"
+        },
+        "license_sha256": "a8d7a056688ccedebe89f18fd60f1a47128df94cb82669cd02459934919cbb6f",
+        "tensorflow": "2.15.1",
+        "weights_sha256": {
+          "saved_model.pb": "8ac2a52c5719690d512805b6eaf5ce12097c1d8860b3d9de245dcbbc3100f554",
+          "variables/variables.data-00000-of-00001": "b8c9dc3eb807583e6215cabee9ca61737b3eb1bceff68418b43bf71459669367",
+          "variables/variables.index": "8b99e28b4ad11372d9a1ad9703298c2e370df14859da4245fdbe818e92dd403f"
+        }
+      },
+      "python_peak_rss_mib": 1657.8046875,
+      "runner_commit": "e09eb2f6a0579cfc53bde9022cf30337470ade5e",
+      "runner_sha256": "a18c615e5ef8444815311ac8f28f4b16061d03d0ead928d84f30134ea688b457",
+      "scope": "official_test",
+      "status": "PASS",
+      "timing_note": "Includes decoding, inference and selected event conversion; excludes hashes, model loading and evaluation. Not a controlled Phase 15 benchmark.",
+      "videos": 500
+    },
+    "M01": {
+      "authorization_sha256": "c57aa18d63c32c6bd64ccbc64f79521f6ef8f8a51d6e8347ca6b5b2ac4b2bb0d",
+      "child_peak_rss_mib": 1402.09765625,
+      "frames": 3241806,
+      "frames_per_second": 2826.6760054404535,
+      "frozen_config_sha256": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+      "gpu_memory": {
+        "allocator_peak_mib": 1286.00537109375,
+        "reserved_peak_mib": 1404.0
+      },
+      "inference_seconds": 1146.8615411743522,
+      "inventory_sha256": "8a59353d8d67b003b6e70a0ade5dde15723b72ff29ab5a5c665a8caa41270ef0",
+      "job_id": "37366",
+      "method": "M01",
+      "model_and_preflight_seconds": 2.9995694682002068,
+      "official_test_access": true,
+      "predictions_sha256": "554c588eb0ddb31d05e74523feec08cecb871d6e42f4982b69037f978228f638",
+      "provenance": {
+        "checkpoint": {
+          "path": "logs/training/full_24h_v1/epoch_0008.pt",
+          "sha256": "7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e"
+        },
+        "gpu": "Tesla V100-SXM2-32GB",
+        "numpy": "2.2.6",
+        "opencv": "4.12.0",
+        "torch": "2.14.1+cu126"
+      },
+      "python_peak_rss_mib": 1402.09765625,
+      "runner_commit": "e09eb2f6a0579cfc53bde9022cf30337470ade5e",
+      "runner_sha256": "a18c615e5ef8444815311ac8f28f4b16061d03d0ead928d84f30134ea688b457",
+      "scope": "official_test",
+      "status": "PASS",
+      "timing_note": "Includes decoding, inference and selected event conversion; excludes hashes, model loading and evaluation. Not a controlled Phase 15 benchmark.",
+      "videos": 500
+    }
+  },
+  "scope": "official_test",
+  "status": "PASS",
+  "videos": 500
+}

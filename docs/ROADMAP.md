@@ -649,7 +649,7 @@ constraints threaten the primary project objectives.
 
 ### Phase 14 - Full Comparative Benchmark
 
-In progress: common validation calibration and protocol freeze completed; official test execution not authorized.
+Completed with reservations: all 500 official test videos evaluated using frozen settings; see [Phase 14 report](phases/14_full_comparative_benchmark.md).
 
 Objective:
 

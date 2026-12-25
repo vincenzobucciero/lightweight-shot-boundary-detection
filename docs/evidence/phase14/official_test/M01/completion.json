@@ -1,0 +1,35 @@
+{
+  "authorization_sha256": "c57aa18d63c32c6bd64ccbc64f79521f6ef8f8a51d6e8347ca6b5b2ac4b2bb0d",
+  "child_peak_rss_mib": 1402.09765625,
+  "frames": 3241806,
+  "frames_per_second": 2826.6760054404535,
+  "frozen_config_sha256": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+  "gpu_memory": {
+    "allocator_peak_mib": 1286.00537109375,
+    "reserved_peak_mib": 1404.0
+  },
+  "inference_seconds": 1146.8615411743522,
+  "inventory_sha256": "8a59353d8d67b003b6e70a0ade5dde15723b72ff29ab5a5c665a8caa41270ef0",
+  "job_id": "37366",
+  "method": "M01",
+  "model_and_preflight_seconds": 2.9995694682002068,
+  "official_test_access": true,
+  "predictions_sha256": "554c588eb0ddb31d05e74523feec08cecb871d6e42f4982b69037f978228f638",
+  "provenance": {
+    "checkpoint": {
+      "path": "logs/training/full_24h_v1/epoch_0008.pt",
+      "sha256": "7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e"
+    },
+    "gpu": "Tesla V100-SXM2-32GB",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "torch": "2.14.1+cu126"
+  },
+  "python_peak_rss_mib": 1402.09765625,
+  "runner_commit": "e09eb2f6a0579cfc53bde9022cf30337470ade5e",
+  "runner_sha256": "a18c615e5ef8444815311ac8f28f4b16061d03d0ead928d84f30134ea688b457",
+  "scope": "official_test",
+  "status": "PASS",
+  "timing_note": "Includes decoding, inference and selected event conversion; excludes hashes, model loading and evaluation. Not a controlled Phase 15 benchmark.",
+  "videos": 500
+}
