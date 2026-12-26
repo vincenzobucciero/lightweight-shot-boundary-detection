@@ -1,365 +1,202 @@
-# Lightweight Spatiotemporal Deep Learning for Video Shot Boundary Detection
+# Lightweight SBD
 
-**Architecture Design, Training and Comparative Evaluation**
+**A lightweight spatiotemporal neural network for video shot boundary detection.**
 
-![Status](https://img.shields.io/badge/Status-Completed%20with%20reservations-green)
-![Language](https://img.shields.io/badge/Language-Python-blue)
-![Framework](https://img.shields.io/badge/Framework-PyTorch-red)
-![Dataset](https://img.shields.io/badge/Dataset-ClipShots-green)
-![Computing](https://img.shields.io/badge/Computing-HPC%20%2F%20SLURM-purple)
+Detect hard cuts and gradual transitions with a custom PyTorch CNN–TCN architecture trained from scratch on ClipShots.
 
-## Overview
+[![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/License-MIT-257A57)](LICENSE)
+[![Dataset](https://img.shields.io/badge/Dataset-ClipShots-505A69)](https://github.com/Tangshitao/ClipShots)
 
-Shot Boundary Detection (SBD) is a fundamental task in video
-analysis that consists of identifying transitions between
-consecutive shots.
+[Architecture](#architecture) · [Benchmark](#benchmark) · [Quick start](#quick-start) · [Reproducibility](#reproducibility) · [Technical report](reports/technical_report/lightweight_sbd_technical_report.pdf)
 
-Accurate shot boundary detection supports several multimedia
-applications, including video indexing, content-based retrieval,
-video summarization and keyframe extraction.
+| **183,474** | **73.73%** | **2,784.97** |
+| :---: | :---: | :---: |
+| Trainable parameters | Typed event F1 | Median end-to-end FPS |
+| **97.6% fewer parameters** than TransNetV2 | **+6.35 percentage points** vs. TransNetV2 | **1.51×** TransNetV2 throughput |
 
-This project investigates the design, implementation and training
-of a lightweight spatiotemporal deep learning architecture for
-detecting both abrupt and gradual shot transitions.
+The F1 results are measured on all 500 official ClipShots test videos using the project's common event-matching protocol. Throughput is measured separately on 12 development-validation videos, three repetitions, with the neural methods on an NVIDIA Tesla V100-SXM2-32GB. These results are specific to the tested configurations and environment.
 
-Unlike a benchmark-only study, the primary contribution of this
-project is the development of a custom neural network, followed
-by its experimental evaluation against established approaches.
+![Accuracy and throughput comparison of PySceneDetect, TransNetV2 and Lightweight SBD](docs/evidence/phase15/accuracy_efficiency.png)
 
-## Research Question
+## Why this project?
 
-Can a lightweight spatiotemporal deep learning architecture
-achieve a competitive trade-off between shot boundary detection
-accuracy and computational efficiency?
+Shot boundary detection divides a video into meaningful shots, enabling downstream video indexing, summarization, retrieval and keyframe extraction. Hard cuts are abrupt; gradual transitions extend across several frames and are often more difficult to distinguish from motion or illumination changes.
 
-## Project Objectives
+This project explores how far a compact, explicitly temporal architecture can go without relying on a large pretrained visual backbone. It implements the full workflow: video preprocessing, deterministic data splitting, neural model design, GPU training, validation-only calibration, comparative evaluation and error analysis.
 
-- Design and implement a custom deep learning architecture
-  for video shot boundary detection.
-- Investigate spatial and temporal feature extraction.
-- Detect both hard cuts and gradual transitions.
-- Train the proposed model using the ClipShots dataset.
-- Evaluate the model on the complete official test set,
-  subject to dataset availability and integrity validation.
-- Compare detection performance against established baselines.
-- Analyze computational efficiency and resource consumption.
-- Ensure experimental reproducibility.
+## Architecture
 
-## Proposed Approach
+The model processes RGB frames at **64 × 36** resolution without temporal subsampling. A shared lightweight spatial CNN creates a 128-dimensional embedding per frame. The embedding and its absolute difference from the preceding real frame are fused, projected to 64 channels and passed through a noncausal residual temporal convolutional network (TCN).
 
-The initial architecture candidate combines a shared
-lightweight spatial CNN, explicit temporal embedding
-differences and a noncausal Temporal Convolutional Network.
+```mermaid
+flowchart TD
+    A["RGB video · 64 × 36"] --> B["Shared framewise CNN<br/>Inverted residual blocks"]
+    B --> C["128-d embedding"]
+    C --> D["Adjacent embedding difference<br/>|e(t) − e(t−1)|"]
+    C --> E["Concatenate + project to 64 channels"]
+    D --> E
+    E --> F["Residual TCN<br/>Dilations 1, 2, 4, 8, 16"]
+    F --> G["Two independent logits"]
+    G --> H["Core extraction + video-level stitching"]
+    H --> I["Sigmoid + event decoding"]
+    I --> J["Hard cuts"]
+    I --> K["Gradual intervals"]
+```
 
-    RGB video frames
-          |
-    Shared spatial CNN
-          |
-    Frame embeddings and absolute embedding differences
-          |
-    Temporal feature fusion
-          |
-    Noncausal residual TCN
-          |
-    Independent hard-cut and gradual-transition logits
-          |
-    Core extraction and video-level stitching
-          |
-    Temporal event postprocessing
-          |
-    Shot boundaries
-
-| Architecture property | Initial candidate |
+| Component | Configuration |
 |---|---|
-| Input resolution | 64 x 36 RGB |
-| Temporal window | 256 frames |
-| Temporal core | 131 frames |
-| Frame embedding dimension | 128 |
-| Temporal feature dimension | 64 |
-| TCN dilations | 1, 2, 4, 8, 16 |
-| Raw-frame receptive field | 126 frames |
-| Trainable parameters | 183,474 (verified implementation) |
-| MAC per input window | 893,943,808 (analytical) |
+| Spatial encoder | Shared inverted-residual CNN, GroupNorm, global average pooling |
+| Temporal fusion | Frame embeddings + absolute adjacent-frame differences |
+| Temporal network | Five residual blocks, two kernel-3 convolutions per block |
+| Receptive field | 126 raw frames (125 fused feature positions) |
+| Temporal window | 256 frames = 63 left context + 131 core + 62 right context |
+| Classification | Independent hard-cut and gradual-transition logits |
+| Training loss | Masked, class-weighted BCE-with-logits |
 
-The two output channels represent independent hard-cut
-and gradual-transition logits. Training uses masked
-binary cross-entropy with logits.
+Intermediate masking isolates virtual frames. Only core outputs are retained and stitched, so increasing video length does not require the entire video to be held as model input. Full-sequence and chunked numerical equivalence was validated on synthetic sequences and a real development video.
 
-The initial architecture has been implemented in PyTorch.
-The actual trainable parameter count matches the analytical design.
+[Detailed architecture](docs/MODEL_ARCHITECTURE.md) · [Model implementation](src/shot_detection/models/lightweight_sbd.py) · [Frozen architecture](configs/model/lightweight_sbd_v1.json)
 
-Synthetic CPU and CUDA tests verified forward and backward
-execution, masked loss, virtual-frame isolation and numerical
-equivalence between full-sequence and stitched-window logits.
+## Benchmark
 
-Real-video development integration, optimizer updates, checkpoint
-resumption, smoke training and two bounded pilots have passed.
-Eight full epochs and validation-only event calibration have completed.
-The common official-test comparative benchmark, repeated development efficiency analysis and post-hoc error analysis are complete with reservations.
+### Detection accuracy
 
-See [Model architecture](docs/MODEL_ARCHITECTURE.md).
+**Official ClipShots test split:** 500 videos, 3,241,806 decoded frames and 7,204 valid reference transitions.
 
-## Comparative Evaluation
-
-The proposed architecture was evaluated against two
-established shot boundary detection approaches.
-
-| Method | Approach | Role |
-|--------|----------|------|
-| PySceneDetect | Classical content-based detection | Classical baseline |
-| TransNetV2 | Pretrained deep learning | Deep learning baseline |
-| Proposed model | Custom spatiotemporal deep learning | Project contribution |
-
-PySceneDetect and TransNetV2 are external methods used
-exclusively as comparative baselines.
-
-The proposed model has been implemented independently using
-PyTorch. Full training has completed on the established development split.
-
-## Dataset
-
-The project uses the ClipShots dataset.
-
-Official repository:
-
-https://github.com/Tangshitao/ClipShots
-
-The initial dataset audit identified the following annotation
-statistics:
-
-| Official split | Videos | Annotated frames |
-|----------------|-------:|-----------------:|
-| Train | 3,657 | 23,523,366 |
-| Only gradual | 1,760 | 5,907,246 |
-| Test | 500 | 3,241,806 |
-| Total | 5,917 | 32,672,418 |
-
-These values describe the locally audited annotation files.
-
-Physical integrity and full decoding have been verified for
-all 5916 nonempty source videos. One zero-byte training
-video is documented as unavailable.
-
-A deterministic development split contains 3273 training
-videos, 364 validation videos and 1752 supplemental candidates.
-
-All 500 official test videos have been preserved.
-
-The official test set will remain separate from model training,
-hyperparameter selection and threshold calibration.
-
-Dataset files are stored outside this repository.
-
-## Experimental Evaluation
-
-The experimental evaluation includes:
-
-- Precision, recall and F1-score.
-- Hard cut and gradual transition analysis.
-- Model parameter count.
-- Computational complexity.
-- Inference throughput and execution time.
-- GPU memory consumption.
-- Training and validation behavior.
-- Architecture ablation studies, where computationally feasible.
-
-The common evaluation protocol was frozen on development data
-before the official test benchmark. See [benchmark configuration](configs/evaluation/common_benchmark_v1.json).
-
-## Computing Environment
-
-Development and experimentation are performed on an HPC cluster
-using SLURM for resource allocation.
-
-The initial hardware audit verified access to an NVIDIA Tesla
-V100-SXM2 GPU with 32 GiB of VRAM.
-
-A dedicated sbd-torch environment uses Python 3.10.22
-and PyTorch 2.14.1+cu126.
-
-Native CUDA execution and complete synthetic model forward
-and backward passes have been verified on the V100.
-
-GPU acceleration was used for model training and neural inference.
-
-PySceneDetect retains its CPU-based execution.
-
-The software environments and hardware configurations are documented
-in the phase reports and [reproducibility guide](docs/REPRODUCIBILITY.md).
-
-## Repository Structure
-
-    .
-    |-- baselines/       External method integrations
-    |-- checkpoints/     Local model checkpoints
-    |-- configs/         Experiment configurations
-    |-- docs/            Technical documentation
-    |-- environments/    Software environment definitions
-    |-- experiments/     Experiment metadata
-    |-- logs/            Runtime and SLURM logs
-    |-- reports/         Scientific reports
-    |-- results/         Experimental results
-    |-- scripts/         Execution entry points
-    |-- slurm/           HPC job scripts
-    |-- src/             Custom model and supporting code
-    `-- tests/           Automated tests
-
-## Reproducibility
-
-The project aims to preserve:
-
-- Versioned source code and configurations.
-- Software dependency specifications.
-- Deterministic dataset manifests.
-- Random seeds.
-- Hardware and runtime metadata.
-- Training and evaluation metrics.
-- Documented experimental protocols.
-
-Large datasets, runtime artifacts and model checkpoints are
-excluded from Git version control. The frozen technical report and
-its explicitly identified source figures, presentation and speaker guides are intentional exceptions.
-
-## Project Status
-
-Phases 00-12 are completed, with documented reservations.
-Phase 13 additional ablations are deferred. Phases 14-19 are completed with reservations. The project deliverables are ready for discussion; the actual examination and timed rehearsal are not attested.
-
-The custom 183474-parameter PyTorch model completed eight full
-primary-development epochs from scratch on one V100: 81360
-optimizer updates. All 170 regression tests and 1620 event
-reference-equivalence cases passed. The best of epochs 6 and 8
-after 600 validation-only calibration combinations is epoch 8.
-
-| Validation event metric | Selected epoch 8 |
-|---|---:|
-| Hard-cut F1 | 85.77% |
-| Gradual-transition F1 | 58.77% |
-| Macro F1 | 72.27% |
-| Typed micro F1 | 81.13% |
-| Type-agnostic micro F1 | 83.20% |
-
-Hard threshold 0.9, gradual threshold 0.7, merge gap 2.
-See [trained candidate](configs/model/lightweight_sbd_trained_v1.json)
-and [Phase 12 report](docs/phases/12_full_training.md).
-Validation selection is not unbiased test performance.
-Gradual detection remains an open limitation. The author confirmed the instructor prerequisite and authorized the completed official benchmark.
-
-### Common validation comparison
-
-| Method | Hard F1 | Gradual F1 | Macro F1 | Typed micro F1 | Agnostic micro F1 |
+| Method | Hard-cut F1 | Gradual F1 | Macro F1 | Typed micro F1 | Type-agnostic micro F1 |
 |---|---:|---:|---:|---:|---:|
-| B01 | 75.78% | 0.00% | 37.89% | 68.78% | 73.72% |
-| B02 | 82.42% | 56.98% | 69.70% | 78.57% | 82.69% |
-| M01 | 85.77% | 58.77% | 72.27% | 81.13% | 83.20% |
+| PySceneDetect · B01 | 66.09% | 0.00% | 33.05% | 55.21% | 61.55% |
+| TransNetV2 · B02 | 68.79% | **63.40%** | 66.10% | 67.37% | 72.18% |
+| **Lightweight SBD · M01** | **79.66%** | 61.70% | **70.68%** | **73.73%** | **75.28%** |
 
-Validation-selected settings are frozen; these are not held-out test results. TransNetV2 at default threshold 0.5 achieves 84.33% agnostic F1.
+All methods used the same reference set and maximum-cardinality one-to-one inclusive-overlap event matching. The typed score requires matching transition types. Macro F1 equally weights hard-cut and gradual F1; micro F1 aggregates event counts. This project protocol is not necessarily identical to the published ClipShots evaluator.
 
-### Official test comparison
+All threshold and checkpoint selection was performed on the development-validation split. Five invalid test reference intervals were excluded under the predefined geometry rule; no test videos were excluded. The PySceneDetect baseline is configured as a hard-cut-only ContentDetector.
 
-| Method | Hard F1 | Gradual F1 | Macro F1 | Typed micro F1 | Agnostic micro F1 |
-|---|---:|---:|---:|---:|---:|
-| B01 PySceneDetect | 66.09% | 0.00% | 33.05% | 55.21% | 61.55% |
-| B02 TransNetV2 | 68.79% | 63.40% | 66.10% | 67.37% | 72.18% |
-| M01 Lightweight SBD | 79.66% | 61.70% | 70.68% | 73.73% | 75.28% |
+Lightweight SBD improves hard-cut F1 by **10.87 percentage points** relative to the calibrated TransNetV2 baseline. TransNetV2 retains a higher gradual-transition F1, an important limitation of the proposed model.
 
-500/500 official videos; fixed validation-selected settings; common project event evaluator. M01 leads hard, macro and both micro F1; B02 leads gradual F1. Phase 14 operational timing is preliminary; repeated Phase 15 development timing follows.
+[Official benchmark report](docs/phases/14_full_comparative_benchmark.md) · [Machine-readable results](docs/evidence/phase14/official_test/summary.json) · [Frozen protocol](configs/evaluation/common_benchmark_v1.json)
 
 ### Computational efficiency
 
-| Method | Device | Trainable parameters | Median FPS | Min-Max FPS | Typed test F1 |
-|---|---|---:|---:|---:|---:|
-| B01 PySceneDetect | CPU | 0 | 1,456.11 | 1,453.74-1,457.42 | 55.21% |
-| B02 TransNetV2 | V100 | 7,616,258 | 1,846.33 | 1,841.83-1,846.64 | 67.37% |
-| M01 Lightweight SBD | V100 | 183,474 | 2,784.97 | 2,776.34-2,787.98 | 73.73% |
+| Method | Device | Trainable parameters | Median FPS |
+|---|---|---:|---:|
+| PySceneDetect | CPU | 0 (non-neural) | 1,456.11 |
+| TransNetV2 | V100 | 7,616,258 | 1,846.33 |
+| **Lightweight SBD** | V100 | **183,474** | **2,784.97** |
 
-Timing uses 12 validation videos, three repetitions; F1 is from the separate official test. CPU B01 and V100 neural deployments differ. M01 has fewer trainable parameters and higher observed throughput, but its operational GPU allocator peak is larger than B02's.
+![Repeated computational efficiency measurements](docs/evidence/phase15/efficiency_comparison.png)
 
-- [Phase 15 report](docs/phases/15_computational_efficiency_analysis.md).
-- [Efficiency figure](docs/evidence/phase15/efficiency_comparison.png).
-- [Accuracy-throughput figure](docs/evidence/phase15/accuracy_efficiency.png).
+The neural methods were measured in the same V100 allocation. End-to-end timing includes decoding, inference and event conversion, not model loading or evaluation. CPU and GPU deployments are not equivalent hardware comparisons. The proposed model's operational GPU allocator peak was larger than TransNetV2's; fewer parameters do not imply lower peak inference memory.
 
-### Error analysis
+[Efficiency analysis](docs/phases/15_computational_efficiency_analysis.md) · [Detailed measurements](docs/evidence/phase15/summary.json)
 
-M01 reduces hard-cut false positives by 60.7% relative to B02 and detects 65.72% of 2-5-frame gradual references versus 31.44% for B02; gradual false positives remain a limitation. Six preselected AI-assisted visual reviews illustrate plausible, not causal, failure modes. No test tuning.
+## Training
 
-- [Phase 16 report](docs/phases/16_error_analysis.md).
-- [Gradual duration recall](docs/evidence/phase16/gradual_duration_recall.png).
+Training used 3,273 primary development-training videos and 364 separate validation videos. The 1,752 eligible supplemental candidates were not used for this run. The model was trained from scratch for eight full epochs on one V100 in approximately 22 hours.
 
-### Reproducibility and final validation
+| Optimizer | Batch size | Learning rate | Precision | Updates |
+|---|---:|---:|---|---:|
+| AdamW | 16 | 0.0003 | FP32 | 81,360 |
 
-The original archived metrics were reproduced, 195 unit tests and 1,620 reference equivalence cases passed, and the fixed validation-video replay had zero probability error. The environment and external artifact limitations are documented.
+![Training curves across eight epochs](docs/evidence/phase12/training_curves.png)
 
-- [Reproducibility guide](docs/REPRODUCIBILITY.md).
-- [Phase 17 report](docs/phases/17_reproducibility_and_final_validation.md).
+The final checkpoint (epoch 8) and event-decoding settings were selected from 600 validation-only combinations across epochs 6 and 8. The frozen hard/gradual thresholds are 0.9 and 0.7, with a gradual merge gap of two frames.
 
-### Technical report
+[Training report](docs/phases/12_full_training.md) · [Training configuration](configs/training/full_24h_v1.json) · [Selected model configuration](configs/model/lightweight_sbd_trained_v1.json)
 
-The English scientific report was reviewed and accepted by the project
-author on 2026-12-26. It preserves the frozen experimental results and
-explicitly distinguishes measured evidence from limitations.
+## Quick start
 
-- [Technical report (PDF)](reports/technical_report/lightweight_sbd_technical_report.pdf).
-- [Editable LaTeX source](reports/technical_report/main.tex).
-- [Build instructions](reports/technical_report/README.md).
-- [Phase 18 report](docs/phases/18_technical_report.md).
+### Exercise the architecture with synthetic input
 
-### Presentation and separate demonstration
+Use a compatible Python/PyTorch environment. The original implementation was validated with Python 3.10.22, PyTorch 2.14.1+cu126, NumPy 2.2.6 and OpenCV 4.12.0. See the [environment files](environments/) for the original specifications; a clean rebuild on arbitrary hardware has not been certified.
 
-The 14-slide presentation is archived with Italian speaker notes (14:10
-estimated, excluding the separate demonstration), the offline demo guide
-and technical-question preparation. The demo media remain outside Git.
-No new training, official test inference or calibration was performed.
+```bash
+git clone https://github.com/vincenzobucciero/lightweight-shot-boundary-detection.git
+cd lightweight-shot-boundary-detection
 
-- [Presentation (PPTX)](reports/presentation/lightweight_sbd_presentation.pptx).
-- [Speaker notes](reports/presentation/speaker_notes.md).
-- [Demonstration and preparation guide](reports/presentation/README.md).
-- [Phase 19 report](docs/phases/19_presentation_and_demonstration.md).
+# In the compatible environment of your choice:
+python -m pip install -e .
+```
 
-## Documentation
+```python
+import torch
+from shot_detection.models.lightweight_sbd import LightweightSBD
 
-Project documentation is maintained in the `docs/`
-directory, including:
+model = LightweightSBD().eval()
 
-- [Project context](docs/PROJECT_CONTEXT.md).
-- [Development roadmap](docs/ROADMAP.md).
-- [Technical decisions](docs/DECISIONS.md).
-- [Current project status](docs/STATUS.md).
-- [Phase 00 report](docs/phases/00_cluster_resource_audit.md).
-- [Phase 01 report](docs/phases/01_repository_initialization.md).
-- [Phase 02 report](docs/phases/02_state_of_the_art.md).
-- [Phase 03 report](docs/phases/03_dataset_acquisition.md).
-- [Phase 04 report](docs/phases/04_dataset_analysis.md).
-- [Phase 05 report](docs/phases/05_data_preprocessing.md).
-- [Phase 06 report](docs/phases/06_architecture_design.md).
-- [Phase 07 report](docs/phases/07_model_implementation.md).
-- [Phase 08 report](docs/phases/08_model_testing.md).
-- [Phase 09 report](docs/phases/09_training_pipeline.md).
-- [Phase 10 report](docs/phases/10_smoke_training.md).
-- [Phase 11 report](docs/phases/11_pilot_training.md).
-- [Phase 12 report](docs/phases/12_full_training.md).
-- [Phase 13 deferral](docs/phases/13_ablation_studies.md).
-- [Phase 14 report](docs/phases/14_full_comparative_benchmark.md).
-- [Complete model GPU validation evidence](docs/evidence/phase07/model_gpu_validation_36586.json).
-- [Model architecture](docs/MODEL_ARCHITECTURE.md).
-- [Dataset pipeline](configs/dataset/clipshots_pipeline_v1.json).
-- [Frozen experimental protocol](configs/evaluation/common_benchmark_v1.json).
+# One example sequence of eight RGB frames (B, T, C, H, W).
+frames = torch.zeros(1, 8, 3, 36, 64, dtype=torch.uint8)
+input_mask = torch.ones(1, 8, dtype=torch.bool)
+frame_indices = torch.arange(8).unsqueeze(0)
 
-## Author
+with torch.inference_mode():
+    logits = model(frames, input_mask, frame_indices)
+
+print(logits.shape)  # torch.Size([1, 8, 2])
+print(sum(p.numel() for p in model.parameters() if p.requires_grad))
+# 183474
+```
+
+This example uses **untrained weights** and demonstrates the model interface, not trained detection quality.
+
+### Reproduce the experiments
+
+Follow the [reproducibility guide](docs/REPRODUCIBILITY.md) for environments, dataset preparation, original Slurm workflows, checkpoints and the fixed validation-video demonstration. The original environment paths are documented as historical evidence, not universal installation paths.
+
+The repository does not bundle ClipShots videos, third-party model weights, the trained checkpoint or bulk runtime logs. The archived configurations and recovery manifest identify the required external materials. Full experimental replay requires access to those materials. The included demonstration procedure is a fixed validation replay, not an arbitrary-video inference CLI.
+
+## What the repository contains
+
+| Directory | Purpose |
+|---|---|
+| [src/shot_detection](src/shot_detection/) | Model, video processing, datasets, losses and event metrics |
+| [configs](configs/) | Frozen architecture, training and evaluation configurations |
+| [scripts](scripts/) | Data preparation, training, calibration and evaluation entrypoints |
+| [slurm](slurm/) | Cluster execution scripts |
+| [environments](environments/) | Original dependency specifications and inventories |
+| [tests](tests/) | Automated regression tests |
+| [docs](docs/) | Technical documentation, phase reports and compact experimental evidence |
+| [reports](reports/) | Scientific report, source files and presentation |
+
+The final archival audit passed **195 unit tests**, **1,620 decoder/reference equivalence cases** and an exact replay of the selected validation video's probabilities. Archived results were recomputed from the retained prediction artifacts within the project audit; full training was not repeated.
+
+## Limitations and future work
+
+- Gradual-transition detection remains challenging, particularly the false-positive rate.
+- Only one full training seed was evaluated; controlled architectural ablations were deferred.
+- Results are limited to ClipShots, the selected configurations and the common project evaluator.
+- The model is noncausal and targets offline video analysis rather than zero-lookahead streaming.
+- The archived environment and checkpoint dependencies limit out-of-the-box reproducibility on other machines.
+
+[Error analysis and qualitative review](docs/phases/16_error_analysis.md) · [Final validation](docs/phases/17_reproducibility_and_final_validation.md)
+
+## Read the work
+
+- [Scientific and technical report (PDF)](reports/technical_report/lightweight_sbd_technical_report.pdf)
+- [Project presentation (PPTX)](reports/presentation/lightweight_sbd_presentation.pptx)
+- [Reproducibility guide](docs/REPRODUCIBILITY.md)
+- [Technical decisions](docs/DECISIONS.md)
+- [Development roadmap and status](docs/STATUS.md)
+
+## Author and acknowledgments
 
 **Vincenzo Bucciero**
 
-Master's Degree in Machine Learning and Big Data
+MSc in Machine Learning & Big Data · University of Naples Parthenope
 
-University of Naples Parthenope
+Multimedia course project, 2026.
 
-Multimedia Course Project
+The original neural architecture and experimental implementation are the contribution of this project. The following external works provide the dataset and comparative baselines:
 
-## References
+- [ClipShots](https://github.com/Tangshitao/ClipShots) — dataset and original research.
+- [TransNetV2](https://github.com/soCzech/TransNetV2) — pretrained neural baseline ([MIT license](https://github.com/soCzech/TransNetV2/blob/master/LICENSE)).
+- [PySceneDetect](https://github.com/Breakthrough/PySceneDetect) — classical baseline ([BSD 3-Clause license](https://github.com/Breakthrough/PySceneDetect/blob/main/LICENSE)).
 
-- ClipShots: https://github.com/Tangshitao/ClipShots
-- PySceneDetect: https://github.com/Breakthrough/PySceneDetect
-- TransNetV2: https://github.com/soCzech/TransNetV2
+See the technical report for the full scientific references.
 
-Additional scientific references and design motivation
-are documented in the Phase 02 state-of-the-art report.
+## License
+
+The project's original source code and accompanying original documentation are released under the [MIT License](LICENSE). Third-party software, datasets, video content and third-party weights remain subject to their own respective licenses and rights. No rights to redistribute those external materials are granted by this repository.

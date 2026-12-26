@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this project and the relevant original dataset and baseline publications."
+title: "Lightweight Spatiotemporal Deep Learning for Video Shot Boundary Detection"
+type: software
+authors:
+  - family-names: Bucciero
+    given-names: Vincenzo
+    affiliation: "University of Naples Parthenope"
+repository-code: "https://github.com/vincenzobucciero/lightweight-shot-boundary-detection"
+license: MIT
