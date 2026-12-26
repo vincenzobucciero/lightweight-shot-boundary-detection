@@ -1,0 +1,8 @@
+test_corrupt_gzip_stream_fails (test_extract_clipshots.ExtractionTests) ... 
+gzip: stdin: invalid compressed data--crc error
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK

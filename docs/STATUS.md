@@ -5,12 +5,13 @@
 | Field | Value |
 |---|---|
 | Last update | 2026-12-25 |
-| Latest completed phase | 16 - Error Analysis |
-| Next planned phase | 17 - Reproducibility and Final Validation |
+| Latest completed phase | 17 - Reproducibility and Final Validation |
+| Next planned phase | 18 - Technical Report |
 | Phase 12 status | COMPLETED WITH RESERVATIONS |
 | Phase 14 status | COMPLETED WITH RESERVATIONS |
 | Phase 15 status | COMPLETED WITH RESERVATIONS |
 | Phase 16 status | COMPLETED WITH RESERVATIONS |
+| Phase 17 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | AUTHOR CONFIRMED APPLICABLE PREREQUISITE ON 2026-12-25 |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -41,7 +42,7 @@
 | 14 | Full Comparative Benchmark | COMPLETED WITH RESERVATIONS |
 | 15 | Computational Efficiency Analysis | COMPLETED WITH RESERVATIONS |
 | 16 | Error Analysis | COMPLETED WITH RESERVATIONS |
-| 17 | Reproducibility and Final Validation | PENDING |
+| 17 | Reproducibility and Final Validation | COMPLETED WITH RESERVATIONS |
 | 18 | Technical Report | PENDING |
 | 19 | Presentation and Demonstration | PENDING |
 
@@ -69,6 +70,10 @@
 | 16.2 | Duration, localization and unmatched geometry | COMPLETED |
 | 16.3 | Qualitative contact-sheet review and limitations | COMPLETED WITH RESERVATIONS |
 | 16.4 | Integrity, regression and documentation | COMPLETED |
+| 17.1 | Source, data, environment and experiment audit | COMPLETED |
+| 17.2 | Regression and reference equivalence | COMPLETED |
+| 17.3 | Deterministic validation video demonstration | COMPLETED |
+| 17.4 | Recovery guide, evidence and reservations | COMPLETED WITH RESERVATIONS |
 
 Training job 36684 completed 81360 updates over eight epochs.
 Validation capture 36806 and calibration 36814 passed.
@@ -492,6 +497,10 @@ M01 reduces hard-cut false positives by 60.7% relative to B02 and detects 65.72%
 
 See [Phase 16 report](phases/16_error_analysis.md).
 
+### Phase 17 final validation
+
+195 unit tests and 1,620 reference cases passed; archived official metrics and diagnostic results reproduced. The predetermined validation-video replay has zero maximum probability error, and event coordinates exactly match the archive. No new training or test inference. See [reproducibility instructions](REPRODUCIBILITY.md).
+
 ## 5. Development Environment
 
 Development interface:
@@ -620,10 +629,10 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Proceed to Phase 17 - Reproducibility and Final Validation, following its existing roadmap.
-2. Preserve the frozen model, official test results, and Phase 13 deferral.
-3. Reuse verified accuracy, efficiency and error-analysis evidence without test tuning.
-4. Retain all documented reservations and instructor-approval prerequisites.
+1. Proceed to Phase 18 - Technical Report, following the original roadmap.
+2. Preserve the frozen model and official benchmark results; report documented reservations.
+3. Reuse the Phase 17 reproducibility evidence and demonstration for Phase 19.
+4. Preserve Phase 13 deferral and instructor-approval prerequisites.
 
 ## 10. Resume Instructions
 

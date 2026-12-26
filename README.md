@@ -223,7 +223,7 @@ excluded from Git version control.
 ## Project Status
 
 Phases 00-12 are completed, with documented reservations.
-Phase 13 additional ablations are deferred. Phases 14-16 are completed with reservations; Phase 17 is next (Reproducibility and Final Validation).
+Phase 13 additional ablations are deferred. Phases 14-17 are completed with reservations; Phase 18 (Technical Report) is next.
 
 The custom 183474-parameter PyTorch model completed eight full
 primary-development epochs from scratch on one V100: 81360
@@ -285,6 +285,13 @@ M01 reduces hard-cut false positives by 60.7% relative to B02 and detects 65.72%
 
 - [Phase 16 report](docs/phases/16_error_analysis.md).
 - [Gradual duration recall](docs/evidence/phase16/gradual_duration_recall.png).
+
+### Reproducibility and final validation
+
+The original archived metrics were reproduced, 195 unit tests and 1,620 reference equivalence cases passed, and the fixed validation-video replay had zero probability error. The environment and external artifact limitations are documented.
+
+- [Reproducibility guide](docs/REPRODUCIBILITY.md).
+- [Phase 17 report](docs/phases/17_reproducibility_and_final_validation.md).
 
 ## Documentation
 

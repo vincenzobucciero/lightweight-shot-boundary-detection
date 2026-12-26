@@ -753,6 +753,8 @@ Completion criteria:
 
 ### Phase 17 - Reproducibility and Final Validation
 
+Completed with reservations: archive integrity, regression suite and exact validation-video inference replay; see [Phase 17 report](phases/17_reproducibility_and_final_validation.md).
+
 Objective:
 
 Verify the consistency and reproducibility of the

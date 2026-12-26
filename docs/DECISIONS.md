@@ -153,6 +153,9 @@ its standard CPU-based execution.
 | D104 | Perform post-hoc error analysis exclusively on the frozen benchmark archives with unchanged one-to-one matching and no new inference or test-based tuning | CONFIRMED |
 | D105 | Report paired reference outcomes, gradual duration bins, per-video distributions, conditional localization and unmatched geometric categories as descriptive diagnostics | CONFIRMED |
 | D106 | Document six deterministic AI-assisted visual examples with explicit uncertainty; retain reference labels and preserve raw review materials outside Git | CONFIRMED |
+| D107 | Validate source, data manifests, environment inventories and archived results without repeating full training or official-test inference | CONFIRMED |
+| D108 | Use the predetermined Phase 08 validation video for frozen-model inference replay and a silent frame-indexed demonstration; preserve exact event and probability agreement | CONFIRMED |
+| D109 | Archive the final validation evidence and external-artifact recovery instructions with explicit limits on clean environment rebuilding, full payload rehash and retraining reproducibility | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -484,6 +487,13 @@ The six selected examples illustrate potential limitations, not causal proof
 or estimates of visual failure prevalence. Reference labels, trained weights,
 and official benchmark settings remain unchanged.
 
+### 4.20 Reproducibility and Final Validation
+
+D107-D109 preserve the original experimental artifacts and distinguish
+reproduced archive metrics and one exact inference replay from a new full
+training run or independent environment rebuild. The frozen official benchmark
+remains unchanged and no test-based tuning is permitted.
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -494,4 +504,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D107.
+The next available decision identifier is D110.

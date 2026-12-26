@@ -1,0 +1,121 @@
+{
+  "filename": "z6sDFFmSosetVMI1Jn4NVQ__.mp4",
+  "frames": 1128,
+  "id": "v0356",
+  "predictions": [
+    {
+      "begin": 63,
+      "confidence": 0.9570097923278809,
+      "end": 64,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 125,
+      "confidence": 0.9925959706306458,
+      "end": 126,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 191,
+      "confidence": 0.9791402816772461,
+      "end": 192,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 360,
+      "confidence": 0.9413016438484192,
+      "end": 361,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 423,
+      "confidence": 0.9858312606811523,
+      "end": 424,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 457,
+      "confidence": 0.9913410544395447,
+      "end": 458,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 532,
+      "confidence": 0.9853804707527161,
+      "end": 533,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 559,
+      "confidence": 0.9850093126296997,
+      "end": 560,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 617,
+      "confidence": 0.9794476628303528,
+      "end": 618,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 667,
+      "confidence": 0.9857254028320312,
+      "end": 668,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 750,
+      "confidence": 0.9374425411224365,
+      "end": 751,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 873,
+      "confidence": 0.9659463167190552,
+      "end": 874,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 904,
+      "confidence": 0.9817869663238525,
+      "end": 905,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 931,
+      "confidence": 0.9500410556793213,
+      "end": 932,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 957,
+      "confidence": 0.9541898965835571,
+      "end": 958,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 1009,
+      "confidence": 0.9537471532821655,
+      "end": 1010,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 1071,
+      "confidence": 0.9578831195831299,
+      "end": 1072,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 1102,
+      "confidence": 0.9843729734420776,
+      "end": 1103,
+      "type": "hard_cut"
+    },
+    {
+      "begin": 1117,
+      "confidence": 0.9824342131614685,
+      "end": 1118,
+      "type": "hard_cut"
+    }
+  ]
+}

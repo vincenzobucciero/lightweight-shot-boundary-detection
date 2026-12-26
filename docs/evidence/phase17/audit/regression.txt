@@ -1,0 +1,7 @@
+
+gzip: stdin: invalid compressed data--crc error
+----------------------------------------------------------------------
+Ran 195 tests in 0.520s
+
+OK
+PASS: production/reference equivalence across 1620 cases
