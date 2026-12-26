@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor,tikz,caption,hyperref,fancyhdr}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\definecolor{ink}{HTML}{203543}
+\definecolor{teal}{HTML}{117A83}
+\definecolor{soft}{HTML}{E5F2F1}
+\definecolor{orange}{HTML}{DC8A38}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Lightweight Spatiotemporal Deep Learning for Video Shot Boundary Detection},pdfauthor={Vincenzo Bucciero}}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{ink} Lightweight Shot Boundary Detection}
+\rhead{\small\color{ink} Multimedia}
+\cfoot{\small\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\method}{Lightweight SBD}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{teal}\bfseries UNIVERSITY OF NAPLES PARTHENOPE \hfill MULTIMEDIA PROJECT}\par
+\vspace{9mm}
+{\huge\bfseries\color{ink} Lightweight Spatiotemporal Deep Learning for Video Shot Boundary Detection\par}
+\vspace{5mm}
+{\large Vincenzo Bucciero\par}
+MSc in Machine Learning and Big Data\\
+Multimedia -- Prof. Francesco Camastra\\
+26 December 2026
+\vspace{5mm}
+
+\begin{abstract}
+Shot boundary detection divides a video into physically coherent shots by identifying abrupt cuts and gradual editorial transitions. This project investigates whether a compact neural architecture can provide a useful accuracy--efficiency trade-off without relying on either a fixed handcrafted discontinuity function or a large pretrained video network. The proposed detector combines a shared two-dimensional spatial encoder, explicit differences between adjacent learned embeddings, and a residual noncausal temporal convolutional network. It produces independent hard-cut and gradual-transition logits and reconstructs event intervals from stitched video-level predictions. The model contains 183,474 trainable parameters and was trained from scratch for eight epochs on a video-disjoint development partition of the local ClipShots release. With checkpoint and thresholds selected solely on validation data, the detector attained 73.73\% typed event micro F1 on all 500 official test videos, versus 67.37\% for the calibrated pretrained TransNetV2 baseline and 55.21\% for PySceneDetect ContentDetector. Its hard-cut F1 was 79.66\%, while gradual-transition F1 (61.70\%) remained below TransNetV2 (63.40\%). On a separate repeated twelve-video development timing sample, the proposed pipeline reached 2,785 frames/s on a Tesla V100, approximately 1.51 times the TransNetV2 throughput under the tested configurations. These findings support the feasibility of the implemented lightweight design within the stated protocol; they do not establish state-of-the-art performance or isolate the effects of individual architectural components.
+\end{abstract}
+\vspace{2mm}
+\textbf{Keywords:} shot boundary detection, video segmentation, ClipShots, temporal convolution, depthwise convolution, multimedia retrieval.
+
+\vfill
+{\small\color{ink} Experimental evidence is drawn from the repository snapshot \code{a7aac270} (Phase 17). Results follow the project's frozen evaluation convention. The manuscript was prepared with AI-assisted drafting and is intended for author review.}
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Video contains extensive temporal redundancy, yet its editorial structure is not generally explicit in the decoded pixel stream. Detecting where one shot ends and another begins is an important preprocessing problem for content-based video retrieval, indexing, summarization and subsequent semantic analysis. An effective shot boundary detector must distinguish editing operations from visually similar changes due to camera motion, occlusion, flashes and exposure variation. Abrupt transitions can be localized at adjacent-frame boundaries, while gradual transitions require recognition of an extended pattern and estimation of its temporal extent.
+
+Classical detectors are attractive because they are interpretable and inexpensive, but a fixed dissimilarity measure can confuse appearance change with editing. Learned detectors can exploit spatial representations and temporal context, at the cost of training and inference resources. This motivates the research question of this project: \emph{Can a lightweight spatiotemporal model trained on annotated video achieve competitive event detection and practical computational efficiency?}
+
+The original contribution is an independently implemented and trained PyTorch detector, denoted M01, rather than a wrapper around existing methods. Its design uses factorized spatial and temporal processing, explicit adjacent-embedding differences and two class-specific output channels. Its comparison with PySceneDetect (B01) and pretrained TransNetV2 (B02) quantifies the trade-off under a shared event matcher and frozen settings. The project contributes the following:
+\begin{itemize}
+\item A compact end-to-end trainable architecture with a mathematically derived temporal receptive field and boundary-consistent window reconstruction.
+\item A deterministic video-level partition and masked supervision pipeline for a real annotated video collection, with explicit handling of invalid and partial annotations.
+\item A controlled validation-only selection procedure, a comparative evaluation on all 500 official test videos, repeated deployment timing and post-hoc error analysis.
+\end{itemize}
+The architectural principles are inspired by prior literature; the work is an original engineering and experimental contribution, not a claim that depthwise convolution, temporal convolution or feature differencing are novel primitives.
+
+\section{Multimedia context}
+A digital video is a sequence of frames $I_0,\ldots,I_{N-1}$, typically compressed for storage or transmission and decoded into presentation order for visual analysis. A physical shot is a coherent, contiguous sequence from a camera or editing operation. A logical scene may contain multiple shots linked by narrative content. SBD addresses the physical segmentation problem, not logical scene recognition, action recognition or semantic understanding.
+
+A general discontinuity detector compares representations of frames separated by $L$ positions:
+\begin{equation}
+D_t = d\bigl(\phi(I_t),\phi(I_{t-L})\bigr),\qquad
+D_t\geq \tau \Rightarrow \text{candidate transition}.
+\end{equation}
+Pixel-based measures retain spatial correspondence but are sensitive to displacement; block-based comparisons add local structure; histogram measures reduce sensitivity to position at the expense of spatial arrangement. These concepts recur in the Multimedia course material \cite{course}. In a hard cut the discontinuity tends to be localized; in a dissolve, fade or wipe it may be distributed across several adjacent frames. Neither a large $D_t$ nor high visual similarity is sufficient to determine editing reliably. The proposed network learns the representation $\phi$ and the temporal decision function, while keeping an explicit representation of the adjacent-frame discontinuity.
+
+Detected event indices can support video indexing, shot-wise retrieval and keyframe extraction downstream. Those applications motivate the task; the evaluated system does not implement a retrieval engine or keyframe selection. It processes RGB visual information only, not audio or text.
+
+\section{Related work}
+Early learning-based work illustrates the importance of capturing temporal patterns while limiting redundant computation. Gygli's fully convolutional detector \cite{gygli} uses a compact spatiotemporal network and synthetic transitions, demonstrating a dense-prediction alternative to sliding a separate classifier over each candidate boundary. DeepSBD \cite{deep} instead uses a C3D-derived segment classifier, synthetic training material, hard-negative bootstrapping and post-processing. These studies motivate explicit temporal context and discriminative negatives.
+
+Tang et al. introduced ClipShots and a structured detector with a lightweight candidate filtering stage followed by dedicated cut classification and gradual interval localization \cite{clipshots}. Their separation of the two event families is especially relevant: sudden and gradual transitions encode different kinds of evidence. Their published dataset counts and metrics are not assumed to describe the local release used here.
+
+TransNet \cite{transnet} employs dilated three-dimensional convolutions to increase temporal context. TransNetV2 \cite{transnetv2} extends the approach with learned feature and color-histogram similarity and separate training targets, providing a strong pretrained comparison. We retain its original prediction-to-scene routine instead of integrating it into M01. PySceneDetect \cite{pyscene} provides the classical reference based on HSV appearance changes.
+
+For M01, MobileNetV2's inverted residual and linear bottleneck architecture \cite{mobile} motivates the spatial encoder; the residual dilated temporal convolution design of Bai et al. \cite{tcn} motivates the sequence model. Unlike a generic causal TCN, the proposed implementation is noncausal because offline input permits both preceding and following frames. The combination is a design hypothesis: the independent contribution of each component remains unmeasured without ablations.
+
+\section{Dataset and supervision}
+\subsection{Local ClipShots inventory and partition}
+ClipShots contains online videos with challenging real-world transitions \cite{clipshots,cliprepo}. The acquired release contained 5,917 video records: 3,657 in the official training source, 1,760 in the supplemental \code{only\_gradual} source, and 500 in the official test source. A strict decode and integrity audit verified 5,916 nonempty videos. One source-training member was empty. Exact-content duplicate handling excluded 16 conflicting records and 11 redundant records; the official test membership was preserved. The resulting role distribution is in Table~\ref{tab:data}.
+
+\begin{table}[htbp]\centering
+\caption{Audited local inventory after duplicate and availability checks. Active roles contain 5,889 videos.}\label{tab:data}
+\begin{tabular}{lrrl}
+\toprule
+Role & Videos & Decoded frames & Usage\\
+\midrule
+Training & 3,273 & 21,108,285 & Model fitting\\
+Validation & 364 & 2,341,034 & Model/threshold selection\\
+Supplemental & 1,752 & 5,871,911 & Reserved, not used\\
+Official test & 500 & 3,241,806 & Final comparison\\
+Excluded & 28 & -- & 16 conflict, 11 redundant, 1 empty\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The development partition is deterministic and video-disjoint. From the 3,637 eligible primary training videos, approximately 10\% (364) are selected for validation, stratified by the presence of valid hard cuts and gradual transitions, using seed 42 and deterministic hash ranking. Windows from a given video cannot cross roles. Exact duplicates were addressed, but visual near-duplicates were not exhaustively identified. The official test set was not used for model selection.
+
+The original ClipShots paper reports 3,539 training videos and 500 test videos, with different event totals \cite{clipshots}. Consequently, the local manifests govern this study. Five invalid geometric reference events were excluded from the final test scoring; all test videos were retained. No test annotation was repaired or relabeled.
+
+\subsection{Frame geometry and targets}
+All frames are decoded in presentation order without temporal subsampling. For M01, a display-aspect-ratio-aware letterbox transforms each image to $64\times36$ RGB pixels with black padding. The model receives unsigned eight-bit frames and normalizes to float32 $[0,1]$. The low resolution reduces cost but may remove fine spatial details. The index sequence is retained independently of playback timing.
+
+An annotation is a zero-based closed interval $[b,e]$ with $0\leq b<e<N$. Its type is determined by interval width: $e-b=1$ for hard cuts and $e-b>1$ for gradual transitions. Let $y_{t,c}\in\{0,1\}$ denote a target on arrival frame $t$ for channel $c\in\{h,g\}$. A hard cut marks $y_{e,h}=1$; a gradual transition marks $y_{t,g}=1$ for $b<t\leq e$. Frame zero has no prior frame and is not supervised. Invalid annotations induce a conservative mask over the clipped interval between their endpoints including the subsequent position, rather than being converted to negatives. Supervision is restricted to real, uniquely assigned core positions, and invalid-region masking takes precedence over positives.
+
+The main training and validation sources use reference-based supervision: unmarked valid positions are negatives under the available annotations. The supplemental source contains partial labels, so its unmarked positions cannot be treated as reliable negatives. A positive-only interface was designed and tested, but supplemental data were not included in the reported training. This avoids silently introducing a different negative-label policy.
+
+\section{Proposed architecture}
+\label{sec:model}
+M01 maps a tensor $X\in\mathbb{R}^{B\times T\times 3\times36\times64}$ to raw logits $Z\in\mathbb{R}^{B\times T\times2}$. The core forward path is shown in Figure~\ref{fig:arch}; the same spatial encoder is applied to each frame independently before temporal processing. It uses no pretrained backbone or baseline predictions.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}, box/.style={draw=teal,fill=soft,rounded corners=2pt,align=center,minimum height=1.13cm,inner sep=5pt}, arr/.style={-{Stealth[length=2.2mm]},thick,draw=ink}]
+\node[box,text width=2.55cm] (in) at (0,0) {RGB frames\\$T\times3\times36\times64$};
+\node[box,text width=2.55cm] (cnn) at (3.3,0) {Shared 2D CNN\\GAP + linear};
+\node[box,text width=2.55cm] (emb) at (6.6,0) {Embeddings\\$T\times128$};
+\node[box,text width=2.55cm] (diff) at (9.9,0) {Adjacent change\\$|e_t-e_{t-1}|$};
+\draw[arr] (in)--(cnn); \draw[arr] (cnn)--(emb); \draw[arr] (emb)--(diff);
+\node[box,text width=2.75cm] (fuse) at (9.9,-2.05) {Concatenate + project\\$T\times256\to T\times64$};
+\node[box,text width=2.7cm] (tcn) at (6.55,-2.05) {Residual TCN\\$d=1,2,4,8,16$};
+\node[box,text width=2.55cm] (head) at (3.3,-2.05) {Linear head\\$T\times2$ logits};
+\node[box,text width=2.55cm,fill=white] (out) at (0,-2.05) {Sigmoid, stitch\\decode events};
+\draw[arr] (diff)--(fuse); \draw[arr] (emb.south) -- ++(0,-.37) -| ([xshift=-.55cm]fuse.north);
+\draw[arr] (fuse)--(tcn);\draw[arr] (tcn)--(head);\draw[arr] (head)--(out);
+\node[font=\footnotesize,color=ink,align=center] at (4.95,-3.02) {Frame-local normalization; temporal validity mask at every stage; independent hard and gradual channels.};
+\end{tikzpicture}
+\caption{Proposed forward and inference pipeline, with batch dimension omitted. Sigmoid converts logits to scores; event decoding is applied only after stitching.}\label{fig:arch}
+\end{figure}
+
+\subsection{Frame-local spatial encoder}
+The stem maps RGB to 16 channels using a $3\times3$ convolution (stride 2, padding 1), GroupNorm with eight groups and ReLU6. Five inverted residual blocks expand the input channels by a factor of two, apply a $3\times3$ depthwise convolution, then project with a $1\times1$ convolution. GroupNorm follows the convolutions; ReLU6 follows expansion and depthwise stages, but not the linear projection. Residual connections are used only when stride is one and input and output channels match. This construction follows the efficient spatial principles of MobileNetV2 without using its pretrained weights \cite{mobile}.
+
+For a standard convolution with $C_{in}$ inputs and $C_{out}$ outputs, a $k\times k$ kernel uses $k^2C_{in}C_{out}$ weights. Depthwise convolution instead uses $k^2C_{in}$ weights, with pointwise mixing costing $C_{in}C_{out}$; expansion and normalization incur additional costs. The separation is especially useful when the spatial stage is repeated over every frame.
+
+\begin{table}[htbp]\centering
+\caption{Spatial encoder geometry and convolution/linear kernel weights. Normalization parameters are excluded from the last column.}\label{tab:spatial}
+\begin{tabular}{lrrrr}
+\toprule
+Stage & Expansion & Stride & Output $(C,H,W)$ & Weights\\
+\midrule
+Stem & -- & 2 & $(16,18,32)$ & 432\\
+Block 1 & 2 & 1 & $(16,18,32)$ & 1,312\\
+Block 2 & 2 & 2 & $(32,9,16)$ & 1,824\\
+Block 3 & 2 & 1 & $(32,9,16)$ & 4,672\\
+Block 4 & 2 & 2 & $(64,5,8)$ & 6,720\\
+Block 5 & 2 & 1 & $(64,5,8)$ & 17,536\\
+Global average pooling & -- & -- & $(64,1,1)$ & 0\\
+Linear + LayerNorm & -- & -- & $128$ & 8,192\\
+\midrule
+Total kernel weights & & & & 40,688\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Global average pooling removes the remaining spatial dimensions. A bias-free $64\to128$ linear projection and LayerNorm produce embedding $e_t\in\mathbb{R}^{128}$. Including affine normalization yields 42,672 trainable spatial parameters. GroupNorm is applied independently per frame; there are no temporal batch statistics that would make an embedding depend on other window frames.
+
+\subsection{Temporal change fusion}
+The network explicitly retains both appearance and learned discontinuity. Let $m_t$ be the validity indicator and $i_t$ the original frame index. Define
+\begin{equation}
+d_t=\begin{cases}
+|e_t-e_{t-1}| & m_tm_{t-1}=1,\ i_t=i_{t-1}+1,\\
+\mathbf{0} & \text{otherwise}.
+\end{cases}
+\end{equation}
+The first local position, first video frame and virtual frames have zero differences; no difference is computed across videos or nonconsecutive indices. Concatenation is followed by a learned bias-free projection, channel-wise LayerNorm at each time step and ReLU6:
+\begin{equation}
+u_t=m_t\,\operatorname{ReLU6}\bigl(\operatorname{LN}(W_f[e_t;d_t])\bigr),
+\quad W_f\in\mathbb{R}^{64\times256}.
+\end{equation}
+This stage has 16,512 trainable parameters. Unlike thresholding a histogram distance directly, the temporal classifier can learn which changes are relevant in context.
+
+\subsection{Residual temporal network and receptive field}
+Five same-length noncausal residual blocks use two bias-free $1$D convolutions each, with 64 input and output channels, kernel size 3, dilations $d\in\{1,2,4,8,16\}$ and symmetric padding $d$. Each convolution is followed by per-position LayerNorm; ReLU6 is applied after the first stage and after residual addition. Let $M$ denote multiplication by the temporal validity mask, $C_d^{(j)}$ the $j$th convolution in the block:
+\begin{align}
+a &= M\,\operatorname{ReLU6}(\operatorname{LN}(C_d^{(1)}(Mx))),\\
+b &= M\,\operatorname{LN}(C_d^{(2)}(a)),\\
+x' &= M\,\operatorname{ReLU6}(Mx+b).
+\end{align}
+The TCN has 124,160 trainable parameters, 24,832 per block. Two length-three convolutions at dilation $d$ increase the feature receptive field by $4d$. The final feature receptive field is therefore
+\begin{equation}
+R=1+4(1+2+4+8+16)=125.
+\end{equation}
+Its offsets are $[-62,62]$. Since the explicit difference consumes one additional preceding frame, the raw-frame span becomes $[-63,62]$, or 126 frames. The linear classification head projects each time step from 64 to two logits (130 parameters including bias). Sigmoid is applied independently to each channel; the logits are not a three-class softmax.
+
+\subsection{Windowing without boundary contamination}
+A 256-position input window emits up to 131 disjoint core positions, with 63 positions of left and 62 of right context. The partition satisfies $63+131+62=256$ and ensures every core output has its entire raw-frame receptive field, except genuine video boundaries where absent context is zero. Every real core frame appears exactly once. Virtual pixels and embeddings are isolated; masking after each convolution and residual stage is essential because affine normalization and temporal propagation could otherwise create spurious artificial-border activations.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=.045cm,y=1cm, every node/.style={font=\small}]
+\fill[gray!20] (0,0) rectangle (63,.65);
+\fill[teal!25] (63,0) rectangle (194,.65);
+\fill[gray!20] (194,0) rectangle (256,.65);
+\draw[ink] (0,0) rectangle (256,.65);\draw (63,0)--(63,.65);\draw (194,0)--(194,.65);
+\node[align=center] at (31.5,.325) {Left\\63};
+\node[align=center] at (128.5,.325) {Emitted core: 131 frames};
+\node[align=center] at (225,.325) {Right\\62};
+\draw[<->,thick,teal] (0,-.22)--node[below]{256 input positions}(256,-.22);
+\draw[<->,thick,ink] (63,1)--node[above]{Core positions only: supervision and stitching}(194,1);
+\end{tikzpicture}
+\caption{Temporal partition. Context provides computation but is not emitted twice; at a true video edge the virtual positions are masked.}\label{fig:window}
+\end{figure}
+The NumPy reference and actual PyTorch model were checked for full/chunked equivalence. On eight synthetic GPU sequence lengths from 1 to 1,024 frames the maximum absolute difference was at most $1.91\times10^{-6}$. A real 1,128-frame validation video exhibited exact numerical agreement in the recorded comparison. These tests establish temporal consistency for the checked cases, not predictive accuracy.
+
+\section{Implementation and training methodology}
+\subsection{Masked weighted binary objective}
+For independent logits $z_{t,c}$, targets $y_{t,c}$ and supervised mask $s_{t,c}$, the numerically stable weighted binary cross-entropy can be written as
+\begin{equation}
+\ell_{t,c}=(1-y_{t,c})\log(1+e^{z_{t,c}})+w_c y_{t,c}\log(1+e^{-z_{t,c}}).
+\end{equation}
+Let $n_c=\sum_{b,t}s_{b,t,c}$ and $\mathcal A=\{c:n_c>0\}$. The reduction is
+\begin{equation}
+\mathcal L=\frac{1}{|\mathcal A|}\sum_{c\in\mathcal A}\frac{\sum_{b,t:s_{b,t,c}=1}\ell_{b,t,c}}{n_c}.
+\end{equation}
+Only supervised values enter BCE evaluation, preventing a masked nonfinite value from contaminating the loss. All-masked batches return no loss and skip optimizer updates. The active-channel mean prevents an inactive class from diluting a supervised channel. To mitigate severe imbalance, positive weights are fixed from the development training inventory, using $w_c=\sqrt{N_c^-/N_c^+}$ rather than the full inverse prevalence ratio. The resulting weights are $w_h=14.1925$ (104,250 positive, 20,998,749 negative positions), $w_g=7.5228$ (366,415 positive, 20,736,584 negative positions). These are initial design choices, not calibrated posterior probabilities.
+
+\subsection{Software and optimization}
+The code is organized as a Python package with separate data, model, training, inference and evaluation components. FFmpeg/FFprobe perform multimedia decoding and metadata inspection, NumPy implements deterministic window planning and collation, OpenCV supplies image operations, and PyTorch provides trainable modules and automatic differentiation. Checksum-verified configuration loading ties the runtime model to its architecture specification. The training runner preserves optimizer state, epoch/cursor, random state, membership and aggregate metrics in checkpoints and records structured experiment events; interrupted smoke training was resumed successfully.
+
+The course cluster executes computation via SLURM. The primary environment uses Python 3.10.22, PyTorch 2.14.1+cu126, NumPy 2.2.6 and OpenCV 4.12.0. GPU checks verified native Volta support on a Tesla V100-SXM2-32GB. TransNetV2 uses a separate TensorFlow 2.15.1 GPU runtime, validated against a CPU reference. Existing environments and external baseline commits were preserved.
+
+\begin{table}[htbp]\centering
+\caption{Full training configuration (one V100; configuration \code{full\_24h\_v1.json}).}\label{tab:train}
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+Setting & Value\\
+\midrule
+Initialization & Random, from scratch; seed 42\\
+Epochs, batch & 8; 16 windows; deterministic execution\\
+Optimizer & AdamW; learning rate $3\times10^{-4}$ constant; weight decay $10^{-4}$\\
+Precision, clipping & FP32; gradient norm clipped at 1.0\\
+Training role & Exhaustive supervised primary windows; shuffled video order\\
+Validation role & Exhaustive fixed validation windows; no parameter updates\\
+Training membership & 162,717 windows per epoch (8 unusable indexed windows omitted); 21,107,237 core frames\\
+Validation membership & 18,049 windows; 2,341,034 core frames\\
+Checkpointing & Every 250 batches and every epoch; resume supported\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Before full training, synthetic forward/backward tests checked gradients and masking. A five-video real-data integration verified the data--model interface and checkpoint restoration. The initial ten-epoch smoke run used only six training windows and eleven validation windows; fixed-threshold F1 remained zero after 20 updates. A separate fixed-batch optimization sanity check reached F1 of 1 for both channels and loss $1.45\times10^{-4}$ after 200 steps, showing that the implementation could fit that particular small sample, not that it generalized. Two development pilots explored the practical training setup; early gradual detection was poor and an alternative configuration performed worse. These diagnostics justified retaining the initial configuration and allocating full training time rather than optimizing on the test set.
+
+\section{Experimental methodology}
+\subsection{Event reconstruction and calibration}
+After per-video stitching, scores $p_{t,c}=\sigma(z_{t,c})$ are thresholded independently, excluding frame zero. Consecutive hard-positive runs yield their maximum-score arrival frame $k$ (earliest on ties) and interval $[k-1,k]$. Consecutive gradual-positive runs are merged across at most $g$ intervening frames, then split at any selected hard arrival. Remaining gradual runs of at least two arrivals $[r,s]$ yield $[r-1,s]$. This mapping allows shared endpoints but forbids interior overlap. Confidence is the hard peak score or mean gradual score over the emitted arrivals.
+
+Two candidate checkpoints were compared: epoch 6, with minimum validation loss, and epoch 8, with the strongest fixed-threshold validation frame-F1 candidate. The validation grid comprised 600 combinations of checkpoint, thresholds and merge gap. The selection objective was mean hard and gradual \emph{event} F1. The selected checkpoint was epoch 8, with $\tau_h=0.9$, $\tau_g=0.7$ and $g=2$. These settings were frozen before official test inference; the selected checkpoint was authenticated by SHA-256. Validation metrics reflect selection on the same split and are not unbiased test estimates.
+
+\subsection{Comparison methods and common protocol}
+\begin{table}[htbp]\centering
+\caption{Frozen deployment settings. Baselines operate using their respective native prediction interfaces.}\label{tab:baseline}
+\begin{tabularx}{\linewidth}{l X X}
+\toprule
+ID & Detector & Frozen settings\\
+\midrule
+B01 & PySceneDetect ContentDetector 0.7.3-dev0; mean HSV change, no edge weighting & Threshold 35; 15-frame minimum scene length, original MERGE flash filter; hard-only events\\
+B02 & TransNetV2, original pretrained weights; TensorFlow & Single-frame predictions to scenes, threshold $>0.2$; RGB $48\times27$, 100-frame windows with 50 emitted positions; type derived from interval width\\
+M01 & Proposed architecture, trained from scratch & Epoch 8; hard $\geq0.9$, gradual $\geq0.7$; gap 2; 256/131 window geometry\\
+\bottomrule
+\end{tabularx}
+\end{table}
+B01 and B02 thresholds were selected on the development validation role, not the test set. B01 cannot explicitly emit gradual events under its declared interface; B02 types are inferred from temporal width rather than from independent class logits. The comparison evaluates the deployed methods, not matched training regimes: M01 is locally trained, B02 is externally pretrained, and B01 is non-neural. Possible overlap between prior external training data and the local release is not established.
+
+The frozen common benchmark uses deterministic maximum-cardinality one-to-one assignment per video. A predicted interval $[b_p,e_p]$ can match a reference $[b_r,e_r]$ when
+\begin{equation}
+\max(b_p,b_r)\leq\min(e_p,e_r)
+\end{equation}
+and, for typed metrics, both have the same type. Each matched pair contributes one true positive; unmatched predictions and references contribute FP and FN respectively. Type-agnostic evaluation omits the type constraint. Inclusive overlap (including shared endpoints) is relatively permissive: it measures detection, not strict localization, and does not impose an IoU threshold or a fixed frame tolerance. Invalid reference geometry is excluded and all valid predictions are counted. The protocol is explicit and common across methods; it is not asserted equivalent to the original ClipShots publication.
+
+Counts are accumulated across the dataset, not averaged over per-video F1. With $P=TP/(TP+FP)$ and $R=TP/(TP+FN)$,
+\begin{equation}
+F_1=\frac{2TP}{2TP+FP+FN},\qquad
+F_{1,\mathrm{macro}}=\tfrac12(F_{1,h}+F_{1,g}).
+\end{equation}
+Zero-denominator aggregate scores are reported as zero. Typed micro F1 pools the typed class counts. A type-agnostic score is calculated via a separate matching run; it is not the sum of the typed counts. Frame F1 during training is a different diagnostic, computed on masked arrival positions at a fixed threshold of 0.5.
+
+\section{Experimental results}
+\subsection{Full training and validation selection}
+The eight-epoch run completed all 81,360 optimizer updates (10,170 per epoch), with no skipped batches. Elapsed time measured from the event log was 21.69 hours (within the 24-hour allocation); peak allocated training GPU memory was approximately 6,287 MiB. Slurm accounting was disabled, so the elapsed value is the application event interval rather than an accounting record.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/training.pdf}
+\caption{Full-training loss and validation frame F1 at fixed threshold 0.5. Event-level selection uses a different metric. Redrawn from the archived eight-epoch history.}\label{fig:train}
+\end{figure}
+Training loss decreased from 0.15263 to 0.06971. Validation loss reached its lowest recorded value at epoch 6 (0.07821), then ended at 0.09881. At epoch 8, validation frame F1 was 81.09\% for hard and 50.96\% for gradual transitions. The improvement over the early pilot demonstrates learning on the larger development set; the later increase in validation loss motivates checkpoint selection rather than assuming that the last epoch is best.
+
+\begin{table}[htbp]\centering
+\caption{Development validation event selection on 14,811 valid references. F1 values in percent.}\label{tab:val}
+\begin{tabular}{lrrrrrr}
+\toprule
+Checkpoint & Hard $\tau$ & Gradual $\tau$ & Gap & Hard F1 & Gradual F1 & Macro F1\\
+\midrule
+8 (defaults) & .50 & .50 & 0 & 81.54 & 51.50 & 66.52\\
+6 (best grid) & .90 & .80 & 2 & 85.08 & 59.14 & 72.11\\
+8 (selected) & .90 & .70 & 2 & \textbf{85.77} & 58.77 & \textbf{72.27}\\
+\bottomrule
+\end{tabular}
+\end{table}
+Epoch 8 achieved 81.13\% typed micro F1 and 83.20\% type-agnostic F1 on this development selection split. Its macro F1 advantage over epoch 6 is only 0.16 percentage points. The report therefore treats the frozen epoch 8 as the best among the evaluated candidates, not as evidence of a uniquely optimal checkpoint.
+
+\subsection{Official test comparison}
+All three methods completed all 500 official test videos (3,241,806 decoded frames). There were 7,204 valid references after excluding five invalid annotations: 4,903 hard cuts and 2,301 gradual transitions. No video was excluded. Table~\ref{tab:main} contains the primary metrics, with all rates expressed as percentages.
+
+\begin{table}[htbp]\centering
+\caption{Official test event results, same inventory and matcher. Bold denotes the highest F1 in each column.}\label{tab:main}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & Typed P & Typed R & Typed F1 & Hard F1 & Gradual F1 & Macro F1 & Agnostic F1\\
+\midrule
+B01 & 56.95 & 53.58 & 55.21 & 66.09 & 0.00 & 33.05 & 61.55\\
+B02 & 57.07 & 82.20 & 67.37 & 68.79 & \textbf{63.40} & 66.10 & 72.18\\
+M01 & 68.20 & 80.22 & \textbf{73.73} & \textbf{79.66} & 61.70 & \textbf{70.68} & \textbf{75.28}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/test_f1.pdf}
+\caption{Official test event F1, by event type and aggregation. PySceneDetect's gradual F1 is zero because the frozen ContentDetector adapter emits only hard intervals.}\label{fig:test}
+\end{figure}
+
+M01 improves typed micro F1 by 6.35 percentage points over B02 and type-agnostic F1 by 3.10 points. The hard-cut improvement is 10.87 points, but the gradual F1 decreases by 1.70 points. This is not a uniform advantage across classes. M01's typed precision exceeds B02 by 11.13 points while recall is 1.98 points lower. Table~\ref{tab:counts} explains the event-level trade-off.
+
+\begin{table}[htbp]\centering
+\caption{Per-type official test counts and precision/recall. Rates in percent.}\label{tab:counts}
+\begin{tabular}{llrrrrr}
+\toprule
+Method & Type & TP & FP & FN & Precision & Recall\\
+\midrule
+B01 & Hard & 3,860 & 2,918 & 1,043 & 56.95 & 78.73\\
+    & Gradual & 0 & 0 & 2,301 & 0.00 & 0.00\\
+B02 & Hard & 4,454 & 3,592 & 449 & 55.36 & 90.84\\
+    & Gradual & 1,468 & 862 & 833 & 63.00 & 63.80\\
+M01 & Hard & 4,180 & 1,411 & 723 & 74.76 & 85.25\\
+    & Gradual & 1,599 & 1,283 & 702 & 55.48 & 69.49\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For hard cuts the proposed detector produces 2,181 fewer false positives than B02 (60.7\% reduction) while missing 274 additional references. Conversely, for gradual transitions it matches 131 more references but produces 421 additional false positives. The key observed advantage is therefore a better hard-cut precision--recall balance, not superior recall everywhere. Results characterize the particular model, data release and protocol; published literature scores under other conventions are not comparable directly.
+
+\section{Computational efficiency}
+\subsection{Parameter and analytical operation inventory}
+\begin{table}[htbp]\centering
+\caption{M01 parameter and convolution/linear MAC counts. Each position incurs spatial processing and the temporal path.}\label{tab:mac}
+\begin{tabular}{lrrr}
+\toprule
+Component & Trainable parameters & MAC/position & MAC share\\
+\midrule
+Spatial encoder & 42,672 & 3,352,576 & 96.01\%\\
+Fusion & 16,512 & 16,384 & 0.47\%\\
+Temporal network & 124,160 & 122,880 & 3.52\%\\
+Classification head & 130 & 128 & $<0.01$\%\\
+\midrule
+Total & 183,474 & 3,491,968 & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+The measured model inventory agrees with the analytical count (180,080 kernel weights, 3,392 normalization parameters, two bias scalars). A full 256-position window requires 893,943,808 MACs, or 1.788 GFLOPs when a multiply and add count as two FLOPs. Since only 131 core outputs are emitted, the full-window ratio $256/131\approx1.954$ raises effective cost to about 6.824 million MACs, or 13.648 MFLOPs, per emitted core frame. Partial final cores can increase that ratio. These estimates omit normalization, pooling, activation, decoding and data transfer; they are not total hardware FLOPs. The spatial encoder accounts for about 96\% of the estimated computation despite containing only about 23\% of trainable parameters, whereas the TCN contains about 68\% of parameters. That identifies the spatial feature extraction and repeated context as potential optimization targets.
+
+M01 has 183,474 trainable parameters versus B02's 7,616,258: a factor of 41.51 fewer parameters, approximately 97.59\% reduction. FP32 M01 parameter storage is 733,896 bytes (0.70 MiB). Its 2.33 MB training checkpoint contains optimizer and metadata state as well. B02's saved variable tensors occupy 30.47 MB, including nontrainable variables. Container sizes are not directly comparable as weight sizes. No equivalent audited B02 MAC/FLOP estimate is available; therefore no relative FLOP reduction is claimed. B01 has no neural parameters.
+
+\subsection{Repeated end-to-end measurement}
+Twelve validation videos (three from each frame-count quartile, seed 42) were selected independently of performance. The same 50,547 frames were processed in three repeated trials per method, with one warm-up video and rotated file order. Timing includes decoding, resizing, inference/scoring and event conversion, but excludes integrity hashing, model loading, reference evaluation and serialization. B01 used four allocated CPU cores; B02 and M01 ran in separate sequential processes on the same V100 allocation. The operational M01 batch size was 16. The reported throughput is total frames divided by summed per-video time.
+
+\begin{table}[htbp]\centering
+\caption{Repeated development timing. The typed F1 column comes from the independently archived official test benchmark, not from the timing sample.}\label{tab:eff}
+\begin{tabular}{llrrrr}
+\toprule
+Method & Device & Trainable params & Median FPS & Range FPS & Typed F1\\
+\midrule
+B01 & CPU & -- & 1,456.11 & 1,453.74--1,457.42 & 55.21\%\\
+B02 & V100 & 7,616,258 & 1,846.33 & 1,841.83--1,846.64 & 67.37\%\\
+M01 & V100 & 183,474 & 2,784.97 & 2,776.34--2,787.98 & 73.73\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+M01 processed the sample 1.51 times faster than B02 using their respective GPU deployment settings. Although it also exceeded B01 in measured FPS, the latter is CPU-based, so this is not an equal-hardware speedup. Official-test operational timings (not controlled repeated measurements) showed the same order: 1,466, 1,927 and 2,827 FPS for B01, B02 and M01 respectively.
+
+\subsection{Synthetic forward latency and memory}
+Five warm-up calls and twenty timed calls measured synthetic native-window forwards with input conversion, transfer and synchronized output. They exclude decoding and event reconstruction. Table~\ref{tab:latency} reports nominal emitted-core FPS from median call latency, not real-video throughput.
+\begin{table}[htbp]\centering
+\caption{Synthetic GPU forward measurements on V100. Different window geometry and batch sizes are explicit.}\label{tab:latency}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Batch & Input & Core/window & Latency (ms) & Core FPS & Peak MiB\\
+\midrule
+B02 & 1 & 100 & 50 & 17.211 & 2,905 & 182.00\\
+M01 & 1 & 256 & 131 & 5.550 & 23,602 & 111.30\\
+M01 & 16 & 256 & 131 & 41.021 & 51,096 & 1,286.01\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the operational real-video run, M01's GPU allocator peak was approximately 1,286 MiB (1,404 MiB reserved), while B02 reported approximately 197 MiB. System process peak RSS was approximately 1,399 MiB for M01 and 1,614 MiB for B02. Framework memory allocators differ, and reserved memory is not identical to allocated memory. The compact parameter inventory therefore does not imply lower peak GPU memory at the operational batch size. The synthetic and real-video measurements illustrate how batching, activations and multimedia decoding can dominate different aspects of practical efficiency.
+
+\section{Error analysis}
+The frozen predictions were analyzed without running new official-test inference or changing thresholds. All per-video and aggregate counts were reproduced from the prediction archives. Matched-reference outcomes reveal complementary errors: among hard cuts, both M01 and B02 detected 4,124, only B02 detected 330, only M01 detected 56, and neither detected 393. For gradual transitions, both detected 1,152, only B02 detected 316, only M01 detected 447, and neither detected 386. These are paired outcomes under the frozen matching algorithm, not independent samples.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{figures/duration.pdf}
+\caption{Gradual recall by annotated interval width, using the official-test reference matches. The 61+ bin has only 20 references; the endpoints represent frame indices, not elapsed time.}\label{fig:dur}
+\end{figure}
+
+The largest observed duration-specific difference occurs for short gradual intervals (width two to five frames): M01 detects 232 of 353 (65.72\%) versus 111 (31.44\%) for B02. Mid-duration recall is similar; long-duration bins contain fewer examples. On separately matched gradual events, M01's recorded mean closed-interval IoU was approximately 0.71 versus 0.29 for B02. These means describe different matched subsets and cannot establish a paired localization improvement. The inclusive-overlap criterion can match a small portion of an interval, so IoU and detection metrics answer different questions.
+
+Many unmatched M01 predictions are not near annotated events: 2,075 of its 2,694 typed false positives were distant without overlap, and 361 occurred on videos with no reference events. Thus, simple boundary-index tolerance alone would not resolve the principal false-positive problem. Opposite-type overlaps and unmatched same-type overlaps also occur. The latter can arise because one-to-one assignment prevents multiple detections from matching one reference.
+
+A predetermined six-case visual review, performed with AI assistance, used windows from three official-test videos, selected from the archived error categories rather than cherry-picked after tuning. Examples included a short gradual transition with reference $[641,645]$ and M01 prediction $[637,645]$, whereas B02 emitted a hard interval $[642,643]$; a missed hard cut between similar-looking skateboard views; and an opening fade-like brightening without a reference interval, where M01 predicted $[1,16]$. The opening event remains a false positive under the protocol. Such cases suggest ambiguity between editing, lighting and camera motion, but they do not establish a causal mechanism or justify reannotation. The review was diagnostic only.
+
+\section{Reproducibility and final validation}
+The project preserves phase reports, immutable configuration artifacts, SHA-256 inventories, environment versions, SLURM entry points, structured logs and the selected checkpoint metadata. The final audit parsed 90 Python files, passed 195 regression tests and 1,620 synthetic production/reference equivalence cases, checked 5,889 active video paths and reproduced the archived evaluation counts for 1,500 method/video combinations. Dependency checks succeeded in the three relevant environments. A deliberately damaged gzip test produces an expected CRC diagnostic; the isolated negative control passed.
+
+The GPU demonstration used a predetermined 1,128-frame validation video. The restored selected model reproduced its archived probabilities with maximum absolute error 0.0 and identical event coordinates, emitting 19 predictions against 29 valid references (17 matched hard cuts, two hard false positives, ten hard false negatives and two gradual false negatives). It is a verified illustration, not an independent benchmark. The render is a silent H.264 video at fixed 25 FPS for display, preserving frame indices but not claiming original variable-rate timestamps.
+
+The repository snapshot is \code{a7aac270f704c1860bd9954bfde0534807395148}. The frozen trained candidate is \code{epoch\_0008.pt}; its full SHA-256 is
+{\small\ttfamily\raggedright 7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e\par}
+Table~\ref{tab:trace} identifies the evidence used for this report, relative to the repository root.
+
+\begin{table}[htbp]\centering
+\caption{Traceability map for the principal findings. The repository archive excludes large external payloads and checkpoints.}\label{tab:trace}
+\small
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}X}
+\toprule
+Evidence & Repository artifact\\
+\midrule
+Dataset and architecture & \path{docs/phases/04_dataset_analysis.md}; \path{docs/MODEL_ARCHITECTURE.md}\\
+Training and selection & \path{docs/evidence/phase12/full_history.json}; \path{docs/evidence/phase12/selection.json}\\
+Frozen protocol & \path{configs/evaluation/common_benchmark_v1.json}\\
+Official metrics & \path{docs/evidence/phase14/official_test/summary.json}\\
+Efficiency & \path{docs/evidence/phase15/summary.json}\\
+Diagnostic analysis & \path{docs/evidence/phase16/summary.json}; \path{docs/evidence/phase16/visual_observations.json}\\
+Final audit, replay & \path{docs/evidence/phase17/audit/summary.json}; \path{docs/evidence/phase17/demo/summary.json}\\
+Recovery instructions & \path{docs/REPRODUCIBILITY.md}; \path{docs/evidence/phase17/recovery_manifest.json}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The audit establishes traceability and sampled replay. It did not rebuild the environments from scratch, repeat the full training run, rehash every video payload or rerun official-test inference. Reproduction requires the external ClipShots release, pinned baseline implementations and pretrained weights, and the selected model checkpoint in addition to this repository.
+
+\section{Limitations and future work}
+\begin{itemize}
+\item \textbf{No controlled architectural ablations.} Spatial-only, embedding-only, temporal and class-imbalance variants were deferred due to resource constraints. The measured accuracy cannot be attributed causally to individual modules. Only one full training seed and one selected run are reported.
+\item \textbf{Generalization and annotations.} The evaluation is confined to the local ClipShots release. Exact duplicate auditing does not rule out near-duplicate content; the external pretrained baseline's training overlap is unknown. Reference incompleteness and invalid annotations affect measured performance. Positive-only supplemental data were not used.
+\item \textbf{Metric and selection scope.} Inclusive overlap counts shared endpoints; a prediction may match despite imprecise boundaries. Two checkpoints and a finite threshold grid were evaluated on the same validation split. No significance intervals or cross-dataset replication are reported. The official test results were not used for retuning.
+\item \textbf{Operational constraints.} The model is noncausal and low-resolution, limiting online use and fine spatial cues. Timing is specific to the sample, V100/CPU configuration, framework and native batch settings. Method order was not counterbalanced, caches were not reset and exclusive node use is not guaranteed. Neither energy consumption nor deployment on edge hardware was measured.
+\end{itemize}
+Future work should first use identical development conditions for ablations and additional seeds; extend evaluation to strict overlap or boundary-error criteria with a newly predefined protocol; explore calibrated gradual supervision and harder negatives using development data; and examine inference strategies that reuse spatial embeddings across context windows. A new held-out evaluation should be reserved for any model changes. These are proposed experiments, not completed improvements.
+
+\section{Conclusions}
+The project implemented, trained and evaluated a compact spatiotemporal detector for physical video shot boundaries. It learns a frame-local visual representation, encodes adjacent-frame differences and performs noncausal sequence reasoning with an explicitly derived 126-frame raw receptive field. Mask-aware training and stitching enable consistent windowed inference.
+
+On the frozen 500-video official test benchmark, M01 achieved the highest typed micro (73.73\%), macro (70.68\%) and type-agnostic (75.28\%) F1 among the three tested deployments. Its strongest advantage was hard-cut precision and F1, with a remaining gradual-transition precision deficit relative to TransNetV2. Its small 183,474-parameter inventory and 2,785 FPS repeated development throughput indicate a practical accuracy--efficiency trade-off on the tested V100. The absence of ablations, multiple full-training seeds and broader datasets limits stronger conclusions. Within these bounds, the results support the value of the original implementation and illustrate the connection between classical multimedia discontinuity analysis and learned spatiotemporal representations.
+
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{gygli} M. Gygli. Ridiculously Fast Shot Boundary Detection with Fully Convolutional Neural Networks. 2017. \href{https://arxiv.org/abs/1705.08214}{arXiv:1705.08214}.
+\bibitem{deep} A. Hassanien, M. Elgharib, A. Selim, S.-H. Bae, M. Hefeeda, and W. Matusik. Large-scale, Fast and Accurate Shot Boundary Detection through Spatio-temporal Convolutional Neural Networks. 2017. \href{https://arxiv.org/abs/1705.03281}{arXiv:1705.03281}.
+\bibitem{clipshots} S. Tang, L. Feng, Z. Kuang, Y. Chen, and W. Zhang. Fast Video Shot Transition Localization with Deep Structured Models. 2018. \href{https://arxiv.org/abs/1808.04234}{arXiv:1808.04234}.
+\bibitem{transnet} T. Sou\v{c}ek, J. Moravec, and J. Loko\v{c}. TransNet: A Deep Network for Fast Detection of Common Shot Transitions. 2019. \href{https://arxiv.org/abs/1906.03363}{arXiv:1906.03363}.
+\bibitem{transnetv2} T. Sou\v{c}ek and J. Loko\v{c}. TransNet V2: An Effective Deep Network Architecture for Fast Shot Transition Detection. 2020. \href{https://arxiv.org/abs/2008.04838}{arXiv:2008.04838}. Software: \url{https://github.com/soCzech/TransNetV2}.
+\bibitem{mobile} M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, and L.-C. Chen. MobileNetV2: Inverted Residuals and Linear Bottlenecks. CVPR 2018. \href{https://arxiv.org/abs/1801.04381}{arXiv:1801.04381}.
+\bibitem{tcn} S. Bai, J. Z. Kolter, and V. Koltun. An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling. 2018. \href{https://arxiv.org/abs/1803.01271}{arXiv:1803.01271}.
+\bibitem{pyscene} PySceneDetect. Source code and ContentDetector implementation. \url{https://github.com/Breakthrough/PySceneDetect}. Evaluated commit \code{c5ce29c}.
+\bibitem{cliprepo} ClipShots dataset. Release and annotation repository. \url{https://github.com/Tangshitao/ClipShots}.
+\bibitem{course} Multimedia course material, University of Naples Parthenope. Lecture 4 (PDF page 54 onward) and Lecture 5 (PDF pages 1--22), video representation and temporal segmentation. Referenced in the project's literature review.
+\end{thebibliography}
+\end{document}

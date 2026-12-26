@@ -1,0 +1,36 @@
+{
+  "artifacts_sha256": {
+    "reports/technical_report/README.md": "a2b7c44915166961ee8da5cf9318547453d55501d2abcdc809c968d2d28e3ba9",
+    "reports/technical_report/data/figure_data.json": "d88b62541f85db0e063b598942d016837b238dbc9c98ecc23a1548b0dd869c00",
+    "reports/technical_report/figures/duration.pdf": "78b959ec0945ab59617eb71d0761cf11ff1b9f8347d43adb0061fc57bd5f22b3",
+    "reports/technical_report/figures/test_f1.pdf": "86fe7a54b0a1c4f3d3584cf40b7e9101517a8a96752c914a725781ec9e9d7584",
+    "reports/technical_report/figures/training.pdf": "ffb52e27385232beb5a113961bc0646f10a4324665c9c63e200dc0064b7b7cfc",
+    "reports/technical_report/generate_figures.py": "ef49705c33204bbf3bd5fff572e53fbe9133c6f0609175fb6c85d20f51440415",
+    "reports/technical_report/lightweight_sbd_technical_report.pdf": "c2e16ce90461e8ec3f7a940d1bb70d3d9c1750d96a8f5fccd3e3dc1cdf705898",
+    "reports/technical_report/main.tex": "d369baab27dd6a60deaa72d2e3acba6b5e8103a0fb81e0ac27ddadb514222e9c"
+  },
+  "author_review": "accepted in conversation on 2026-12-26",
+  "compiled_with": "pdfLaTeX",
+  "date": "2026-12-26",
+  "document_language": "English",
+  "evidence_sha256": {
+    "docs/evidence/phase12/full_history.json": "d910c332b2b04a9d24ef9a6d1c675224ea466871b26a86192cdbdcb2a28f5c24",
+    "docs/evidence/phase12/selection.json": "1cc7a4213796a1260f96b5738a7513c71030ad527c52e363a2395d2297ce9ab2",
+    "docs/evidence/phase14/official_test/summary.json": "58a9ddf60190c196cbd8c1c09ca1c64632d8896cde2a6bdef90fe3aaaf85afad",
+    "docs/evidence/phase15/summary.json": "353990b656b2c20d0bd38807da5b7559ccfaabe7f328e4477d80dc94488a778d",
+    "docs/evidence/phase16/summary.json": "687d70cdbf25ab4bf966b092e042a4f8a89210eabf83f9d3c964175fdda23ee5",
+    "docs/evidence/phase16/visual_observations.json": "d7dbd9b268d91458cfeb46350a48143cd6046d6b89594b24de66c26dd3068dbb",
+    "docs/evidence/phase17/audit/summary.json": "de3387cf818b39b72ce649b5d5c47e01ca2ffac684b16e94d1cc742385fed0b8",
+    "docs/evidence/phase17/demo/summary.json": "25624f23e2e46dd9dacf3e918145ba2069514960ef45a1bb9d84d70934b98cec"
+  },
+  "new_experiments": false,
+  "official_test_tuning": false,
+  "page_count": 16,
+  "phase": 18,
+  "phase13_ablation_status": "DEFERRED",
+  "phase19_status": "PENDING",
+  "schema_version": 1,
+  "source_archive_sha256": "a1174c35b74baa1993fc80ff8634ffdb03ac804fd3f93bdb067b103806783d1d",
+  "source_bundle_sha256": "b8119ea300b84d6cec8c78f5bda081e3aa0f89d988541d289c1fbaa839e32e73",
+  "source_git_checkpoint": "a7aac270f704c1860bd9954bfde0534807395148"
+}

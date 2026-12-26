@@ -52,16 +52,16 @@ and additional experimental complexity.
 | 06 | Architecture Design | P0 | COMPLETED WITH RESERVATIONS |
 | 07 | Model Implementation | P0 | COMPLETED WITH RESERVATIONS |
 | 08 | Model Testing | P0 | COMPLETED WITH RESERVATIONS |
-| 09 | Training Pipeline | P0 | PENDING |
-| 10 | Smoke Training | P0 | PENDING |
-| 11 | Pilot Training | P0 | PENDING |
-| 12 | Full Training | P0 | PENDING |
-| 13 | Ablation Studies | P2 | PENDING |
-| 14 | Full Comparative Benchmark | P1 | PENDING |
-| 15 | Computational Efficiency Analysis | P1 | PENDING |
-| 16 | Error Analysis | P2 | PENDING |
-| 17 | Reproducibility and Final Validation | P0 | PENDING |
-| 18 | Technical Report | P0 | PENDING |
+| 09 | Training Pipeline | P0 | COMPLETED WITH RESERVATIONS |
+| 10 | Smoke Training | P0 | COMPLETED WITH RESERVATIONS |
+| 11 | Pilot Training | P0 | COMPLETED WITH RESERVATIONS |
+| 12 | Full Training | P0 | COMPLETED WITH RESERVATIONS |
+| 13 | Ablation Studies | P2 | DEFERRED |
+| 14 | Full Comparative Benchmark | P1 | COMPLETED WITH RESERVATIONS |
+| 15 | Computational Efficiency Analysis | P1 | COMPLETED WITH RESERVATIONS |
+| 16 | Error Analysis | P2 | COMPLETED WITH RESERVATIONS |
+| 17 | Reproducibility and Final Validation | P0 | COMPLETED WITH RESERVATIONS |
+| 18 | Technical Report | P0 | COMPLETED WITH RESERVATIONS |
 | 19 | Presentation and Demonstration | P0 | PENDING |
 
 ## 5. Detailed Development Phases
@@ -787,6 +787,8 @@ Completion criteria:
 
 ### Phase 18 - Technical Report
 
+Completed with reservations: 16-page scientific manuscript accepted by the author; see [Phase 18 report](phases/18_technical_report.md).
+
 Objective:
 
 Produce the final scientific and technical report.
@@ -870,42 +872,43 @@ to be completed before the project can progress.
 
 ## 8. Current Constraints
 
-- Revised project direction awaiting instructor approval.
-- Personal storage allowance not yet established.
-- Physical dataset coverage verified for all 5916 nonempty source videos; one zero-byte source exception remains.
-- PyTorch CUDA and real-video multimedia integration verified
-  on the V100; training performance, other execution configurations
-  and TensorFlow GPU compatibility remain to be verified.
-- Initial architecture implemented; final experimentally
-  selected architecture and training settings remain pending.
-- H100 availability not required.
+- The author confirmed the applicable instructor prerequisite and authorized
+  the frozen official test benchmark on 2026-12-25 (D099).
+- Personal storage allowance is not yet established.
+- Physical coverage verified for all 5916 nonempty source videos; one
+  zero-byte training source exception is documented.
+- PyTorch and TensorFlow CUDA execution verified on the tested V100;
+  performance and memory are configuration-specific.
+- Eight-epoch model and validation-selected settings are frozen; official
+  evaluation covers all 500 test videos. No test-based selection or retuning.
+- Phase 13 additional ablations remain deferred; no multiple-seed or wider
+  external-dataset validation is claimed.
+- Phase 17 audit verified traceability, not an independent full training
+  replay or fresh environment rebuild.
+- H100 access is not required for the remaining presentation work.
 
-Heavy dataset preparation, model development and training
-must remain subject to the applicable approval and
-technical prerequisites.
+See STATUS.md for the detailed limitations and scope of previous approvals.
 
 ## 9. Current Position
 
 Latest completed phase:
 
-    Phase 08 - Model Testing
+    Phase 18 - Technical Report
 
 Status:
 
     COMPLETED WITH RESERVATIONS
 
-The initial PyTorch model passed real-video development
-integration, CUDA backward checks, temporal reconstruction
-and model checkpoint restoration.
+The author accepted the 16-page English technical report. The editable
+manuscript, final PDF, figure data and integrity manifest are archived.
+The selected trained candidate and official benchmark remain frozen.
 
 Next planned phase:
 
-    Phase 09 - Training Pipeline
+    Phase 19 - Presentation and Demonstration
 
-The model remains untrained. Optimizer updates, reproducible
-training resume and practical resource requirements remain
-to be established.
-
-Instructor approval remains pending.
+Prepare the presentation, demonstrate the verified inference procedure,
+prepare for technical questions and rehearse. No new training or test
+inference is required to close this phase.
 
 Detailed operational progress is maintained in STATUS.md.

@@ -162,3 +162,9 @@ runs/
 *.out
 
 /reports/**/*.pdf
+
+# Versioned Phase 18 manuscript and its three source figure assets.
+!/reports/technical_report/lightweight_sbd_technical_report.pdf
+!/reports/technical_report/figures/training.pdf
+!/reports/technical_report/figures/test_f1.pdf
+!/reports/technical_report/figures/duration.pdf

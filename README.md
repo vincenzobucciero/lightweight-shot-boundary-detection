@@ -101,7 +101,7 @@ See [Model architecture](docs/MODEL_ARCHITECTURE.md).
 
 ## Comparative Evaluation
 
-The proposed architecture will be evaluated against two
+The proposed architecture was evaluated against two
 established shot boundary detection approaches.
 
 | Method | Approach | Role |
@@ -152,7 +152,7 @@ Dataset files are stored outside this repository.
 
 ## Experimental Evaluation
 
-The planned evaluation includes:
+The experimental evaluation includes:
 
 - Precision, recall and F1-score.
 - Hard cut and gradual transition analysis.
@@ -163,8 +163,8 @@ The planned evaluation includes:
 - Training and validation behavior.
 - Architecture ablation studies, where computationally feasible.
 
-A common evaluation protocol will be defined before the final
-comparative experiments.
+The common evaluation protocol was frozen on development data
+before the official test benchmark. See [benchmark configuration](configs/evaluation/common_benchmark_v1.json).
 
 ## Computing Environment
 
@@ -180,13 +180,12 @@ and PyTorch 2.14.1+cu126.
 Native CUDA execution and complete synthetic model forward
 and backward passes have been verified on the V100.
 
-GPU acceleration is used for model training and is planned for
-neural network inference.
+GPU acceleration was used for model training and neural inference.
 
-PySceneDetect will retain its standard CPU-based execution.
+PySceneDetect retains its CPU-based execution.
 
-The software environments and hardware configurations used for
-the experiments will be documented.
+The software environments and hardware configurations are documented
+in the phase reports and [reproducibility guide](docs/REPRODUCIBILITY.md).
 
 ## Repository Structure
 
@@ -217,13 +216,14 @@ The project aims to preserve:
 - Training and evaluation metrics.
 - Documented experimental protocols.
 
-Large datasets, generated artifacts and model checkpoints are
-excluded from Git version control.
+Large datasets, runtime artifacts and model checkpoints are
+excluded from Git version control. The frozen technical report and
+its explicitly identified source figures are intentional exceptions.
 
 ## Project Status
 
 Phases 00-12 are completed, with documented reservations.
-Phase 13 additional ablations are deferred. Phases 14-17 are completed with reservations; Phase 18 (Technical Report) is next.
+Phase 13 additional ablations are deferred. Phases 14-18 are completed with reservations; Phase 19 (Presentation and Demonstration) is next.
 
 The custom 183474-parameter PyTorch model completed eight full
 primary-development epochs from scratch on one V100: 81360
@@ -293,9 +293,20 @@ The original archived metrics were reproduced, 195 unit tests and 1,620 referenc
 - [Reproducibility guide](docs/REPRODUCIBILITY.md).
 - [Phase 17 report](docs/phases/17_reproducibility_and_final_validation.md).
 
+### Technical report
+
+The English scientific report was reviewed and accepted by the project
+author on 2026-12-26. It preserves the frozen experimental results and
+explicitly distinguishes measured evidence from limitations.
+
+- [Technical report (PDF)](reports/technical_report/lightweight_sbd_technical_report.pdf).
+- [Editable LaTeX source](reports/technical_report/main.tex).
+- [Build instructions](reports/technical_report/README.md).
+- [Phase 18 report](docs/phases/18_technical_report.md).
+
 ## Documentation
 
-Project documentation will be maintained in the `docs/`
+Project documentation is maintained in the `docs/`
 directory, including:
 
 - [Project context](docs/PROJECT_CONTEXT.md).
@@ -319,8 +330,8 @@ directory, including:
 - [Phase 14 report](docs/phases/14_full_comparative_benchmark.md).
 - [Complete model GPU validation evidence](docs/evidence/phase07/model_gpu_validation_36586.json).
 - [Model architecture](docs/MODEL_ARCHITECTURE.md).
-- Dataset documentation (planned).
-- Experimental protocol (planned).
+- [Dataset pipeline](configs/dataset/clipshots_pipeline_v1.json).
+- [Frozen experimental protocol](configs/evaluation/common_benchmark_v1.json).
 
 ## Author
 

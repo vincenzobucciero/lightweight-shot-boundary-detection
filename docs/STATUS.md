@@ -4,14 +4,15 @@
 
 | Field | Value |
 |---|---|
-| Last update | 2026-12-25 |
-| Latest completed phase | 17 - Reproducibility and Final Validation |
-| Next planned phase | 18 - Technical Report |
+| Last update | 2026-12-26 |
+| Latest completed phase | 18 - Technical Report |
+| Next planned phase | 19 - Presentation and Demonstration |
 | Phase 12 status | COMPLETED WITH RESERVATIONS |
 | Phase 14 status | COMPLETED WITH RESERVATIONS |
 | Phase 15 status | COMPLETED WITH RESERVATIONS |
 | Phase 16 status | COMPLETED WITH RESERVATIONS |
 | Phase 17 status | COMPLETED WITH RESERVATIONS |
+| Phase 18 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | AUTHOR CONFIRMED APPLICABLE PREREQUISITE ON 2026-12-25 |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -19,7 +20,7 @@
 | Git remote | NOT CONFIGURED |
 | Model implementation | IMPLEMENTED; REAL DEVELOPMENT INTEGRATION PASSED |
 | Model training | COMPLETED; EPOCH 8 SELECTED ON VALIDATION |
-| Final evaluation | NOT STARTED |
+| Final evaluation | COMPLETED; 500/500 OFFICIAL TEST VIDEOS |
 
 ## 2. Phase Progress
 
@@ -43,7 +44,7 @@
 | 15 | Computational Efficiency Analysis | COMPLETED WITH RESERVATIONS |
 | 16 | Error Analysis | COMPLETED WITH RESERVATIONS |
 | 17 | Reproducibility and Final Validation | COMPLETED WITH RESERVATIONS |
-| 18 | Technical Report | PENDING |
+| 18 | Technical Report | COMPLETED WITH RESERVATIONS |
 | 19 | Presentation and Demonstration | PENDING |
 
 ## 3. Current Phase Progress
@@ -74,6 +75,9 @@
 | 17.2 | Regression and reference equivalence | COMPLETED |
 | 17.3 | Deterministic validation video demonstration | COMPLETED |
 | 17.4 | Recovery guide, evidence and reservations | COMPLETED WITH RESERVATIONS |
+| 18.1 | Scientific manuscript and evidence traceability | COMPLETED |
+| 18.2 | LaTeX source, compilation and visual review | COMPLETED |
+| 18.3 | Author acceptance and archival consolidation | COMPLETED WITH RESERVATIONS |
 
 Training job 36684 completed 81360 updates over eight epochs.
 Validation capture 36806 and calibration 36814 passed.
@@ -501,6 +505,15 @@ See [Phase 16 report](phases/16_error_analysis.md).
 
 195 unit tests and 1,620 reference cases passed; archived official metrics and diagnostic results reproduced. The predetermined validation-video replay has zero maximum probability error, and event coordinates exactly match the archive. No new training or test inference. See [reproducibility instructions](REPRODUCIBILITY.md).
 
+### Phase 18 technical report
+
+The 16-page English A4 manuscript was prepared using AI-assisted drafting,
+compiled, visually checked and accepted by the project author on
+2026-12-26. The report, editable LaTeX source, reproducible figure data
+and integrity manifest are archived. No new experiments or official-test
+tuning were performed. See [Phase 18 report](phases/18_technical_report.md)
+and [scientific report](../reports/technical_report/lightweight_sbd_technical_report.pdf).
+
 ## 5. Development Environment
 
 Development interface:
@@ -588,11 +601,11 @@ Ignored files were not independently integrity-checked.
 | L004 | H100 hardware not verified | Optional verification |
 | L006 | PyTorch CUDA compatibility verified on the tested V100 only | Verify other GPU configurations, precision modes and actual training workloads when required |
 | L007 | Personal storage allowance unknown | Before additional large preprocessing caches or storage allocations |
-| L008 | Instructor approval pending | Earlier scoped author decisions D052, D061, D076, D083 and D091 preserved; on 2026-12-25 author confirmed the instructor prerequisite and authorized official test (D099) |
+| L008 | Applicable instructor prerequisite confirmed by author | Earlier scoped author decisions retained; author confirmed prerequisite and authorized official test on 2026-12-25 (D099). No separate claim of instructor approval of the report |
 | L010 | Supplemental training integration unverified | Positive-only supervision and isolated unweighted loss reference passed; verify combined objective and scheduling |
 | L011 | Complete real-data ambiguity-mask and optimizer behavior unverified | Sampled real-batch and masked-loss controls passed; all-masked optimizer skip implemented but not exercised in completed pilots |
-| L012 | TensorFlow GPU compatibility validated | V100 smoke and full validation passed |
-| L013 | Final experimentally validated architecture not selected | Initial candidate implemented; test and validate architecture choices using development data |
+| L012 | TensorFlow GPU compatibility verified on tested V100 | Other GPU configurations not established |
+| L013 | Architecture v1 selected and evaluated; design contributions not isolated | Additional controlled architecture comparisons deferred (Phase 13) |
 | L014 | Common protocol executed on all 500 official videos | Protocol-specific interpretation; not necessarily original published evaluator |
 | L015 | Repository license not selected | Before public release |
 | L017 | Git remote not configured | Deferred |
@@ -600,13 +613,13 @@ Ignored files were not independently integrity-checked.
 | L019 | One zero-byte ClipShots source video | Retain documented unavailability or verify a separately recovered replacement |
 | L020 | Visual near-duplicate leakage not excluded | Document exact-hash audit scope; investigate perceptual duplicates if required |
 | L021 | Reference annotation completeness not guaranteed | Retain weak-label qualification and assess development-only sensitivity |
-| L022 | Final spatial and temporal design not experimentally selected | Synthetic and sampled real-video equivalence passed; assess development performance |
-| L023 | CPU preprocessing throughput pilot limited to nine videos | Measure parallel loading, actual GPU utilization and training throughput |
-| L024 | Training worker scheduling and sustained throughput unverified | Full-run epoch 8 training throughput 2394.15 core frames/s; worker scheduling and standalone inference profiling pending |
+| L022 | Spatial and temporal component effects not isolated | Frozen v1 trained and evaluated; controlled architectural ablations deferred |
+| L023 | Standalone CPU preprocessing pilot limited to nine videos | Completed full training and repeated end-to-end Phase 15 timing; broader loading and utilization profiling deferred |
+| L024 | Training worker scheduling not exhaustively assessed | Full-run epoch 8 throughput 2394.15 core frames/s; Phase 15 standalone inference measurements completed |
 | L025 | Persistent Phase 05 Slurm wrapper syntax-checked only | Verify actual execution when the procedures are next required |
 | L026 | General runtime architecture configuration not implemented | Fixed-v1 checksum-verified model construction passed; version and validate new variants and training settings |
 | L027 | Event postprocessing calibrated on validation only | Frozen candidate settings applied unchanged in official test |
-| L028 | Final runtime efficiency and GPU resource requirements unverified | Full-run peak allocated memory 6286.59 MiB; standalone inference benchmark pending |
+| L028 | Resource estimates specific to tested deployments | Full-run peak allocated memory 6286.59 MiB; repeated Phase 15 inference measurements available, broader hardware and energy tests deferred |
 | L029 | Gradual transition detection remains weaker than hard cuts | Official test F1 61.70% vs 79.66%; gradual F1 below B02 |
 
 ## 8. Experimental Status
@@ -629,10 +642,10 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Proceed to Phase 18 - Technical Report, following the original roadmap.
-2. Preserve the frozen model and official benchmark results; report documented reservations.
-3. Reuse the Phase 17 reproducibility evidence and demonstration for Phase 19.
-4. Preserve Phase 13 deferral and instructor-approval prerequisites.
+1. Proceed to Phase 19 - Presentation and Demonstration using the accepted technical report.
+2. Explain architecture, implementation, training, benchmark, efficiency and limitations.
+3. Reuse the verified Phase 17 inference demonstration; prepare technical questions and rehearse.
+4. Preserve the frozen model, official benchmark, Phase 13 deferral and documented prerequisite scope.
 
 ## 10. Resume Instructions
 

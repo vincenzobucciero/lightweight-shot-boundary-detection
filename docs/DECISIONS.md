@@ -156,6 +156,8 @@ its standard CPU-based execution.
 | D107 | Validate source, data manifests, environment inventories and archived results without repeating full training or official-test inference | CONFIRMED |
 | D108 | Use the predetermined Phase 08 validation video for frozen-model inference replay and a silent frame-indexed demonstration; preserve exact event and probability agreement | CONFIRMED |
 | D109 | Archive the final validation evidence and external-artifact recovery instructions with explicit limits on clean environment rebuilding, full payload rehash and retraining reproducibility | CONFIRMED |
+| D110 | Archive the author-accepted English scientific manuscript as editable LaTeX, source figure data and the compiled PDF; retain explicit AI-assisted drafting and experimental qualifications | CONFIRMED |
+| D111 | Close Phase 18 without new training, test inference or calibration; align the roadmap and status with the frozen results and preserve Phase 13 deferral | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -494,6 +496,16 @@ reproduced archive metrics and one exact inference replay from a new full
 training run or independent environment rebuild. The frozen official benchmark
 remains unchanged and no test-based tuning is permitted.
 
+### 4.21 Technical Report
+
+D110-D111 record the author-accepted technical report and its traceable
+source assets. The frozen results, model checkpoint, protocol, and historical
+phase reports remain unchanged. The report documents the tested deployments,
+the limits of the evaluation convention, deferred ablations, and the difference
+between evidence reproduction and full independent experimental replication.
+
+See [Phase 18 report](phases/18_technical_report.md).
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -504,4 +516,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D110.
+The next available decision identifier is D112.
