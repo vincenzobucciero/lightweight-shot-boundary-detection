@@ -5,14 +5,15 @@
 | Field | Value |
 |---|---|
 | Last update | 2026-12-26 |
-| Latest completed phase | 18 - Technical Report |
-| Next planned phase | 19 - Presentation and Demonstration |
+| Latest completed phase | 19 - Presentation and Demonstration |
+| Next planned phase | NONE - ROADMAP DELIVERABLES CONSOLIDATED |
 | Phase 12 status | COMPLETED WITH RESERVATIONS |
 | Phase 14 status | COMPLETED WITH RESERVATIONS |
 | Phase 15 status | COMPLETED WITH RESERVATIONS |
 | Phase 16 status | COMPLETED WITH RESERVATIONS |
 | Phase 17 status | COMPLETED WITH RESERVATIONS |
 | Phase 18 status | COMPLETED WITH RESERVATIONS |
+| Phase 19 status | COMPLETED WITH RESERVATIONS |
 | Instructor approval | AUTHOR CONFIRMED APPLICABLE PREREQUISITE ON 2026-12-25 |
 | Repository | lightweight-shot-boundary-detection |
 | Branch | main |
@@ -45,7 +46,7 @@
 | 16 | Error Analysis | COMPLETED WITH RESERVATIONS |
 | 17 | Reproducibility and Final Validation | COMPLETED WITH RESERVATIONS |
 | 18 | Technical Report | COMPLETED WITH RESERVATIONS |
-| 19 | Presentation and Demonstration | PENDING |
+| 19 | Presentation and Demonstration | COMPLETED WITH RESERVATIONS |
 
 ## 3. Current Phase Progress
 
@@ -78,6 +79,11 @@
 | 18.1 | Scientific manuscript and evidence traceability | COMPLETED |
 | 18.2 | LaTeX source, compilation and visual review | COMPLETED |
 | 18.3 | Author acceptance and archival consolidation | COMPLETED WITH RESERVATIONS |
+| 19.1 | Fourteen-slide scientific deck and separate timed speaker notes | COMPLETED |
+| 19.2 | Offline recorded inference demonstration and package integrity | COMPLETED |
+| 19.3 | Technical questions and oral preparation guide | COMPLETED |
+| 19.4 | Actual timed rehearsal and examination | PENDING; NOT ATTESTED |
+| 19.5 | Archival consolidation and frozen-evidence preservation | COMPLETED WITH RESERVATIONS |
 
 Training job 36684 completed 81360 updates over eight epochs.
 Validation capture 36806 and calibration 36814 passed.
@@ -514,6 +520,22 @@ and integrity manifest are archived. No new experiments or official-test
 tuning were performed. See [Phase 18 report](phases/18_technical_report.md)
 and [scientific report](../reports/technical_report/lightweight_sbd_technical_report.pdf).
 
+### Phase 19 presentation and demonstration
+
+- 14 English slides, Italian narration, planned duration 14:10 excluding
+  the separate approximately two-minute demonstration.
+- Presentation visually reviewed in its editable source and author
+  supplied a PPTX export; package structure and content checked.
+- Offline demo archive independently checked against all Phase 17 hashes.
+- 1128 validation frames, silent H.264 playback, 45.12 seconds, 19 hard
+  predictions (17 TP, 2 FP) and 12 total FN.
+- Technical-question guide, separate speaker notes and demo instructions archived.
+- No new experiments; checkpoint, protocol and official results preserved.
+- A timed rehearsal on the actual exam machine and the examination are not
+  attested. Phase 13 remains deferred.
+
+See [Phase 19 report](phases/19_presentation_and_demonstration.md).
+
 ## 5. Development Environment
 
 Development interface:
@@ -621,6 +643,7 @@ Ignored files were not independently integrity-checked.
 | L027 | Event postprocessing calibrated on validation only | Frozen candidate settings applied unchanged in official test |
 | L028 | Resource estimates specific to tested deployments | Full-run peak allocated memory 6286.59 MiB; repeated Phase 15 inference measurements available, broader hardware and energy tests deferred |
 | L029 | Gradual transition detection remains weaker than hard cuts | Official test F1 61.70% vs 79.66%; gradual F1 below B02 |
+| L030 | Timed oral rehearsal and actual examination not attested | Rehearse with the exported deck and offline demo on the intended presentation device |
 
 ## 8. Experimental Status
 
@@ -642,10 +665,11 @@ project's experimental results.
 
 ## 9. Next Actions
 
-1. Proceed to Phase 19 - Presentation and Demonstration using the accepted technical report.
-2. Explain architecture, implementation, training, benchmark, efficiency and limitations.
-3. Reuse the verified Phase 17 inference demonstration; prepare technical questions and rehearse.
-4. Preserve the frozen model, official benchmark, Phase 13 deferral and documented prerequisite scope.
+The roadmap deliverables are consolidated. Before the examination, the
+author should rehearse the presentation within 15 minutes and verify
+offline playback on the actual device. Preserve the final Git checkpoint,
+the external checkpoint and demo archive, and all recovery artifacts.
+No new training or official-test selection is necessary.
 
 ## 10. Resume Instructions
 
@@ -659,8 +683,8 @@ When resuming development, consult:
 
 Inspect the actual Git status before modifying files.
 
-Continue from the first incomplete step of the current
-phase.
+For any future activity, define a new documented objective and
+check the frozen candidate and experimental protocol before making changes.
 
 Do not restart completed activities without a documented
 reason.

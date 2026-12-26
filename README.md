@@ -2,7 +2,7 @@
 
 **Architecture Design, Training and Comparative Evaluation**
 
-![Status](https://img.shields.io/badge/Status-Under%20Development-orange)
+![Status](https://img.shields.io/badge/Status-Completed%20with%20reservations-green)
 ![Language](https://img.shields.io/badge/Language-Python-blue)
 ![Framework](https://img.shields.io/badge/Framework-PyTorch-red)
 ![Dataset](https://img.shields.io/badge/Dataset-ClipShots-green)
@@ -218,12 +218,12 @@ The project aims to preserve:
 
 Large datasets, runtime artifacts and model checkpoints are
 excluded from Git version control. The frozen technical report and
-its explicitly identified source figures are intentional exceptions.
+its explicitly identified source figures, presentation and speaker guides are intentional exceptions.
 
 ## Project Status
 
 Phases 00-12 are completed, with documented reservations.
-Phase 13 additional ablations are deferred. Phases 14-18 are completed with reservations; Phase 19 (Presentation and Demonstration) is next.
+Phase 13 additional ablations are deferred. Phases 14-19 are completed with reservations. The project deliverables are ready for discussion; the actual examination and timed rehearsal are not attested.
 
 The custom 183474-parameter PyTorch model completed eight full
 primary-development epochs from scratch on one V100: 81360
@@ -303,6 +303,18 @@ explicitly distinguishes measured evidence from limitations.
 - [Editable LaTeX source](reports/technical_report/main.tex).
 - [Build instructions](reports/technical_report/README.md).
 - [Phase 18 report](docs/phases/18_technical_report.md).
+
+### Presentation and separate demonstration
+
+The 14-slide presentation is archived with Italian speaker notes (14:10
+estimated, excluding the separate demonstration), the offline demo guide
+and technical-question preparation. The demo media remain outside Git.
+No new training, official test inference or calibration was performed.
+
+- [Presentation (PPTX)](reports/presentation/lightweight_sbd_presentation.pptx).
+- [Speaker notes](reports/presentation/speaker_notes.md).
+- [Demonstration and preparation guide](reports/presentation/README.md).
+- [Phase 19 report](docs/phases/19_presentation_and_demonstration.md).
 
 ## Documentation
 

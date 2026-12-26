@@ -1,0 +1,145 @@
+{
+  "artifact_sha256": {
+    "README.md": "e24e00dfe654cf625a8f79065a0f6bc13b6f17e11e13b1a020bdda54e33adcaa",
+    "docs/DECISIONS.md": "8c1c117b138974368710602ba26054db95d2a020cda845efa9e6d2cfa7486f12",
+    "docs/ROADMAP.md": "de4114b8ebf92895b5f306edecea82e61066295262ab4ca368580a5c320483be",
+    "docs/STATUS.md": "b11242d87726bfc85ca6d8bba78eac449037cfa56116d334f15cfb90c2d053d5",
+    "docs/phases/19_presentation_and_demonstration.md": "fdbc578fd7b06a9148ee1616e77c9f4039d84cf47d0f8c44304fdb26f6da4f42",
+    "reports/presentation/README.md": "9876612b61e53f6af269bc45c0b5d4d1276f63441df7a904fd2fd247bf2c14b7",
+    "reports/presentation/lightweight_sbd_presentation.pptx": "1e2768a508e4e60c01713eed62380f173fff7b0b6b57a217ee889eed521b55ba",
+    "reports/presentation/speaker_notes.md": "9a6bce8b11d7ad5b836528350bbe22df9e9977bf79abd700f18f22c1fed025ce",
+    "reports/presentation/technical_questions.md": "8db7f87f711bc4024f474bc6e430546669fce557f34e6d9b1b9f01bf8915dac9"
+  },
+  "date": "2026-12-26",
+  "demo": {
+    "archive_bytes": 4471125,
+    "archive_path": "$HOME/sbd_demo_v1.tar.gz",
+    "archive_sha256": "4c7fbd1ad20a6e88dee64e15c7ff1bb686c6d2f16497897b564a715060870801",
+    "archived_summary_sha256": "25624f23e2e46dd9dacf3e918145ba2069514960ef45a1bb9d84d70934b98cec",
+    "member_sha256": {
+      "demonstration.mp4": "a4f9cf0385980d7c962d300343f9d1ee022a5fe76eaa049247ce7e90cd8079b6",
+      "events.json": "dd265aad5979474e96ca6279a048793e944ff214c67bad0e3961ad98f78ab6f4",
+      "probabilities.npy": "a94cdb1b92b11c5aa5e6e9492431f6ecaa4196f52ecf1f51cd7ff2d39263d442",
+      "probability_timeline.png": "4976c0c9e1f5b52a1cf6289846368de3771135c948d8388b6c3c87aa032d4f65",
+      "summary.json": "25624f23e2e46dd9dacf3e918145ba2069514960ef45a1bb9d84d70934b98cec"
+    },
+    "new_inference": false,
+    "offline_playback": true,
+    "playback_duration_seconds": 45.12,
+    "source_path": "logs/evaluation/final_validation_v1/demo/",
+    "summary": {
+      "artifacts_sha256": {
+        "demonstration.mp4": "a4f9cf0385980d7c962d300343f9d1ee022a5fe76eaa049247ce7e90cd8079b6",
+        "events.json": "dd265aad5979474e96ca6279a048793e944ff214c67bad0e3961ad98f78ab6f4",
+        "probabilities.npy": "a94cdb1b92b11c5aa5e6e9492431f6ecaa4196f52ecf1f51cd7ff2d39263d442",
+        "probability_timeline.png": "4976c0c9e1f5b52a1cf6289846368de3771135c948d8388b6c3c87aa032d4f65"
+      },
+      "checkpoint": {
+        "path": "logs/training/full_24h_v1/epoch_0008.pt",
+        "sha256": "7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e"
+      },
+      "event_coordinates_identical": true,
+      "frozen_config_sha256": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+      "inference_seconds": 3.434615306556225,
+      "interpretation": "Single preselected validation illustration, not an independent accuracy or efficiency benchmark.",
+      "job_id": "37514",
+      "model_provenance": {
+        "checkpoint": {
+          "path": "logs/training/full_24h_v1/epoch_0008.pt",
+          "sha256": "7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e"
+        },
+        "gpu": "Tesla V100-SXM2-32GB",
+        "numpy": "2.2.6",
+        "opencv": "4.12.0",
+        "torch": "2.14.1+cu126"
+      },
+      "official_test_access": false,
+      "predicted_event_count": 19,
+      "probability_replay_max_abs_error": 0.0,
+      "reference_event_count": 29,
+      "render": {
+        "audio": false,
+        "codec": "h264",
+        "frames": 1128,
+        "note": "Frame index preserved; playback at fixed 25 fps is illustrative, not original VFR timestamps.",
+        "playback_fps": 25
+      },
+      "runner_sha256": "297df2eba32af94a07f30c539254943b7c298da814b63987fb2360afbeb65381",
+      "scope": "validation_only",
+      "selected_thresholds": {
+        "gradual": 0.7,
+        "hard": 0.9,
+        "maximum_merge_gap": 2
+      },
+      "status": "PASS",
+      "threshold_optimization": false,
+      "typed_counts": {
+        "gradual_transition": [
+          0,
+          0,
+          2
+        ],
+        "hard_cut": [
+          17,
+          2,
+          10
+        ]
+      },
+      "video": {
+        "filename": "z6sDFFmSosetVMI1Jn4NVQ__.mp4",
+        "frames": 1128,
+        "id": "v0356",
+        "sha256": "ca530999306566c15a025b7fa32cdc331e6dacaaad20d5805bcebc814b37801b",
+        "source_split": "train"
+      }
+    }
+  },
+  "examination_attested": false,
+  "frozen_protocol_sha256": "941aa442bd6d19cfecea341f768890b243f34c27c663e195fb16a77876617299",
+  "historical_phase_report_sha256": {
+    "docs/phases/00_cluster_resource_audit.md": "d17616a0ac26bd87932c89fd681372d321d9525c6032337721d14207064b1857",
+    "docs/phases/01_repository_initialization.md": "0cde641060fe28035f49d7cc39a46d8d9fb80801bd1372970c6ebcc891f7ca73",
+    "docs/phases/02_state_of_the_art.md": "f3c9e7e5b853c337609fafb276b1259294f6d8899210fc5461b7b9107f2b4019",
+    "docs/phases/03_dataset_acquisition.md": "0deb7ddf67dc26a2a9fb8288e13dd6f38cb53c55757cf1085007d751dc91aa48",
+    "docs/phases/04_dataset_analysis.md": "5c6283371968b769326978a289daa46a3b8faf817c085e5e376190bfa9dd763d",
+    "docs/phases/05_data_preprocessing.md": "c841275d1c772a7f2205032984e68b3bc864cfbc615ecfb8e9e89cd76b282adb",
+    "docs/phases/06_architecture_design.md": "8f034ee2eab4ff244987fd33a39c640a742b2a42e472786c0cb38f2934bbd339",
+    "docs/phases/07_model_implementation.md": "cbd1c210bdab887e522b05bb2bdffc860bc440c39c829aecf13d32ff6643b25f",
+    "docs/phases/08_model_testing.md": "1bf38bc6ba3ac7b61bb43e59a00380d0fbf4bde505b0225e68d9b46ca065d593",
+    "docs/phases/09_training_pipeline.md": "06480120016855c74e393c98681f7c837a73596976e7ccede91ce12b9a6b973b",
+    "docs/phases/10_smoke_training.md": "0ae976bd1c6d87335d5859389af101f38ceecdc8a09bf174c8e801035fa38b98",
+    "docs/phases/11_pilot_training.md": "801872f43fd59817d69d35aa380424bb56a961e92ec18cec0eab0ff5cff6c7e5",
+    "docs/phases/12_full_training.md": "9809304cc97d562cf46eda28716646cf6fd3e7de3ee9a966f951bb9d856aee5c",
+    "docs/phases/13_ablation_studies.md": "596696fd158161f194142ed79bcf5cea671c586131b205ebb64faab10c84653f",
+    "docs/phases/14_full_comparative_benchmark.md": "6a4bfbd4546fa55622683e669e0862648b3a77171b2cfc73d8ed1720f2706203",
+    "docs/phases/15_computational_efficiency_analysis.md": "fce49cfe17bff7573f9b0cc96fc71dc35fb804eae2ccbc8b6c7282f460f6020d",
+    "docs/phases/16_error_analysis.md": "1c76e2bc2a5ce81fae25f75667299abbded4e1410d07873a2926548ef0a13b4a",
+    "docs/phases/17_reproducibility_and_final_validation.md": "3bb98d90cca5f40c735e4a2c5c718d106a3da2aa2dd556ff78c040e20e406a1a",
+    "docs/phases/18_technical_report.md": "711c6fe4cbd799593f9d497c2059b884a7f543ce82203d617a484b54e0eb4a31"
+  },
+  "new_test_inference": false,
+  "new_training": false,
+  "phase": 19,
+  "phase13_status": "DEFERRED",
+  "phase18_checkpoint": "4aeec9d2091530b5830f5e35b37aae66067715ec",
+  "presentation": {
+    "bytes": 102141,
+    "demo_included_in_slide_time": false,
+    "embedded_notes_parts": 14,
+    "embedded_timed_notes": 14,
+    "matched_titles": 14,
+    "maximum_duration_seconds": 900,
+    "maximum_slides": 15,
+    "planned_duration_seconds": 850,
+    "separate_notes_present": true,
+    "sha256": "1e2768a508e4e60c01713eed62380f173fff7b0b6b57a217ee889eed521b55ba",
+    "slides": 14,
+    "timed_rehearsal_attested": false,
+    "visual_review": "native presentation reviewed; exported PPTX package and text audited, playback on exam device not yet attested"
+  },
+  "schema_version": 1,
+  "selected_checkpoint_sha256": "7a249cf2980f33fe6a71a1726b146b9cf3d6f1575633eca2b48724a6b2d7ce4e",
+  "status": "COMPLETED WITH RESERVATIONS",
+  "threshold_retuning": false,
+  "timed_rehearsal_attested": false
+}

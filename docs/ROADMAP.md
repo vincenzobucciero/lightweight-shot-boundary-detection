@@ -62,7 +62,7 @@ and additional experimental complexity.
 | 16 | Error Analysis | P2 | COMPLETED WITH RESERVATIONS |
 | 17 | Reproducibility and Final Validation | P0 | COMPLETED WITH RESERVATIONS |
 | 18 | Technical Report | P0 | COMPLETED WITH RESERVATIONS |
-| 19 | Presentation and Demonstration | P0 | PENDING |
+| 19 | Presentation and Demonstration | P0 | COMPLETED WITH RESERVATIONS |
 
 ## 5. Detailed Development Phases
 
@@ -817,6 +817,11 @@ Completion criteria:
 
 ### Phase 19 - Presentation and Demonstration
 
+Completed with reservations: 14-slide deck, separate speaker notes,
+validated offline demonstration package and technical-question guide
+archived. Actual timed rehearsal and examination not attested. See
+[Phase 19 report](phases/19_presentation_and_demonstration.md).
+
 Objective:
 
 Prepare the final project presentation and demonstrate
@@ -885,7 +890,7 @@ to be completed before the project can progress.
   external-dataset validation is claimed.
 - Phase 17 audit verified traceability, not an independent full training
   replay or fresh environment rebuild.
-- H100 access is not required for the remaining presentation work.
+- H100 access is not required for the archived presentation or offline playback.
 
 See STATUS.md for the detailed limitations and scope of previous approvals.
 
@@ -893,22 +898,16 @@ See STATUS.md for the detailed limitations and scope of previous approvals.
 
 Latest completed phase:
 
-    Phase 18 - Technical Report
+    Phase 19 - Presentation and Demonstration
 
 Status:
 
     COMPLETED WITH RESERVATIONS
 
-The author accepted the 16-page English technical report. The editable
-manuscript, final PDF, figure data and integrity manifest are archived.
-The selected trained candidate and official benchmark remain frozen.
-
-Next planned phase:
-
-    Phase 19 - Presentation and Demonstration
-
-Prepare the presentation, demonstrate the verified inference procedure,
-prepare for technical questions and rehearse. No new training or test
-inference is required to close this phase.
+All planned essential deliverables are archived. Phase 13 additional
+ablations remain deferred. The report, 14-slide deck, separate spoken
+notes and the validated recorded demonstration preserve the frozen
+scientific results. Rehearsal timing and the actual examination are
+not attested; there is no further scheduled experimental phase.
 
 Detailed operational progress is maintained in STATUS.md.

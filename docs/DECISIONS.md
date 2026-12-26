@@ -158,6 +158,9 @@ its standard CPU-based execution.
 | D109 | Archive the final validation evidence and external-artifact recovery instructions with explicit limits on clean environment rebuilding, full payload rehash and retraining reproducibility | CONFIRMED |
 | D110 | Archive the author-accepted English scientific manuscript as editable LaTeX, source figure data and the compiled PDF; retain explicit AI-assisted drafting and experimental qualifications | CONFIRMED |
 | D111 | Close Phase 18 without new training, test inference or calibration; align the roadmap and status with the frozen results and preserve Phase 13 deferral | CONFIRMED |
+| D112 | Archive an author-approved 14-slide English presentation with separate Italian speaker notes, estimated 14:10 duration within the 15-minute limit, and a technical-question guide; retain AI-assisted preparation disclosure | CONFIRMED |
+| D113 | Keep the separately verified recorded Phase 17 demonstration offline and outside Git as a checksum-verified archive; do not treat its single-video outcome or runtime as an independent benchmark | CONFIRMED |
+| D114 | Consolidate Phase 19 with reservations, preserve Phase 13 deferral and frozen experimental evidence, and distinguish prepared materials from a timed rehearsal or completed examination | CONFIRMED |
 
 ## 4. Decision Rationale
 
@@ -506,6 +509,16 @@ between evidence reproduction and full independent experimental replication.
 
 See [Phase 18 report](phases/18_technical_report.md).
 
+### 4.22 Presentation and Demonstration
+
+D112-D114 record the 14-slide presentation, speaker notes, separately
+packaged validation replay and technical preparation. The 15-minute
+limit is a planned duration, not a measured rehearsal. No new
+experiment or test-based tuning was performed. The examination is not
+attested and the additional ablations remain deferred.
+
+See [Phase 19 report](phases/19_presentation_and_demonstration.md).
+
 ## 5. Decision Maintenance
 
 New significant decisions should receive sequential IDs.
@@ -516,4 +529,4 @@ than silently replacing their original rationale.
 Experimental decisions should reference supporting
 measurements when available.
 
-The next available decision identifier is D112.
+The next available decision identifier is D115.
